@@ -115,4 +115,15 @@ return [
         'name' => env('MAIL_FROM_NAME', 'Example'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Contact Form Recipient
+    |--------------------------------------------------------------------------
+    |
+    | Email address(es) to receive contact form submissions.
+    | Use comma-separated values for multiple recipients.
+    |
+    */
+
+    'contact_to' => array_filter(array_map('trim', explode(',', env('MAIL_CONTACT_TO', env('APP_EMAIL', 'info@example.com'))))) ?: [env('APP_EMAIL', 'info@example.com')],
 ];

@@ -1,0 +1,209 @@
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="format-detection" content="telephone=no">
+
+@php
+    $currentRoute = $currentRoute ?? (request()->route()?->getName() ?? 'home');
+    $serviceDetailKeys = [
+        'services.lims' => 'lims',
+        'services.gxp' => 'gxp',
+        'services.csv' => 'csv',
+        'services.training' => 'training',
+        'services.cqv' => 'cqv',
+        'services.pharmaceutical' => 'pharmaceutical',
+        'services.biopharmaceutical' => 'biopharmaceutical',
+        'services.food_beverages' => 'food_beverages',
+    ];
+    $seoTitles = [
+        'home' => __('messages.seo.home_title'),
+        'about' => __('messages.seo.about_title'),
+        'features' => __('messages.seo.features_title'),
+        'services' => __('messages.seo.services_title'),
+        'pricing' => __('messages.seo.pricing_title'),
+        'contact' => __('messages.seo.contact_title'),
+        'feedback' => __('messages.seo.feedback_title'),
+        'legal' => __('messages.seo.legal_title'),
+        'privacy' => __('messages.seo.privacy_title'),
+        'cookie' => __('messages.seo.cookie_title'),
+        'terms' => __('messages.seo.terms_title'),
+    ];
+    $seoDescriptions = [
+        'home' => __('messages.seo.home_description'),
+        'about' => __('messages.seo.about_description'),
+        'features' => __('messages.seo.features_description'),
+        'services' => __('messages.seo.services_description'),
+        'pricing' => __('messages.seo.pricing_description'),
+        'contact' => __('messages.seo.contact_description'),
+        'feedback' => __('messages.seo.feedback_description'),
+        'legal' => __('messages.seo.legal_description'),
+        'privacy' => __('messages.seo.privacy_description'),
+        'cookie' => __('messages.seo.cookie_description'),
+        'terms' => __('messages.seo.terms_description'),
+    ];
+    if (isset($serviceDetailKeys[$currentRoute])) {
+        $sk = $serviceDetailKeys[$currentRoute];
+        $pageTitle = __('messages.page_service_detail.' . $sk . '.hero_title');
+        $pageDescription = __('messages.page_service_detail.' . $sk . '.hero_subtitle');
+    } else {
+        $pageTitle = $seoTitles[$currentRoute] ?? $seoTitles['home'];
+        $pageDescription = $seoDescriptions[$currentRoute] ?? $seoDescriptions['home'];
+    }
+    $seoTitle = isset($seoTitle) ? $seoTitle : $pageTitle . ' | ' . config('app.brand');
+    $seoDescription = isset($seoDescription) ? $seoDescription : \Illuminate\Support\Str::limit($pageDescription, 155);
+    $defaultKeywords = 'LIMS, Laboratory Information Management System, penjualan LIMS, jual LIMS, LIMS Indonesia, software LIMS farmasi, PT Abifa Teknik Indonesia, GxP consultation, Computer System Validation CSV, farmasi Indonesia, biopharmaceutical, food beverages, Quality Management System, Data Integrity, CQV, consulting training farmasi';
+    $seoKeywords = isset($seoKeywords) ? $seoKeywords : $defaultKeywords;
+    $seoImage = isset($seoImage) ? $seoImage : asset('assets/img/mockup-4.png');
+    $seoImageAbsolute = str_starts_with($seoImage, 'http') ? $seoImage : url($seoImage);
+    $canonicalUrl = isset($canonicalUrl) ? $canonicalUrl : url()->current();
+    $locale = str_replace('_', '-', app()->getLocale());
+    $altLocale = $locale === 'id' ? 'en' : 'id';
+@endphp
+
+<title>{{ $seoTitle }}</title>
+<meta name="description" content="{{ $seoDescription }}">
+<meta name="keywords" content="{{ $seoKeywords }}">
+<meta name="author" content="{{ config('app.brand') }}">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#2596be">
+<link rel="canonical" href="{{ $canonicalUrl }}">
+
+{{-- Hreflang - Alternate language untuk SEO multilingual --}}
+<link rel="alternate" hreflang="{{ $locale }}" href="{{ $canonicalUrl }}">
+<link rel="alternate" hreflang="x-default" href="{{ url()->current() }}">
+
+{{-- Google Search Console - Verifikasi di .env: GOOGLE_SITE_VERIFICATION=xxx --}}
+@if (config('app.google_site_verification'))
+    <meta name="google-site-verification" content="{{ config('app.google_site_verification') }}">
+@endif
+
+{{-- JSON-LD Schema - Organization & WebSite (untuk rich results di Google) --}}
+<script type="application/ld+json">
+{!! json_encode([
+    '@context' => 'https://schema.org',
+    '@type' => 'Organization',
+    'name' => config('app.brand'),
+    'url' => config('app.url'),
+    'logo' => asset('assets/img/mockup-4.png'),
+    'address' => [
+        '@type' => 'PostalAddress',
+        'streetAddress' => config('app.address'),
+    ],
+    'contactPoint' => [
+        '@type' => 'ContactPoint',
+        'email' => config('app.email'),
+        'contactType' => 'customer service',
+        'availableLanguage' => ['Indonesian', 'English'],
+    ],
+    'sameAs' => array_values(array_filter([config('app.instagram'), config('app.linkedin'), config('app.facebook'), config('app.twitter')])),
+]) !!}
+</script>
+<script type="application/ld+json">
+{!! json_encode([
+    '@context' => 'https://schema.org',
+    '@type' => 'WebSite',
+    'name' => config('app.brand'),
+    'url' => config('app.url'),
+    'description' => $seoDescription,
+    'publisher' => ['@type' => 'Organization', 'name' => config('app.brand')],
+    'inLanguage' => ['id', 'en'],
+]) !!}
+</script>
+
+{{-- Product/Service Schema untuk halaman LIMS - optimasi pencarian "penjualan product LIMS" --}}
+@if (isset($serviceDetailKeys[$currentRoute]) && $serviceDetailKeys[$currentRoute] === 'lims')
+<script type="application/ld+json">
+{!! json_encode([
+    '@context' => 'https://schema.org',
+    '@type' => 'Product',
+    'name' => 'LIMS — Laboratory Information Management System',
+    'description' => 'Software LIMS untuk industri farmasi, biopharmaceutical, dan food & beverages. Penjualan, implementasi, validasi CSV, dan training. Data integrity, GxP compliance, FDA 21 CFR Part 11.',
+    'image' => asset('assets/img/mockup-4.png'),
+    'brand' => ['@type' => 'Brand', 'name' => config('app.brand')],
+    'offers' => [
+        '@type' => 'Offer',
+        'url' => $canonicalUrl,
+        'priceCurrency' => 'IDR',
+        'availability' => 'https://schema.org/InStock',
+        'seller' => ['@type' => 'Organization', 'name' => config('app.brand')],
+    ],
+    'url' => $canonicalUrl,
+]) !!}
+</script>
+<script type="application/ld+json">
+{!! json_encode([
+    '@context' => 'https://schema.org',
+    '@type' => 'Service',
+    'name' => 'Penjualan & Implementasi LIMS Indonesia',
+    'description' => 'Layanan penjualan software LIMS, implementasi, validasi CSV, dan training untuk laboratorium farmasi, biopharmaceutical, food & beverages. PT Abifa Teknik Indonesia.',
+    'provider' => ['@type' => 'Organization', 'name' => config('app.brand')],
+    'areaServed' => 'ID',
+    'url' => $canonicalUrl,
+]) !!}
+</script>
+@endif
+
+{{-- BreadcrumbList - navigasi untuk rich results --}}
+@if (isset($serviceDetailKeys[$currentRoute]))
+<script type="application/ld+json">
+{!! json_encode([
+    '@context' => 'https://schema.org',
+    '@type' => 'BreadcrumbList',
+    'itemListElement' => [
+        ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => config('app.url') . '/'],
+        ['@type' => 'ListItem', 'position' => 2, 'name' => 'Services', 'item' => config('app.url') . '/services'],
+        ['@type' => 'ListItem', 'position' => 3, 'name' => $pageTitle ?? 'Service', 'item' => $canonicalUrl],
+    ],
+]) !!}
+</script>
+@endif
+
+{{-- Google AdSense - Publisher ID di .env: GOOGLE_ADSENSE_ID=ca-pub-xxx --}}
+@if (config('app.google_adsense_id'))
+    <script async
+        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ config('app.google_adsense_id') }}"
+        crossorigin="anonymous"></script>
+@endif
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ $canonicalUrl }}">
+<meta property="og:title" content="{{ $seoTitle }}">
+<meta property="og:description" content="{{ $seoDescription }}">
+<meta property="og:image" content="{{ $seoImageAbsolute }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="{{ $locale }}">
+<meta property="og:site_name" content="{{ config('app.brand') }}">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="{{ $canonicalUrl }}">
+<meta name="twitter:title" content="{{ $seoTitle }}">
+<meta name="twitter:description" content="{{ $seoDescription }}">
+<meta name="twitter:image" content="{{ $seoImageAbsolute }}">
+
+<!-- Favicons - Support all devices -->
+<link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ asset('favicon-16x16.png') }}">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}">
+<link rel="manifest" href="{{ asset('site.webmanifest') }}">
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+<link
+    href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Raleway:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+<!-- Vendor CSS Files -->
+<link href="{{ asset('assets/vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+<link href="{{ asset('assets/vendor/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
+<link href="{{ asset('assets/vendor/aos/aos.css') }}" rel="stylesheet">
+<link href="{{ asset('assets/vendor/glightbox/css/glightbox.min.css') }}" rel="stylesheet">
+<link href="{{ asset('assets/vendor/swiper/swiper-bundle.min.css') }}" rel="stylesheet">
+
+<!-- Main CSS File -->
+<link href="{{ asset('assets/scss/main.css') }}" rel="stylesheet">
+@stack('styles')

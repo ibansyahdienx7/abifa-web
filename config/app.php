@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Laravel'),
+    'name' => env('APP_NAME'),
 
     /*
     |--------------------------------------------------------------------------
@@ -26,7 +26,7 @@ return [
     |
     */
 
-    'env' => env('APP_ENV', 'production'),
+    'env' => env('APP_ENV'),
 
     /*
     |--------------------------------------------------------------------------
@@ -39,7 +39,7 @@ return [
     |
     */
 
-    'debug' => (bool) env('APP_DEBUG', false),
+    'debug' => (bool) env('APP_DEBUG'),
 
     /*
     |--------------------------------------------------------------------------
@@ -52,7 +52,7 @@ return [
     |
     */
 
-    'url' => env('APP_URL', 'http://localhost'),
+    'url' => env('APP_URL'),
 
     /*
     |--------------------------------------------------------------------------
@@ -65,7 +65,7 @@ return [
     |
     */
 
-    'timezone' => 'UTC',
+    'timezone' => env('APP_TIMEZONE'),
 
     /*
     |--------------------------------------------------------------------------
@@ -78,11 +78,11 @@ return [
     |
     */
 
-    'locale' => env('APP_LOCALE', 'en'),
+    'locale' => env('APP_LOCALE', 'id'),
 
-    'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
+    'fallback_locale' => env('APP_FALLBACK_LOCALE', 'id'),
 
-    'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
+    'faker_locale' => env('APP_FAKER_LOCALE'),
 
     /*
     |--------------------------------------------------------------------------
@@ -123,4 +123,28 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    'brand' => 'Abifa Teknik Indonesia',
+
+    'whatsapp' => '6281283803024',
+
+    'address' => 'INFINITI OFFICE, PERMATA REGENCY D/37, Jakarta Barat, Indonesia',
+
+    'email' => 'admin@abi-fa.net',
+
+    'longlat' => '-6.1750,106.7920',
+
+    'facebook' => '',
+    'instagram' => 'https://www.instagram.com/abifateknik.id/',
+    'linkedin' => '',
+    'twitter' => '',
+
+    /*
+    |--------------------------------------------------------------------------
+    | Google Services (Search Console & AdSense)
+    |--------------------------------------------------------------------------
+    | GOOGLE_SITE_VERIFICATION: Dapatkan di https://search.google.com/search-console
+    | GOOGLE_ADSENSE_ID: Publisher ID dari https://www.google.com/adsense (format: ca-pub-xxx)
+    */
+    'google_site_verification' => env('GOOGLE_SITE_VERIFICATION'),
+    'google_adsense_id' => env('GOOGLE_ADSENSE_ID'),
 ];
