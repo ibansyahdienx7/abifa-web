@@ -184,12 +184,24 @@
 <meta name="twitter:description" content="{{ $seoDescription }}">
 <meta name="twitter:image" content="{{ $seoImageAbsolute }}">
 
-<!-- Favicons - Support all devices -->
-<link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
-<link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}">
-<link rel="icon" type="image/png" sizes="16x16" href="{{ asset('favicon-16x16.png') }}">
-<link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}">
-<link rel="manifest" href="{{ asset('site.webmanifest') }}">
+{{-- Favicons - Support all platforms (Chrome, Firefox, Safari, Edge, Android, iOS, Windows) --}}
+@php
+    $faviconBase = rtrim(config('app.url'), '/');
+@endphp
+<link rel="icon" type="image/x-icon" href="{{ $faviconBase }}/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ $faviconBase }}/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ $faviconBase }}/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="48x48" href="{{ $faviconBase }}/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ $faviconBase }}/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="152x152" href="{{ $faviconBase }}/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="120x120" href="{{ $faviconBase }}/apple-touch-icon.png">
+<meta name="msapplication-TileColor" content="#2596be">
+<meta name="msapplication-config" content="{{ $faviconBase }}/browserconfig.xml">
+<link rel="manifest" href="{{ route('manifest') }}">
+{{-- PWA: iOS/tablet Add to Home Screen --}}
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="{{ config('app.brand') }}">
 
 <!-- Fonts -->
 <link href="https://fonts.googleapis.com" rel="preconnect">

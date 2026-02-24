@@ -11,6 +11,30 @@ use Inertia\Inertia;
 use Laravel\Fortify\Features;
 
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
+
+Route::get('/site.webmanifest', function () {
+    $base = rtrim(config('app.url'), '/');
+    return response()->json([
+        'name' => config('app.brand'),
+        'short_name' => config('app.brand'),
+        'description' => 'LIMS, GxP, CSV, CQV & Training untuk industri farmasi, biopharmaceutical, food & beverages.',
+        'start_url' => '/',
+        'scope' => '/',
+        'id' => '/',
+        'display' => 'standalone',
+        'orientation' => 'any',
+        'theme_color' => '#2596be',
+        'background_color' => '#ffffff',
+        'categories' => ['business', 'productivity'],
+        'icons' => [
+            ['src' => "{$base}/android-chrome-192x192.png", 'sizes' => '192x192', 'type' => 'image/png', 'purpose' => 'any'],
+            ['src' => "{$base}/android-chrome-512x512.png", 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'any maskable'],
+        ],
+    ], 200, [
+        'Content-Type' => 'application/manifest+json',
+        'Cache-Control' => 'public, max-age=86400',
+    ]);
+})->name('manifest');
 Route::get('/robots.txt', function () {
     $sitemap = url('/sitemap.xml');
     return response("User-agent: *\nDisallow:\n\nSitemap: {$sitemap}\n", 200, ['Content-Type' => 'text/plain']);

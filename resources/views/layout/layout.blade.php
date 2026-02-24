@@ -27,6 +27,16 @@
     <script src="https://cdn.jsdelivr.net/npm/@ckeditor/ckeditor5-build-classic@41.0.0/build/ckeditor.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" crossorigin="anonymous" defer></script>
     <script src="{{ asset('assets/js/app.js') }}" defer></script>
+    {{-- PWA: Service Worker registration for installability (Android, desktop, tablet) --}}
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('{{ asset('sw.js') }}', { scope: '/' })
+                    .then(function () {})
+                    .catch(function () {});
+            });
+        }
+    </script>
 </body>
 
 </html>
