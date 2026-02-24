@@ -24,8 +24,9 @@
     <script src="{{ asset('assets/vendor/purecounter/purecounter_vanilla.js') }}" defer></script>
     <script src="{{ asset('assets/vendor/typed.js/typed.umd.js') }}" defer></script>
     <script src="{{ asset('assets/vendor/swiper/swiper-bundle.min.js') }}" defer></script>
-    @stack('scripts')
-    <script src="{{ asset('assets/js/main.js') }}" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@ckeditor/ckeditor5-build-classic@41.0.0/build/ckeditor.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" crossorigin="anonymous" defer></script>
+    <script src="{{ asset('assets/js/app.js') }}" defer></script>
 </body>
 
 </html>

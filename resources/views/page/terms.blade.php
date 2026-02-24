@@ -32,8 +32,8 @@
                     <p class="text-white-50">{{ __('messages.legal.terms_disclaimer_desc') }}</p>
                 </div>
 
-                <div class="p-4 rounded" style="background: var(--surface-color); border: 1px solid color-mix(in srgb, var(--accent-color), transparent 85%);">
-                    <p class="mb-0">{{ __('messages.legal.terms_contact') }} <a href="{{ route('contact') }}" style="color: var(--accent-color);">{{ __('messages.contact.title') }}</a></p>
+                <div class="p-4 rounded page-card-surface-accent">
+                    <p class="mb-0">{{ __('messages.legal.terms_contact') }} <a href="{{ route('contact') }}" class="text-accent">{{ __('messages.contact.title') }}</a></p>
                 </div>
 
                 <div class="mt-4">

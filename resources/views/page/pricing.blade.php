@@ -11,21 +11,20 @@
         <h2 class="text-center mb-5" data-aos="fade-up">{{ __('messages.page_pricing.package_title') }}</h2>
         <div class="row g-4">
             <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
-                <div class="pricing-card p-4 rounded h-100" style="background: var(--surface-color);">
+                <div class="pricing-card p-4 rounded h-100 page-card-surface-alt">
                     <h5 class="text-warning mb-3">{{ __('messages.page_pricing.package_starter') }}</h5>
                     <p class="text-white mb-0">{{ __('messages.page_pricing.package_starter_desc') }}</p>
                 </div>
             </div>
             <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
-                <div class="pricing-card p-4 rounded h-100 border border-warning"
-                    style="background: var(--surface-color);">
+                <div class="pricing-card p-4 rounded h-100 border border-warning page-card-surface-alt">
                     <span class="badge bg-warning text-dark mb-2">Popular</span>
                     <h5 class="text-warning mb-3">{{ __('messages.page_pricing.package_pro') }}</h5>
                     <p class="text-white mb-0">{{ __('messages.page_pricing.package_pro_desc') }}</p>
                 </div>
             </div>
             <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
-                <div class="pricing-card p-4 rounded h-100" style="background: var(--surface-color);">
+                <div class="pricing-card p-4 rounded h-100 page-card-surface-alt">
                     <h5 class="text-warning mb-3">{{ __('messages.page_pricing.package_enterprise') }}</h5>
                     <p class="text-white mb-0">{{ __('messages.page_pricing.package_enterprise_desc') }}</p>
                 </div>
@@ -85,8 +84,7 @@
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-lg-8" data-aos="fade-up">
-                <div class="p-5 rounded text-center"
-                    style="background: var(--surface-color); border: 2px dashed var(--accent-color);">
+                <div class="p-5 rounded text-center page-card-dashed">
                     <h4 class="mb-3">{{ __('messages.page_pricing.custom_title') }}</h4>
                     <p class="text-white mb-4">{{ __('messages.page_pricing.custom_desc') }}</p>
                     <div class="mb-4">

@@ -52,24 +52,21 @@
         </p>
         <div class="row g-4">
             <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
-                <div class="p-4 rounded h-100"
-                    style="background: var(--surface-color); border: 1px solid rgba(255,255,255,0.06);">
+                <div class="p-4 rounded h-100 page-card-surface-alt">
                     <i class="bi bi-box-seam text-warning fs-2 mb-3 d-block"></i>
                     <h5 class="text-warning mb-3">{{ __('messages.page_about.product_sample') }}</h5>
                     <p class="mb-0 text-white-50">{{ __('messages.page_about.product_sample_desc') }}</p>
                 </div>
             </div>
             <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
-                <div class="p-4 rounded h-100"
-                    style="background: var(--surface-color); border: 1px solid rgba(255,255,255,0.06);">
+                <div class="p-4 rounded h-100 page-card-surface-alt">
                     <i class="bi bi-shield-check text-warning fs-2 mb-3 d-block"></i>
                     <h5 class="text-warning mb-3">{{ __('messages.page_about.product_quality') }}</h5>
                     <p class="mb-0 text-white-50">{{ __('messages.page_about.product_quality_desc') }}</p>
                 </div>
             </div>
             <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
-                <div class="p-4 rounded h-100"
-                    style="background: var(--surface-color); border: 1px solid rgba(255,255,255,0.06);">
+                <div class="p-4 rounded h-100 page-card-surface-alt">
                     <i class="bi bi-graph-up-arrow text-warning fs-2 mb-3 d-block"></i>
                     <h5 class="text-warning mb-3">{{ __('messages.page_about.product_reporting') }}</h5>
                     <p class="mb-0 text-white-50">{{ __('messages.page_about.product_reporting_desc') }}</p>
@@ -87,29 +84,29 @@
         </p>
         <div class="row g-4 align-items-start">
             <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
-                <div class="about-chart-card p-4 rounded h-100" style="background: var(--surface-color);">
+                <div class="about-chart-card p-4 rounded h-100 page-card-surface-alt">
                     <h6 class="text-warning mb-2">{{ __('messages.page_about.chart_industry_title') }}</h6>
                     <p class="small text-white-50 mb-3">{{ __('messages.page_about.chart_industry_desc') }}</p>
-                    <div class="position-relative" style="height: 220px;">
-                        <canvas id="aboutChartIndustry"></canvas>
+                    <div class="position-relative page-chart-height">
+                        <canvas id="aboutChartIndustry" data-labels="{{ __('messages.page_about.chart_pharma') }},{{ __('messages.page_about.chart_bio') }},{{ __('messages.page_about.chart_food') }}"></canvas>
                     </div>
                 </div>
             </div>
             <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
-                <div class="about-chart-card p-4 rounded h-100" style="background: var(--surface-color);">
+                <div class="about-chart-card p-4 rounded h-100 page-card-surface-alt">
                     <h6 class="text-warning mb-2">{{ __('messages.page_about.chart_services_title') }}</h6>
                     <p class="small text-white-50 mb-3">{{ __('messages.page_about.chart_services_desc') }}</p>
-                    <div class="position-relative" style="height: 220px;">
-                        <canvas id="aboutChartServices"></canvas>
+                    <div class="position-relative page-chart-height">
+                        <canvas id="aboutChartServices" data-labels="{{ __('messages.page_about.chart_software') }},{{ __('messages.page_about.chart_implementation') }},{{ __('messages.page_about.chart_validation') }},{{ __('messages.page_about.chart_training') }}"></canvas>
                     </div>
                 </div>
             </div>
             <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
-                <div class="about-chart-card p-4 rounded h-100" style="background: var(--surface-color);">
+                <div class="about-chart-card p-4 rounded h-100 page-card-surface-alt">
                     <h6 class="text-warning mb-2">{{ __('messages.page_about.chart_capabilities_title') }}</h6>
                     <p class="small text-white-50 mb-3">{{ __('messages.page_about.chart_capabilities_desc') }}</p>
-                    <div class="position-relative" style="height: 220px;">
-                        <canvas id="aboutChartCapabilities"></canvas>
+                    <div class="position-relative page-chart-height">
+                        <canvas id="aboutChartCapabilities" data-labels="{{ __('messages.page_about.chart_sample') }},{{ __('messages.page_about.chart_quality') }},{{ __('messages.page_about.chart_reporting') }}"></canvas>
                     </div>
                 </div>
             </div>
@@ -125,21 +122,21 @@
         </p>
         <div class="row g-4">
             <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
-                <div class="p-4 rounded text-center h-100" style="background: var(--surface-color);">
+                <div class="p-4 rounded text-center h-100 page-card-surface-alt">
                     <i class="bi bi-capsule text-warning fs-1 mb-2"></i>
                     <h6 class="text-warning mb-2">{{ __('messages.page_about.industries_pharma') }}</h6>
                     <p class="mb-0 small text-white-50">{{ __('messages.page_about.industries_pharma_desc') }}</p>
                 </div>
             </div>
             <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
-                <div class="p-4 rounded text-center h-100" style="background: var(--surface-color);">
+                <div class="p-4 rounded text-center h-100 page-card-surface-alt">
                     <i class="bi bi-droplet text-warning fs-1 mb-2"></i>
                     <h6 class="text-warning mb-2">{{ __('messages.page_about.industries_bio') }}</h6>
                     <p class="mb-0 small text-white-50">{{ __('messages.page_about.industries_bio_desc') }}</p>
                 </div>
             </div>
             <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
-                <div class="p-4 rounded text-center h-100" style="background: var(--surface-color);">
+                <div class="p-4 rounded text-center h-100 page-card-surface-alt">
                     <i class="bi bi-cup-hot text-warning fs-1 mb-2"></i>
                     <h6 class="text-warning mb-2">{{ __('messages.page_about.industries_food') }}</h6>
                     <p class="mb-0 small text-white-50">{{ __('messages.page_about.industries_food_desc') }}</p>
@@ -216,19 +213,19 @@
         <h2 class="text-center mb-5" data-aos="fade-up">{{ __('messages.page_about.why_title') }}</h2>
         <div class="row g-4">
             <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
-                <div class="p-4 rounded" style="background: var(--surface-color);">
+                <div class="p-4 rounded page-card-surface-alt">
                     <i class="bi bi-shield-check text-warning fs-2 mb-3 d-block"></i>
                     <p class="mb-0">{{ __('messages.page_about.why_1') }}</p>
                 </div>
             </div>
             <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
-                <div class="p-4 rounded" style="background: var(--surface-color);">
+                <div class="p-4 rounded page-card-surface-alt">
                     <i class="bi bi-geo-alt text-warning fs-2 mb-3 d-block"></i>
                     <p class="mb-0">{{ __('messages.page_about.why_2') }}</p>
                 </div>
             </div>
             <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
-                <div class="p-4 rounded" style="background: var(--surface-color);">
+                <div class="p-4 rounded page-card-surface-alt">
                     <i class="bi bi-headset text-warning fs-2 mb-3 d-block"></i>
                     <p class="mb-0">{{ __('messages.page_about.why_3') }}</p>
                 </div>
@@ -279,113 +276,3 @@
     </div>
 </section>
 
-@push('scripts')
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" crossorigin="anonymous"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            if (typeof Chart === 'undefined') return;
-            var colors = {
-                teal: '#2596be',
-                tealLight: '#2ea8d4',
-                amber: '#e8a82c',
-                amberLight: '#f0b84d',
-                gray: 'rgba(255,255,255,0.3)'
-            };
-            Chart.defaults.color = 'rgba(255,255,255,0.8)';
-            Chart.defaults.borderColor = 'rgba(255,255,255,0.08)';
-
-            new Chart(document.getElementById('aboutChartIndustry'), {
-                type: 'doughnut',
-                data: {
-                    labels: ['{{ __('messages.page_about.chart_pharma') }}',
-                        '{{ __('messages.page_about.chart_bio') }}',
-                        '{{ __('messages.page_about.chart_food') }}'
-                    ],
-                    datasets: [{
-                        data: [45, 35, 20],
-                        backgroundColor: [colors.teal, colors.amber, colors.tealLight],
-                        borderWidth: 0
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    cutout: '65%',
-                    plugins: {
-                        legend: {
-                            position: 'bottom'
-                        }
-                    }
-                }
-            });
-
-            new Chart(document.getElementById('aboutChartServices'), {
-                type: 'doughnut',
-                data: {
-                    labels: ['{{ __('messages.page_about.chart_software') }}',
-                        '{{ __('messages.page_about.chart_implementation') }}',
-                        '{{ __('messages.page_about.chart_validation') }}',
-                        '{{ __('messages.page_about.chart_training') }}'
-                    ],
-                    datasets: [{
-                        data: [30, 25, 25, 20],
-                        backgroundColor: [colors.teal, colors.amber, colors.tealLight, colors
-                            .amberLight
-                        ],
-                        borderWidth: 0
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    cutout: '65%',
-                    plugins: {
-                        legend: {
-                            position: 'bottom'
-                        }
-                    }
-                }
-            });
-
-            new Chart(document.getElementById('aboutChartCapabilities'), {
-                type: 'bar',
-                data: {
-                    labels: ['{{ __('messages.page_about.chart_sample') }}',
-                        '{{ __('messages.page_about.chart_quality') }}',
-                        '{{ __('messages.page_about.chart_reporting') }}'
-                    ],
-                    datasets: [{
-                        label: '{{ __('messages.page_about.chart_capabilities_title') }}',
-                        data: [95, 92, 88],
-                        backgroundColor: [colors.teal, colors.amber, colors.tealLight],
-                        borderRadius: 8,
-                        borderSkipped: false
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    indexAxis: 'y',
-                    scales: {
-                        x: {
-                            max: 100,
-                            grid: {
-                                color: 'rgba(255,255,255,0.06)'
-                            }
-                        },
-                        y: {
-                            grid: {
-                                display: false
-                            }
-                        }
-                    },
-                    plugins: {
-                        legend: {
-                            display: false
-                        }
-                    }
-                }
-            });
-        });
-    </script>
-@endpush

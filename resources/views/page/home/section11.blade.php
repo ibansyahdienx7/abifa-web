@@ -8,43 +8,37 @@
 
         <div class="row g-4 align-items-stretch">
             <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
-                <div class="about-chart-card p-4 rounded h-100"
-                    style="background: var(--surface-color); border: 1px solid rgba(255,255,255,0.06);">
+                <div class="about-chart-card p-4 rounded h-100 page-card-surface-alt">
                     <div class="d-flex align-items-center gap-3 mb-3">
-                        <div class="rounded-3 d-flex align-items-center justify-content-center"
-                            style="width: 48px; height: 48px; background: color-mix(in srgb, var(--accent-color), transparent 85%);">
-                            <i class="bi bi-box-seam" style="color: var(--accent-color); font-size: 1.5rem;"></i>
+                        <div class="icon-box-accent rounded d-flex align-items-center justify-content-center">
+                            <i class="bi bi-box-seam"></i>
                         </div>
                     </div>
-                    <h5 class="mb-2" style="color: var(--heading-color);">
+                    <h5 class="mb-2">
                         {{ __('messages.page_about.product_sample') }}</h5>
                     <p class="small text-white-50 mb-0">{{ __('messages.page_about.product_sample_desc') }}</p>
                 </div>
             </div>
             <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
-                <div class="about-chart-card p-4 rounded h-100"
-                    style="background: var(--surface-color); border: 1px solid rgba(255,255,255,0.06);">
+                <div class="about-chart-card p-4 rounded h-100 page-card-surface-alt">
                     <div class="d-flex align-items-center gap-3 mb-3">
-                        <div class="rounded-3 d-flex align-items-center justify-content-center"
-                            style="width: 48px; height: 48px; background: color-mix(in srgb, var(--accent-color), transparent 85%);">
-                            <i class="bi bi-shield-check" style="color: var(--accent-color); font-size: 1.5rem;"></i>
+                        <div class="icon-box-accent rounded d-flex align-items-center justify-content-center">
+                            <i class="bi bi-shield-check"></i>
                         </div>
                     </div>
-                    <h5 class="mb-2" style="color: var(--heading-color);">
+                    <h5 class="mb-2">
                         {{ __('messages.page_about.product_quality') }}</h5>
                     <p class="small text-white-50 mb-0">{{ __('messages.page_about.product_quality_desc') }}</p>
                 </div>
             </div>
             <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
-                <div class="about-chart-card p-4 rounded h-100"
-                    style="background: var(--surface-color); border: 1px solid rgba(255,255,255,0.06);">
+                <div class="about-chart-card p-4 rounded h-100 page-card-surface-alt">
                     <div class="d-flex align-items-center gap-3 mb-3">
-                        <div class="rounded-3 d-flex align-items-center justify-content-center"
-                            style="width: 48px; height: 48px; background: color-mix(in srgb, var(--accent-color), transparent 85%);">
-                            <i class="bi bi-graph-up-arrow" style="color: var(--accent-color); font-size: 1.5rem;"></i>
+                        <div class="icon-box-accent rounded d-flex align-items-center justify-content-center">
+                            <i class="bi bi-graph-up-arrow"></i>
                         </div>
                     </div>
-                    <h5 class="mb-2" style="color: var(--heading-color);">
+                    <h5 class="mb-2">
                         {{ __('messages.page_about.product_reporting') }}</h5>
                     <p class="small text-white-50 mb-0">{{ __('messages.page_about.product_reporting_desc') }}</p>
                 </div>

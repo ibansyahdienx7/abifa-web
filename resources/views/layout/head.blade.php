@@ -51,7 +51,8 @@
     }
     $seoTitle = isset($seoTitle) ? $seoTitle : $pageTitle . ' | ' . config('app.brand');
     $seoDescription = isset($seoDescription) ? $seoDescription : \Illuminate\Support\Str::limit($pageDescription, 155);
-    $defaultKeywords = 'LIMS, Laboratory Information Management System, penjualan LIMS, jual LIMS, LIMS Indonesia, software LIMS farmasi, PT Abifa Teknik Indonesia, GxP consultation, Computer System Validation CSV, farmasi Indonesia, biopharmaceutical, food beverages, Quality Management System, Data Integrity, CQV, consulting training farmasi';
+    $defaultKeywords =
+        'LIMS, Laboratory Information Management System, penjualan LIMS, jual LIMS, LIMS Indonesia, software LIMS farmasi, PT Abifa Teknik Indonesia, GxP consultation, Computer System Validation CSV, farmasi Indonesia, biopharmaceutical, food beverages, Quality Management System, Data Integrity, CQV, consulting training farmasi';
     $seoKeywords = isset($seoKeywords) ? $seoKeywords : $defaultKeywords;
     $seoImage = isset($seoImage) ? $seoImage : asset('assets/img/mockup-4.png');
     $seoImageAbsolute = str_starts_with($seoImage, 'http') ? $seoImage : url($seoImage);
@@ -112,7 +113,7 @@
 
 {{-- Product/Service Schema untuk halaman LIMS - optimasi pencarian "penjualan product LIMS" --}}
 @if (isset($serviceDetailKeys[$currentRoute]) && $serviceDetailKeys[$currentRoute] === 'lims')
-<script type="application/ld+json">
+    <script type="application/ld+json">
 {!! json_encode([
     '@context' => 'https://schema.org',
     '@type' => 'Product',
@@ -130,7 +131,7 @@
     'url' => $canonicalUrl,
 ]) !!}
 </script>
-<script type="application/ld+json">
+    <script type="application/ld+json">
 {!! json_encode([
     '@context' => 'https://schema.org',
     '@type' => 'Service',
@@ -145,7 +146,7 @@
 
 {{-- BreadcrumbList - navigasi untuk rich results --}}
 @if (isset($serviceDetailKeys[$currentRoute]))
-<script type="application/ld+json">
+    <script type="application/ld+json">
 {!! json_encode([
     '@context' => 'https://schema.org',
     '@type' => 'BreadcrumbList',
@@ -206,4 +207,3 @@
 
 <!-- Main CSS File -->
 <link href="{{ asset('assets/scss/main.css') }}" rel="stylesheet">
-@stack('styles')

@@ -38,10 +38,10 @@
                 </div>
 
                 <div class="p-4 rounded"
-                    style="background: var(--surface-color); border: 1px solid color-mix(in srgb, var(--accent-color), transparent 85%);">
+                    class="page-card-surface-accent">
                     <p class="mb-0">
                         {{ __('messages.legal.privacy_contact') }}
-                        <a href="mailto:{{ config('app.email') }}" style="color: var(--accent-color);">
+                        <a href="mailto:{{ config('app.email') }}" class="text-accent">
                             {{ config('app.email') }}
                         </a>
                     </p>

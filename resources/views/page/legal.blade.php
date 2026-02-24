@@ -14,8 +14,7 @@
                 <div class="row g-3">
                     <div class="col-12">
                         <a href="{{ route('privacy') }}"
-                            class="d-flex align-items-center p-4 rounded text-decoration-none"
-                            style="background: var(--surface-color); border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%); transition: all 0.3s;">
+                            class="d-flex align-items-center p-4 rounded text-decoration-none page-card-surface">
                             <i class="bi bi-shield-check text-info fs-2 me-3"></i>
                             <div>
                                 <h5 class="mb-1">{{ __('messages.footer.privacy_policy') }}</h5>
@@ -26,8 +25,7 @@
                     </div>
                     <div class="col-12">
                         <a href="{{ route('cookie') }}"
-                            class="d-flex align-items-center p-4 rounded text-decoration-none"
-                            style="background: var(--surface-color); border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%); transition: all 0.3s;">
+                            class="d-flex align-items-center p-4 rounded text-decoration-none page-card-surface">
                             <i class="bi bi-cookie text-info fs-2 me-3"></i>
                             <div>
                                 <h5 class="mb-1">{{ __('messages.footer.cookie_policy') }}</h5>
@@ -38,8 +36,7 @@
                     </div>
                     <div class="col-12">
                         <a href="{{ route('terms') }}"
-                            class="d-flex align-items-center p-4 rounded text-decoration-none"
-                            style="background: var(--surface-color); border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%); transition: all 0.3s;">
+                            class="d-flex align-items-center p-4 rounded text-decoration-none page-card-surface">
                             <i class="bi bi-file-text text-info fs-2 me-3"></i>
                             <div>
                                 <h5 class="mb-1">{{ __('messages.footer.terms_of_use') }}</h5>

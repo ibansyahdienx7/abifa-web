@@ -14,7 +14,7 @@
                 <div class="pricing-card popular text-center p-5">
                     <div class="plan-header">
                         <div class="plan-icon mx-auto mb-3">
-                            <i class="bi bi-whatsapp" style="font-size: 3rem;"></i>
+                            <i class="bi bi-whatsapp whatsapp-icon-lg"></i>
                         </div>
                         <h3>{{ __('messages.pricing.consultation') }}</h3>
                         <p>{{ __('messages.pricing.consultation_desc') }}</p>
