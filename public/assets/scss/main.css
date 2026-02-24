@@ -117,10 +117,10 @@ html {
 body {
   color: var(--default-color);
   background-color: var(--background-color);
-  background-image: url("../img/particle-network.svg"), radial-gradient(ellipse 70% 50% at 20% 10%, color-mix(in srgb, var(--accent-teal), transparent 94%) 0%, transparent 85%), radial-gradient(ellipse 50% 40% at 75% 45%, color-mix(in srgb, var(--accent-color), transparent 96%) 0%, transparent 55%), radial-gradient(ellipse 45% 35% at 85% 75%, color-mix(in srgb, var(--accent-color), transparent 95%) 0%, transparent 50%), linear-gradient(180deg, var(--background-color) 0%, var(--background-color) 100%);
-  background-size: cover, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
-  background-position: 50% 50%, 0 0, 0 0, 0 0, 0 0;
-  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.4) 100%), url("../img/particle-network.svg"), radial-gradient(ellipse 70% 50% at 20% 10%, color-mix(in srgb, var(--accent-teal), transparent 94%) 0%, transparent 85%), radial-gradient(ellipse 50% 40% at 75% 45%, color-mix(in srgb, var(--accent-color), transparent 96%) 0%, transparent 55%), radial-gradient(ellipse 45% 35% at 85% 75%, color-mix(in srgb, var(--accent-color), transparent 95%) 0%, transparent 50%), linear-gradient(180deg, var(--background-color) 0%, var(--background-color) 100%);
+  background-size: cover, cover, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+  background-position: 0 0, 50% 50%, 0 0, 0 0, 0 0, 0 0;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat;
   font-family: var(--default-font);
   line-height: 1.6;
   letter-spacing: 0.01em;
@@ -5018,6 +5018,76 @@ a.btn-features-tabs:hover i {
   color: var(--accent-color) !important;
 }
 
+/*--------------------------------------------------------------
+# Team Section - About Page (Banner + Description)
+--------------------------------------------------------------*/
+.team-section {
+  padding: 0;
+  overflow: hidden;
+}
+
+.team-section-banner {
+  position: relative;
+  background: var(--surface-color);
+  padding: 2.5rem 0;
+  text-align: center;
+  overflow: hidden;
+}
+
+.team-section-banner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(135deg, #e8a82c 0%, #f0b84d 100%);
+  clip-path: polygon(30% 0, 100% 0, 100% 100%, 0 100%);
+  z-index: 0;
+}
+
+.team-section-title {
+  position: relative;
+  z-index: 1;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--heading-color);
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.team-section-desc {
+  background: color-mix(in srgb, var(--default-color), transparent 94%);
+  padding: 2.5rem 0;
+}
+
+.team-section-text {
+  max-width: 42rem;
+  margin: 0 auto;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: color-mix(in srgb, var(--default-color), transparent 15%);
+  font-style: italic;
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  .team-section-banner {
+    padding: 2rem 0;
+  }
+  .team-section-banner::before {
+    width: 55%;
+  }
+  .team-section-title {
+    font-size: 1.5rem;
+  }
+  .team-section-desc {
+    padding: 2rem 1rem;
+  }
+  .team-section-text {
+    font-size: 0.9375rem;
+  }
+}
 /*--------------------------------------------------------------
 # Testimonials Section - Avatar, Rating, Star Input, Form
 --------------------------------------------------------------*/

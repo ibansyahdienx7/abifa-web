@@ -321,6 +321,8 @@ return [
         'founder_title' => 'Founder & Director, PT Abifa Teknik Indonesia',
         'cta_product_title' => 'Siap Transformasi Laboratorium Anda?',
         'cta_product_desc' => 'Produk LIMS kami mencakup manajemen sample & uji, quality & compliance (FDA 21 CFR Part 11), serta reporting & analytics. Dapatkan software, implementasi, validasi CSV, dan training dari satu partner terpercaya.',
+        'team_title' => 'Tim Kami',
+        'team_desc' => 'Tim kami terdiri dari para ahli dari berbagai disiplin ilmu. Apoteker, Teknik Kimia, IT, Statistik, dan profesional lainnya bekerja dengan serius, tekun, dan etis untuk memberikan layanan yang dipersonalisasi kepada klien kami guna membantu mereka mencapai compliance seefisien mungkin.',
     ],
 
     'page_features' => [

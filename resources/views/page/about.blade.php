@@ -146,6 +146,20 @@
     </div>
 </section>
 
+{{-- The Team Section --}}
+<section class="section team-section" data-aos="fade-up">
+    <div class="team-section-banner">
+        <div class="container">
+            <h2 class="team-section-title">{{ __('messages.page_about.team_title') }}</h2>
+        </div>
+    </div>
+    <div class="team-section-desc">
+        <div class="container">
+            <p class="team-section-text">{{ __('messages.page_about.team_desc') }}</p>
+        </div>
+    </div>
+</section>
+
 {{-- Mockup 2: Stats Highlight --}}
 <section class="section">
     <div class="container">
