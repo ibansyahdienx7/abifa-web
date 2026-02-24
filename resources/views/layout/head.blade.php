@@ -3,6 +3,14 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="format-detection" content="telephone=no">
 
+{{-- Google Tag Manager --}}
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WJMFWCP8');</script>
+{{-- End Google Tag Manager --}}
+
 @php
     $currentRoute = $currentRoute ?? (request()->route()?->getName() ?? 'home');
     $serviceDetailKeys = [
@@ -72,6 +80,16 @@
 {{-- Hreflang - Alternate language untuk SEO multilingual --}}
 <link rel="alternate" hreflang="{{ $locale }}" href="{{ $canonicalUrl }}">
 <link rel="alternate" hreflang="x-default" href="{{ url()->current() }}">
+
+{{-- Google tag (gtag.js) --}}
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5LT0NYVEB5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-5LT0NYVEB5');
+</script>
 
 {{-- Google Search Console - Verifikasi di .env: GOOGLE_SITE_VERIFICATION=xxx --}}
 @if (config('app.google_site_verification'))

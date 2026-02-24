@@ -6,6 +6,10 @@
 </head>
 
 <body class="{{ request()->routeIs('home') ? 'index-page' : 'service-details-page' }}">
+    {{-- Google Tag Manager (noscript) --}}
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WJMFWCP8"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    {{-- End Google Tag Manager (noscript) --}}
 
     @include('layout.header')
 
