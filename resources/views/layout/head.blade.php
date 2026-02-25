@@ -62,7 +62,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     $defaultKeywords =
         'LIMS, Laboratory Information Management System, penjualan LIMS, jual LIMS, LIMS Indonesia, software LIMS farmasi, PT Abifa Teknik Indonesia, GxP consultation, Computer System Validation CSV, farmasi Indonesia, biopharmaceutical, food beverages, Quality Management System, Data Integrity, CQV, consulting training farmasi';
     $seoKeywords = isset($seoKeywords) ? $seoKeywords : $defaultKeywords;
-    $seoImage = isset($seoImage) ? $seoImage : asset('assets/img/mockup-4.png');
+    $seoImage = isset($seoImage) ? $seoImage : asset('assets/img/iconlogo.png');
     $seoImageAbsolute = str_starts_with($seoImage, 'http') ? $seoImage : url($seoImage);
     $canonicalUrl = isset($canonicalUrl) ? $canonicalUrl : url()->current();
     $locale = str_replace('_', '-', app()->getLocale());
@@ -103,7 +103,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     '@type' => 'Organization',
     'name' => config('app.brand'),
     'url' => config('app.url'),
-    'logo' => asset('assets/img/mockup-4.png'),
+    'logo' => asset('assets/img/iconlogo.png'),
     'address' => [
         '@type' => 'PostalAddress',
         'streetAddress' => config('app.address'),
@@ -137,7 +137,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     '@type' => 'Product',
     'name' => 'LIMS — Laboratory Information Management System',
     'description' => 'Software LIMS untuk industri farmasi, biopharmaceutical, dan food & beverages. Penjualan, implementasi, validasi CSV, dan training. Data integrity, GxP compliance, FDA 21 CFR Part 11.',
-    'image' => asset('assets/img/mockup-4.png'),
+    'image' => asset('assets/img/iconlogo.png'),
     'brand' => ['@type' => 'Brand', 'name' => config('app.brand')],
     'offers' => [
         '@type' => 'Offer',

@@ -4,9 +4,9 @@
 <header id="header" class="header d-flex align-items-center fixed-top">
     <div class="container position-relative d-flex align-items-center justify-content-between">
 
-        <a href="{{ route('home') }}" class="logo d-flex align-items-center me-auto me-xl-0">
-            <img src="{{ asset('assets/img/mockup-4.png') }}" alt="{{ config('app.brand') }}">
-            {{-- <h1 class="sitename">{{ str_replace('PT.', '', config('app.brand')) }}</h1> --}}
+        <a href="{{ route('home') }}" class="logo d-flex align-items-center gap-2 me-auto me-xl-0 text-decoration-none">
+            <img src="{{ asset('assets/img/iconlogo.png') }}" alt="{{ config('app.brand') }}" class="logo-img">
+            {{-- <span class="sitename">{{ str_replace('PT.', '', config('app.brand')) }}</span> --}}
         </a>
 
         <nav id="navmenu" class="navmenu">
