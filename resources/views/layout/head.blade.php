@@ -60,10 +60,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     $seoTitle = isset($seoTitle) ? $seoTitle : $pageTitle . ' | ' . config('app.brand');
     $seoDescription = isset($seoDescription) ? $seoDescription : \Illuminate\Support\Str::limit($pageDescription, 155);
     $defaultKeywords =
-        'LIMS, Laboratory Information Management System, penjualan LIMS, jual LIMS, LIMS Indonesia, software LIMS farmasi, PT Abifa Teknik Indonesia, GxP consultation, Computer System Validation CSV, farmasi Indonesia, biopharmaceutical, food beverages, Quality Management System, Data Integrity, CQV, consulting training farmasi';
+        'LIMS Indonesia, jual LIMS, penjualan LIMS, software LIMS, LIMS farmasi, Laboratory Information Management System, PT Abifa Teknik Indonesia, GxP Indonesia, CSV validation, Computer System Validation, training GxP, konsultasi LIMS, implementasi LIMS, Data Integrity, CQV, Quality Management System, farmasi Indonesia, biopharmaceutical, food beverages';
     $seoKeywords = isset($seoKeywords) ? $seoKeywords : $defaultKeywords;
     $seoImage = isset($seoImage) ? $seoImage : asset('assets/img/iconlogo.png');
     $seoImageAbsolute = str_starts_with($seoImage, 'http') ? $seoImage : url($seoImage);
+    $seoImageAlt = isset($seoImageAlt) ? $seoImageAlt : (config('app.brand') . ' - LIMS & Consulting Farmasi Indonesia');
     $canonicalUrl = isset($canonicalUrl) ? $canonicalUrl : url()->current();
     $locale = str_replace('_', '-', app()->getLocale());
     $altLocale = $locale === 'id' ? 'en' : 'id';
@@ -75,6 +76,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="author" content="{{ config('app.brand') }}">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#2596be">
+<meta name="geo.region" content="ID">
 <link rel="canonical" href="{{ $canonicalUrl }}">
 
 {{-- Hreflang - Alternate language untuk SEO multilingual --}}
@@ -96,14 +98,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <meta name="google-site-verification" content="{{ config('app.google_site_verification') }}">
 @endif
 
-{{-- JSON-LD Schema - Organization & WebSite (untuk rich results di Google) --}}
+{{-- JSON-LD Schema - Organization & WebSite (URL absolut agar Google baca icon/logo) --}}
+@php
+    $absoluteAppUrl = rtrim(config('app.url'), '/');
+    $absoluteLogo = str_starts_with($absoluteAppUrl, 'http') ? $absoluteAppUrl . '/assets/img/iconlogo.png' : url(asset('assets/img/iconlogo.png'));
+@endphp
 <script type="application/ld+json">
 {!! json_encode([
     '@context' => 'https://schema.org',
     '@type' => 'Organization',
     'name' => config('app.brand'),
-    'url' => config('app.url'),
-    'logo' => asset('assets/img/iconlogo.png'),
+    'url' => $absoluteAppUrl,
+    'logo' => $absoluteLogo,
+    'image' => $absoluteLogo,
     'address' => [
         '@type' => 'PostalAddress',
         'streetAddress' => config('app.address'),
@@ -113,6 +120,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         'email' => config('app.email'),
         'contactType' => 'customer service',
         'availableLanguage' => ['Indonesian', 'English'],
+        'areaServed' => 'ID',
     ],
     'sameAs' => array_values(array_filter([config('app.instagram'), config('app.linkedin'), config('app.facebook'), config('app.twitter')])),
 ]) !!}
@@ -122,10 +130,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     '@context' => 'https://schema.org',
     '@type' => 'WebSite',
     'name' => config('app.brand'),
-    'url' => config('app.url'),
+    'url' => $absoluteAppUrl,
     'description' => $seoDescription,
     'publisher' => ['@type' => 'Organization', 'name' => config('app.brand')],
     'inLanguage' => ['id', 'en'],
+    'potentialAction' => [
+        '@type' => 'SearchAction',
+        'target' => ['@type' => 'EntryPoint', 'urlTemplate' => $absoluteAppUrl . '/services?q={search_term_string}'],
+        'query-input' => 'required name=search_term_string',
+    ],
 ]) !!}
 </script>
 
@@ -184,12 +197,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         crossorigin="anonymous"></script>
 @endif
 
-<!-- Open Graph / Facebook -->
+<!-- Open Graph / Facebook (Google baca untuk rich result) -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="{{ $canonicalUrl }}">
 <meta property="og:title" content="{{ $seoTitle }}">
 <meta property="og:description" content="{{ $seoDescription }}">
 <meta property="og:image" content="{{ $seoImageAbsolute }}">
+<meta property="og:image:alt" content="{{ $seoImageAlt }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="{{ $locale }}">
@@ -201,20 +215,22 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="twitter:title" content="{{ $seoTitle }}">
 <meta name="twitter:description" content="{{ $seoDescription }}">
 <meta name="twitter:image" content="{{ $seoImageAbsolute }}">
+<meta name="twitter:image:alt" content="{{ $seoImageAlt }}">
 
-{{-- Favicons - Support all platforms (Chrome, Firefox, Safari, Edge, Android, iOS, Windows) --}}
+{{-- Favicons - URL absolut agar Google & crawler baca icon --}}
 @php
     $faviconBase = rtrim(config('app.url'), '/');
+    $faviconBaseAbsolute = str_starts_with($faviconBase, 'http') ? $faviconBase : url($faviconBase);
 @endphp
-<link rel="icon" type="image/x-icon" href="{{ $faviconBase }}/favicon.ico">
-<link rel="icon" type="image/png" sizes="32x32" href="{{ $faviconBase }}/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="{{ $faviconBase }}/favicon-16x16.png">
-<link rel="icon" type="image/png" sizes="48x48" href="{{ $faviconBase }}/favicon-32x32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="{{ $faviconBase }}/apple-touch-icon.png">
-<link rel="apple-touch-icon" sizes="152x152" href="{{ $faviconBase }}/apple-touch-icon.png">
-<link rel="apple-touch-icon" sizes="120x120" href="{{ $faviconBase }}/apple-touch-icon.png">
+<link rel="icon" type="image/x-icon" href="{{ $faviconBaseAbsolute }}/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ $faviconBaseAbsolute }}/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ $faviconBaseAbsolute }}/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="48x48" href="{{ $faviconBaseAbsolute }}/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ $faviconBaseAbsolute }}/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="152x152" href="{{ $faviconBaseAbsolute }}/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="120x120" href="{{ $faviconBaseAbsolute }}/apple-touch-icon.png">
 <meta name="msapplication-TileColor" content="#2596be">
-<meta name="msapplication-config" content="{{ $faviconBase }}/browserconfig.xml">
+<meta name="msapplication-config" content="{{ $faviconBaseAbsolute }}/browserconfig.xml">
 <link rel="manifest" href="{{ route('manifest') }}">
 {{-- PWA: iOS/tablet Add to Home Screen --}}
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -235,5 +251,5 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link href="{{ asset('assets/vendor/glightbox/css/glightbox.min.css') }}" rel="stylesheet">
 <link href="{{ asset('assets/vendor/swiper/swiper-bundle.min.css') }}" rel="stylesheet">
 
-<!-- Main CSS File -->
-<link href="{{ asset('assets/scss/main.css') }}" rel="stylesheet">
+<!-- Main CSS File (dikompilasi dari assets/scss/main.scss → assets/css/main.min.css) -->
+<link href="{{ asset('assets/css/main.min.css') }}" rel="stylesheet">

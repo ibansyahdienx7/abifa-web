@@ -161,7 +161,15 @@
 
             if (!isNaN(destLat) && !isNaN(destLng)) {
                 var map = L.map('contact-map', {
-                    scrollWheelZoom: false
+                    scrollWheelZoom: true,
+                    zoomControl: true,
+                    attributionControl: true,
+                    zoomAnimation: true,
+                    zoomAnimationThreshold: 100,
+                    zoomAnimationSpeed: 1000,
+                    zoomAnimationEasing: 'ease-in-out',
+                    zoomAnimationDuration: 1000,
+                    zoomAnimationDelay: 1000,
                 }).setView([destLat, destLng], 15);
                 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
                     maxZoom: 19,
@@ -315,4 +323,3 @@
     </div>
 
 </section>
-

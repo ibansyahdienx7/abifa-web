@@ -34,7 +34,8 @@
             </div>
 
             <div class="content-right position-relative" data-aos="fade-left" data-aos-delay="300">
-                <img src="{{ asset('assets/img/misc/misc-5.webp') }}" alt="Digital Platform" class="img-fluid rounded-4" loading="lazy">
+                <img src="{{ asset('assets/img/fiturlainnya.png') }}" alt="Digital Platform" class="img-fluid rounded-4"
+                    loading="lazy">
                 <div class="floating-card">
                     <div class="card-icon">
                         <i class="bi bi-graph-up-arrow"></i>

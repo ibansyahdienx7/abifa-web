@@ -6,7 +6,7 @@
 
         <a href="{{ route('home') }}" class="logo d-flex align-items-center gap-2 me-auto me-xl-0 text-decoration-none">
             <img src="{{ asset('assets/img/iconlogo.png') }}" alt="{{ config('app.brand') }}" class="logo-img">
-            {{-- <span class="sitename">{{ str_replace('PT.', '', config('app.brand')) }}</span> --}}
+            <span class="sitename">{{ str_replace('PT.', '', config('app.brand')) }}</span>
         </a>
 
         <nav id="navmenu" class="navmenu">
@@ -25,7 +25,7 @@
                 </li>
                 <li>
                     <a href="{{ route('services') }}"
-                        class="{{ ($currentRoute == 'services' || str_starts_with($currentRoute ?? '', 'services.')) ? 'active' : '' }}">{{ __('messages.nav.services') }}</a>
+                        class="{{ $currentRoute == 'services' || str_starts_with($currentRoute ?? '', 'services.') ? 'active' : '' }}">{{ __('messages.nav.services') }}</a>
                 </li>
                 <li>
                     <a href="{{ route('pricing') }}"

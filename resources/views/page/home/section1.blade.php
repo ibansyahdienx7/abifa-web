@@ -6,7 +6,7 @@
         <div class="row align-items-center justify-content-between g-lg-5">
             <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
                 <div class="image-wrapper">
-                    <img src="{{ asset('assets/img/mockup-3.png') }}" class="img-fluid rounded" loading="lazy"
+                    <img src="{{ asset('assets/img/iconlogo.png') }}" class="img-fluid rounded" loading="lazy"
                         alt="{{ config('app.brand') }} - {{ __('messages.about.title') }}">
                 </div>
             </div>

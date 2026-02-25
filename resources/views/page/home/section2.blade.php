@@ -32,8 +32,8 @@
             </div>
             <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
                 <div class="intro-image">
-                    <img src="{{ asset('assets/img/mockup-fitur.png') }}" alt="{{ __('messages.features.title') }}" loading="lazy"
-                        class="img-fluid">
+                    <img src="{{ asset('assets/img/fitur.png') }}" alt="{{ __('messages.features.title') }}"
+                        loading="lazy" class="img-fluid">
                 </div>
             </div>
         </div>
