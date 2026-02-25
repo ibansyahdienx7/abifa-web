@@ -251,5 +251,5 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link href="{{ asset('assets/vendor/glightbox/css/glightbox.min.css') }}" rel="stylesheet">
 <link href="{{ asset('assets/vendor/swiper/swiper-bundle.min.css') }}" rel="stylesheet">
 
-<!-- Main CSS File (dikompilasi dari assets/scss/main.scss → assets/css/main.min.css) -->
-<link href="{{ asset('assets/css/main.min.css') }}" rel="stylesheet">
+{{-- Main CSS (cache-bust: ?v= untuk dev agar perubahan SCSS langsung terlihat) --}}
+<link href="{{ asset('assets/css/main.min.css') }}?v={{ file_exists(public_path('assets/css/main.min.css')) ? filemtime(public_path('assets/css/main.min.css')) : time() }}" rel="stylesheet">

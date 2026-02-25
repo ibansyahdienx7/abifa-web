@@ -4,16 +4,22 @@
         <div class="container">
             <div class="row gy-4">
                 <div class="col-lg-4 col-md-6 footer-about">
-                    <a href="{{ route('home') }}" class="logo d-flex align-items-center">
-                        <img src="{{ asset('assets/img/mockup-4.png') }}" alt="{{ config('app.brand') }}">
+                    <a href="{{ route('home') }}" class="footer-logo d-flex align-items-center gap-2 text-decoration-none">
+                        <img src="{{ asset('assets/img/iconlogo.png') }}" alt="{{ config('app.brand') }}" class="footer-logo-img">
+                        <span class="footer-sitename">{{ str_replace('PT.', '', config('app.brand')) }}</span>
                     </a>
-                    <div class="footer-contact pt-3">
-                        <p>INFINITI OFFICE, PERMATA REGENCY D/37</p>
-                        <p>Jakarta Barat, Indonesia</p>
-                        {{-- <p class="mt-3"><strong>{{ __('messages.common.whatsapp') }}:</strong> <a
-                                href="https://wa.me/{{ preg_replace('/[^0-9]/', '', config('app.whatsapp')) }}"
-                                target="_blank" rel="noopener">+{{ config('app.whatsapp') }}</a></p> --}}
-                        <p><strong>{{ __('messages.contact.email') }}:</strong> <span>admin@abi-fa.net</span></p>
+                    <div class="footer-contact">
+                        <div class="footer-contact-item">
+                            <i class="bi bi-geo-alt-fill"></i>
+                            <div>
+                                <span class="footer-contact-line">INFINITI OFFICE, PERMATA REGENCY D/37</span>
+                                <span class="footer-contact-line">Jakarta Barat, Indonesia</span>
+                            </div>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="bi bi-envelope-fill"></i>
+                            <a href="mailto:{{ config('app.email') }}" class="footer-contact-link">{{ config('app.email') }}</a>
+                        </div>
                     </div>
                 </div>
 
