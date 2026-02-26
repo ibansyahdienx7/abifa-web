@@ -5764,7 +5764,7 @@ a.btn-features-tabs:hover i {
     color: #fff;
     cursor: pointer;
     box-shadow: 0 4px 20px rgba(37, 150, 190, 0.4);
-    z-index: 9998;
+    z-index: 10000;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -5807,15 +5807,19 @@ a.btn-features-tabs:hover i {
     background: var(--chat-bg);
     border-radius: 16px;
     box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
-    z-index: 9999;
+    z-index: 10001;
     display: flex;
     flex-direction: column;
     overflow: hidden;
     border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.abifa-chat-panel[hidden] {
+.abifa-chat-panel:not(.abifa-chat-panel--open) {
     display: none !important;
+}
+
+.abifa-chat-panel.abifa-chat-panel--open {
+    display: flex !important;
 }
 
 .abifa-chat-header {
