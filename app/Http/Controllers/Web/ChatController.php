@@ -25,7 +25,16 @@ class ChatController extends Controller
             'message' => ['required', 'string', 'max:2000'],
             'session_id' => ['nullable', 'string', 'max:64'],
             'visitor_name' => ['nullable', 'string', 'max:255'],
-            'visitor_email' => ['nullable', 'email', 'max:255'],
+            'visitor_email' => [
+                'nullable',
+                'string',
+                'max:255',
+                function ($attr, $value, $fail) {
+                    if ($value !== null && $value !== '' && $value !== '-' && !filter_var($value, FILTER_VALIDATE_EMAIL)) {
+                        $fail(__('validation.email'));
+                    }
+                },
+            ],
         ], [
             'message.required' => __('validation.required', ['attribute' => 'Pesan']),
         ]);
@@ -46,12 +55,12 @@ class ChatController extends Controller
             ]
         );
 
-        if ($validator->validated()['visitor_name'] ?? null) {
-            $conversation->update(['visitor_name' => trim($validator->validated()['visitor_name'])]);
-        }
-        if ($validator->validated()['visitor_email'] ?? null) {
-            $conversation->update(['visitor_email' => trim($validator->validated()['visitor_email'])]);
-        }
+        $visitorName = trim($validator->validated()['visitor_name'] ?? '') ?: '-';
+        $visitorEmail = trim($validator->validated()['visitor_email'] ?? '') ?: '-';
+        $conversation->update([
+            'visitor_name' => $visitorName,
+            'visitor_email' => $visitorEmail,
+        ]);
 
         // Save user message
         ChatMessage::create([

@@ -282,9 +282,8 @@
         <div class="mt-5">
             <a href="{{ route('services') }}"
                 class="btn btn-info me-2 text-dark">{{ __('messages.about.btn_services') }}</a>
-            <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', config('app.whatsapp')) }}" target="_blank"
-                rel="noopener" class="btn btn-outline-warning">
-                <i class="bi bi-whatsapp me-2"></i>{{ __('messages.about.btn_whatsapp') }}
+            <a href="#" class="abifa-open-chat btn btn-outline-warning">
+                <i class="bi bi-chat-dots-fill me-2"></i>{{ __('messages.hero.btn_chat_ai') }}
             </a>
         </div>
     </div>

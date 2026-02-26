@@ -17,6 +17,20 @@
     document.addEventListener('scroll', toggleScrolled, { passive: true });
     window.addEventListener('load', toggleScrolled);
 
+    document.addEventListener('click', function (e) {
+        var openChat = e.target.closest('.abifa-open-chat');
+        if (openChat) {
+            e.preventDefault();
+            var toggle = document.getElementById('abifa-chat-toggle');
+            var panel = document.getElementById('abifa-chat-panel');
+            if (toggle && panel && panel.hidden) {
+                panel.hidden = false;
+                var input = document.getElementById('abifa-chat-input');
+                if (input) setTimeout(function () { input.focus(); }, 100);
+            }
+        }
+    });
+
     var mobileNavToggleBtn = document.querySelector('.mobile-nav-toggle');
     function mobileNavToogle() {
         document.querySelector('body').classList.toggle('mobile-nav-active');
@@ -520,18 +534,7 @@
         const msg = input.value.trim();
         if (!msg) return;
 
-        const hasName = visitorNameInput && visitorNameInput.value.trim();
-        const hasEmail = visitorEmailInput && visitorEmailInput.value.trim();
-        if (!hasName || !hasEmail) {
-            showVisitorNotif(true);
-            const assistantMsg = (window.ABIFA_CHAT_CONFIG && window.ABIFA_CHAT_CONFIG.fillRequiredAssistant) || 'Untuk melanjutkan percakapan, silakan isi nama dan email Anda terlebih dahulu di form di atas. Dengan demikian kami dapat mengetahui siapa yang melakukan percakapan dan memberikan layanan yang lebih baik.';
-            appendMsg('assistant', assistantMsg);
-            if (visitorNameInput && !hasName) visitorNameInput.focus();
-            else if (visitorEmailInput && !hasEmail) visitorEmailInput.focus();
-            return;
-        }
         showVisitorNotif(false);
-
         input.value = '';
         sendBtn.disabled = true;
         ensureSession();
@@ -543,8 +546,8 @@
             formData.append('message', msg);
             formData.append('session_id', getSessionId());
             formData.append('_token', form.querySelector('input[name="_token"]')?.value || '');
-            if (visitorNameInput && visitorNameInput.value.trim()) formData.append('visitor_name', visitorNameInput.value.trim());
-            if (visitorEmailInput && visitorEmailInput.value.trim()) formData.append('visitor_email', visitorEmailInput.value.trim());
+            formData.append('visitor_name', (visitorNameInput && visitorNameInput.value.trim()) ? visitorNameInput.value.trim() : '-');
+            formData.append('visitor_email', (visitorEmailInput && visitorEmailInput.value.trim()) ? visitorEmailInput.value.trim() : '-');
 
             const res = await fetch(API_SEND, {
                 method: 'POST',
@@ -557,11 +560,13 @@
             if (data.success && data.response) {
                 appendMsg('assistant', data.response);
             } else {
-                appendMsg('assistant', 'Maaf, terjadi kesalahan. Silakan coba lagi atau hubungi kami via WhatsApp.');
+                var waUrl = (window.ABIFA_CHAT_CONFIG && window.ABIFA_CHAT_CONFIG.whatsappUrl) || '#';
+                appendMsg('assistant', 'Maaf, terjadi kesalahan. Silakan coba lagi atau hubungi kami via WhatsApp untuk info lebih lanjut: ' + waUrl);
             }
         } catch (e) {
             hideTyping();
-            appendMsg('assistant', 'Koneksi terputus. Silakan periksa internet Anda atau hubungi kami via WhatsApp.');
+                var waUrl = (window.ABIFA_CHAT_CONFIG && window.ABIFA_CHAT_CONFIG.whatsappUrl) || '';
+                appendMsg('assistant', 'Koneksi terputus. Silakan periksa internet Anda atau hubungi kami via WhatsApp untuk info lebih lanjut' + (waUrl ? ': ' + waUrl : '.'));
         }
         sendBtn.disabled = false;
     }
@@ -598,6 +603,9 @@
         const newSid = 'chat_' + Math.random().toString(36).slice(2) + Date.now().toString(36);
         sessionStorage.setItem(STORAGE_KEY, newSid);
         sessionInput.value = newSid;
+        if (visitorNameInput) visitorNameInput.value = '';
+        if (visitorEmailInput) visitorEmailInput.value = '';
+        try { sessionStorage.removeItem(VISITOR_STORAGE_KEY); } catch (_) { }
     }
 
     if (clearBtn) clearBtn.addEventListener('click', clearMessages);
@@ -635,7 +643,10 @@
         if (!isOpen) { ensureSession(); loadHistory(); loadVisitorFromStorage(); input.focus(); }
     });
 
-    if (closeBtn) closeBtn.addEventListener('click', function () { panel.hidden = true; });
+    if (closeBtn) closeBtn.addEventListener('click', function () {
+        panel.hidden = true;
+        clearMessages();
+    });
 
     if (form) form.addEventListener('submit', function (e) {
         e.preventDefault();

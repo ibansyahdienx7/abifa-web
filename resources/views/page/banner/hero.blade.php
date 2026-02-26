@@ -18,10 +18,9 @@
                         <span>{{ __('messages.hero.btn_services') }}</span>
                         <i class="bi bi-arrow-right"></i>
                     </a>
-                    <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', config('app.whatsapp')) }}?text=Halo,%20saya%20ingin%20bertanya%20tentang%20LIMS%20dan%20layanan%20PT%20Abifa%20Teknik%20Indonesia"
-                        target="_blank" rel="noopener" class="action-btn secondary">
-                        <i class="bi bi-whatsapp"></i>
-                        <span>{{ __('messages.hero.btn_whatsapp') }}</span>
+                    <a href="#" class="abifa-open-chat action-btn secondary">
+                        <i class="bi bi-chat-dots-fill"></i>
+                        <span>{{ __('messages.hero.btn_chat_ai') }}</span>
                     </a>
                 </div>
 

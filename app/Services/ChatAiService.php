@@ -7,6 +7,17 @@ use Illuminate\Support\Str;
 
 class ChatAiService
 {
+    protected function getWhatsAppFallback(string $locale): string
+    {
+        $wa = config('app.whatsapp');
+        $waClean = preg_replace('/[^0-9]/', '', $wa);
+
+        if ($locale === 'en') {
+            return " Untuk info lebih lanjut, hubungi WhatsApp +{$wa} atau https://wa.me/{$waClean}.";
+        }
+
+        return " Untuk info lebih lanjut, hubungi WhatsApp +{$wa} atau https://wa.me/{$waClean}.";
+    }
     /**
      * Generate AI response. Uses OpenAI API if configured, otherwise rule-based FAQ.
      */
@@ -91,11 +102,14 @@ class ChatAiService
         $whatsapp = config('app.whatsapp');
         $address = config('app.address');
 
+        $waUrl = 'https://wa.me/' . preg_replace('/[^0-9]/', '', $whatsapp);
+        $base = rtrim(config('app.url'), '/');
+
         if ($locale === 'en') {
-            return "You are a helpful AI assistant for {$brand}, a company specializing in LIMS (Laboratory Information Management System), GxP consultation, Computer System Validation (CSV), CQV, and training for pharmaceutical, biopharmaceutical, and food & beverage industries. Answer concisely and professionally. Contact: Email {$email}, WhatsApp +{$whatsapp}. Address: {$address}. For pricing, suggest contacting via WhatsApp.";
+            return "You are a helpful AI assistant for {$brand}, a company specializing in LIMS (Laboratory Information Management System), GxP consultation, Computer System Validation (CSV), CQV, and training for pharmaceutical, biopharmaceutical, and food & beverage industries. Answer concisely and professionally. Contact: Email {$email}, WhatsApp +{$whatsapp}. Address: {$address}. LINKS: Your answers can include clickable links. When referring to pages, use full URLs or paths: {$base}/services, {$base}/contact, {$base}/pricing, {$base}/services/lims, {$base}/services/gxp-consultation, {$base}/services/csv, {$base}/services/training. For WhatsApp use: {$waUrl}. IMPORTANT: If the question is not fully answered or user needs detailed info (pricing, quotes, negotiation), END your response with: 'For more info, contact WhatsApp +{$whatsapp} or {$waUrl}'.";
         }
 
-        return "Anda adalah asisten AI yang membantu untuk {$brand}, perusahaan spesialis LIMS (Laboratory Information Management System), konsultasi GxP, Computer System Validation (CSV), CQV, dan pelatihan untuk industri farmasi, biopharmaceutical, serta food & beverages. Jawab dengan singkat dan profesional. Kontak: Email {$email}, WhatsApp +{$whatsapp}. Alamat: {$address}. Untuk harga, sarankan menghubungi via WhatsApp.";
+        return "Anda adalah asisten AI yang membantu untuk {$brand}, perusahaan spesialis LIMS (Laboratory Information Management System), konsultasi GxP, Computer System Validation (CSV), CQV, dan pelatihan untuk industri farmasi, biopharmaceutical, serta food & beverages. Jawab dengan singkat dan profesional. Kontak: Email {$email}, WhatsApp +{$whatsapp}. Alamat: {$address}. LINK: Jawaban Anda dapat berisi link yang bisa diklik. Saat merujuk halaman, gunakan URL lengkap atau path: {$base}/services, {$base}/contact, {$base}/pricing, {$base}/services/lims, {$base}/services/gxp-consultation, {$base}/services/csv, {$base}/services/training. Untuk WhatsApp gunakan: {$waUrl}. PENTING: Jika pertanyaan belum terjawab lengkap atau user butuh info detail (harga, penawaran, negosiasi), AKHIRI jawaban dengan: 'Untuk info lebih lanjut, hubungi WhatsApp +{$whatsapp} atau {$waUrl}'.";
     }
 
     protected function getRuleBasedResponse(string $message, string $locale): array
@@ -111,59 +125,61 @@ class ChatAiService
             return ['content' => $content, 'ai_model' => 'rule-based', 'tokens_used' => null];
         }
 
+        $wa = config('app.whatsapp');
+        $waUrl = 'https://wa.me/' . preg_replace('/[^0-9]/', '', $wa);
+
         // LIMS
         if (Str::contains($msg, ['lims', 'laboratory information'])) {
             $content = $isEn
-                ? "PT. Abifa Teknik Indonesia provides LIMS (Laboratory Information Management System) implementation and support for pharmaceutical, biopharmaceutical, and food & beverage industries. Visit /services/lims for details. For pricing, please contact us via WhatsApp: " . config('app.whatsapp') . "."
-                : "PT. Abifa Teknik Indonesia menyediakan implementasi dan dukungan LIMS (Laboratory Information Management System) untuk industri farmasi, biopharmaceutical, dan food & beverages. Kunjungi /services/lims untuk detail. Untuk harga, hubungi kami via WhatsApp: " . config('app.whatsapp') . ".";
+                ? "PT. Abifa Teknik Indonesia provides LIMS (Laboratory Information Management System) implementation and support for pharmaceutical, biopharmaceutical, and food & beverage industries. Visit /services/lims for details. For pricing, contact us via WhatsApp {$waUrl}."
+                : "PT. Abifa Teknik Indonesia menyediakan implementasi dan dukungan LIMS (Laboratory Information Management System) untuk industri farmasi, biopharmaceutical, dan food & beverages. Kunjungi /services/lims untuk detail. Untuk harga, hubungi kami via WhatsApp {$waUrl}.";
             return ['content' => $content, 'ai_model' => 'rule-based', 'tokens_used' => null];
         }
 
         // GxP
         if (Str::contains($msg, ['gxp', 'good practice'])) {
             $content = $isEn
-                ? "We offer GxP consultation services for regulated industries. Visit /services/gxp-consultation for more information."
-                : "Kami menyediakan layanan konsultasi GxP untuk industri teratur. Kunjungi /services/gxp-consultation untuk informasi lebih lanjut.";
+                ? "We offer GxP consultation services for regulated industries. Visit /services/gxp-consultation for more information." . $this->getWhatsAppFallback($locale)
+                : "Kami menyediakan layanan konsultasi GxP untuk industri teratur. Kunjungi /services/gxp-consultation untuk informasi lebih lanjut." . $this->getWhatsAppFallback($locale);
             return ['content' => $content, 'ai_model' => 'rule-based', 'tokens_used' => null];
         }
 
         // CSV
         if (Str::contains($msg, ['csv', 'computer system validation', 'validasi'])) {
             $content = $isEn
-                ? "Computer System Validation (CSV) is one of our core services. Visit /services/csv for details."
-                : "Computer System Validation (CSV) adalah salah satu layanan inti kami. Kunjungi /services/csv untuk detail.";
+                ? "Computer System Validation (CSV) is one of our core services. Visit /services/csv for details." . $this->getWhatsAppFallback($locale)
+                : "Computer System Validation (CSV) adalah salah satu layanan inti kami. Kunjungi /services/csv untuk detail." . $this->getWhatsAppFallback($locale);
             return ['content' => $content, 'ai_model' => 'rule-based', 'tokens_used' => null];
         }
 
         // Training
         if (Str::contains($msg, ['training', 'pelatihan', 'kursus'])) {
             $content = $isEn
-                ? "We provide training programs for LIMS, GxP, and compliance. Visit /services/training for more."
-                : "Kami menyediakan program pelatihan untuk LIMS, GxP, dan compliance. Kunjungi /services/training untuk info lebih lanjut.";
+                ? "We provide training programs for LIMS, GxP, and compliance. Visit /services/training for more." . $this->getWhatsAppFallback($locale)
+                : "Kami menyediakan program pelatihan untuk LIMS, GxP, dan compliance. Kunjungi /services/training untuk info lebih lanjut." . $this->getWhatsAppFallback($locale);
             return ['content' => $content, 'ai_model' => 'rule-based', 'tokens_used' => null];
         }
 
         // Contact / Harga / Price
         if (Str::contains($msg, ['kontak', 'contact', 'hubungi', 'harga', 'price', 'whatsapp', 'email', 'alamat'])) {
-            $wa = config('app.whatsapp');
             $content = $isEn
-                ? "Contact us: Email " . config('app.email') . ", WhatsApp +{$wa}. Address: " . config('app.address') . ". For pricing, please WhatsApp us."
-                : "Hubungi kami: Email " . config('app.email') . ", WhatsApp +{$wa}. Alamat: " . config('app.address') . ". Untuk harga, silakan hubungi via WhatsApp.";
+                ? "Contact us: Email " . config('app.email') . ", WhatsApp +{$wa} ({$waUrl}). Address: " . config('app.address') . ". Visit /contact for the form. For pricing, contact us via WhatsApp."
+                : "Hubungi kami: Email " . config('app.email') . ", WhatsApp +{$wa} ({$waUrl}). Alamat: " . config('app.address') . ". Kunjungi /contact untuk form. Untuk harga, hubungi via WhatsApp.";
             return ['content' => $content, 'ai_model' => 'rule-based', 'tokens_used' => null];
         }
 
         // Layanan / Services
         if (Str::contains($msg, ['layanan', 'services', 'produk', 'product'])) {
             $content = $isEn
-                ? "Our services: LIMS implementation, GxP consultation, CSV, CQV & Audit, Training. Visit /services for the full list."
-                : "Layanan kami: Implementasi LIMS, Konsultasi GxP, CSV, CQV & Audit, Pelatihan. Kunjungi /services untuk daftar lengkap.";
+                ? "Our services: LIMS implementation, GxP consultation, CSV, CQV & Audit, Training. Visit /services for the full list." . $this->getWhatsAppFallback($locale)
+                : "Layanan kami: Implementasi LIMS, Konsultasi GxP, CSV, CQV & Audit, Pelatihan. Kunjungi /services untuk daftar lengkap." . $this->getWhatsAppFallback($locale);
             return ['content' => $content, 'ai_model' => 'rule-based', 'tokens_used' => null];
         }
 
         // Default
         $content = $isEn
-            ? "I'm the AI assistant for PT. Abifa Teknik Indonesia. Ask me about our LIMS, GxP, CSV, training, or contact info. For specific questions, visit /contact or WhatsApp us at +" . config('app.whatsapp') . "."
-            : "Saya asisten AI PT. Abifa Teknik Indonesia. Tanyakan tentang LIMS, GxP, CSV, pelatihan, atau info kontak kami. Untuk pertanyaan spesifik, kunjungi /contact atau hubungi WhatsApp +" . config('app.whatsapp') . ".";
+            ? "I'm the AI assistant for PT. Abifa Teknik Indonesia. Ask me about our LIMS, GxP, CSV, training, or contact info. Visit /contact or WhatsApp {$waUrl} for more."
+            : "Saya asisten AI PT. Abifa Teknik Indonesia. Tanyakan tentang LIMS, GxP, CSV, pelatihan, atau info kontak kami. Kunjungi /contact atau hubungi WhatsApp {$waUrl} untuk info lebih lanjut.";
 
         return ['content' => $content, 'ai_model' => 'rule-based', 'tokens_used' => null];
     }

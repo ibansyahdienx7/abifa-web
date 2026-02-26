@@ -104,9 +104,8 @@
                             </li>
                         </ul>
                     </div>
-                    <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', config('app.whatsapp')) }}?text=Halo,%20saya%20ingin%20bertanya%20tentang%20harga%20dan%20paket%20{{ config('app.brand') }}"
-                        target="_blank" rel="noopener" class="btn btn-info btn-lg text-dark">
-                        {{ __('messages.page_pricing.btn_get_product') }} <i class="bi bi-chevron-right"></i>
+                    <a href="#" class="abifa-open-chat btn btn-info btn-lg text-dark">
+                        <i class="bi bi-chat-dots-fill me-2"></i>{{ __('messages.hero.btn_chat_ai') }} <i class="bi bi-chevron-right"></i>
                     </a>
                 </div>
             </div>

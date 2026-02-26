@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale() ?: 'id') }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 
 <head>
     @include('layout.head')
@@ -7,8 +7,8 @@
 
 <body class="{{ request()->routeIs('home') ? 'index-page' : 'service-details-page' }}">
     {{-- Google Tag Manager (noscript) --}}
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WJMFWCP8"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WJMFWCP8" height="0" width="0"
+            style="display:none;visibility:hidden"></iframe></noscript>
     {{-- End Google Tag Manager (noscript) --}}
 
     @include('layout.header')
@@ -29,16 +29,19 @@
     <script src="{{ asset('assets/vendor/purecounter/purecounter_vanilla.js') }}" defer></script>
     <script src="{{ asset('assets/vendor/typed.js/typed.umd.js') }}" defer></script>
     <script src="{{ asset('assets/vendor/swiper/swiper-bundle.min.js') }}" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/@ckeditor/ckeditor5-build-classic@41.0.0/build/ckeditor.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@ckeditor/ckeditor5-build-classic@41.0.0/build/ckeditor.min.js" defer>
+    </script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" crossorigin="anonymous" defer></script>
     <script src="{{ asset('assets/js/app.js') }}" defer></script>
     {{-- PWA: Service Worker registration for installability (Android, desktop, tablet) --}}
     <script>
         if ('serviceWorker' in navigator) {
-            window.addEventListener('load', function () {
-                navigator.serviceWorker.register('{{ asset('sw.js') }}', { scope: '/' })
-                    .then(function () {})
-                    .catch(function () {});
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('{{ asset('sw.js') }}', {
+                        scope: '/'
+                    })
+                    .then(function() {})
+                    .catch(function() {});
             });
         }
     </script>

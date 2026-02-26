@@ -14,10 +14,9 @@
                     <span class="section-badge">{{ __('messages.services.badge') }}</span>
                     <h2 class="section-heading">{{ __('messages.services.heading') }}</h2>
                     <p class="section-description">{{ __('messages.services.description') }}</p>
-                    <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', config('app.whatsapp')) }}?text=Halo,%20saya%20ingin%20konsultasi%20tentang%20layanan%20PT%20Abifa%20Teknik%20Indonesia"
-                        target="_blank" rel="noopener" class="cta-button" data-aos="fade-right" data-aos-delay="200">
-                        <i class="bi bi-whatsapp"></i>
-                        <span>{{ __('messages.services.btn_whatsapp') }}</span>
+                    <a href="#" class="abifa-open-chat cta-button" data-aos="fade-right" data-aos-delay="200">
+                        <i class="bi bi-chat-dots-fill"></i>
+                        <span>{{ __('messages.hero.btn_chat_ai') }}</span>
                     </a>
                 </div>
             </div>
@@ -102,10 +101,9 @@
                 <div class="lims-content">
                     <h5 class="lims-title">{{ __('messages.services.lims_title') }}</h5>
                     <p class="lims-description">{{ __('messages.services.lims_description') }}</p>
-                    <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', config('app.whatsapp')) }}?text=Halo,%20saya%20ingin%20bertanya%20tentang%20harga%20dan%20implementasi%20LIMS"
-                        target="_blank" rel="noopener" class="lims-cta">
-                        <i class="bi bi-whatsapp"></i>
-                        <span>{{ __('messages.services.lims_btn') }}</span>
+                    <a href="#" class="abifa-open-chat lims-cta">
+                        <i class="bi bi-chat-dots-fill"></i>
+                        <span>{{ __('messages.hero.btn_chat_ai') }}</span>
                     </a>
                 </div>
             </div>

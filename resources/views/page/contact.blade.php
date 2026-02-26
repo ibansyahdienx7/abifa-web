@@ -67,10 +67,9 @@
                     </div>
                     <h3>{{ __('messages.page_contact.faq_card_title') }}</h3>
                     <p class="faq-card-desc">{{ __('messages.page_contact.faq_card_desc') }}</p>
-                    <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', config('app.whatsapp')) }}?text=Halo%20{{ urlencode(config('app.brand')) }}"
-                        target="_blank" rel="noopener" class="btn-whatsapp">
-                        <i class="bi bi-whatsapp"></i>
-                        {{ __('messages.page_contact.faq_card_btn') }}
+                    <a href="#" class="abifa-open-chat btn-whatsapp">
+                        <i class="bi bi-chat-dots-fill"></i>
+                        {{ __('messages.hero.btn_chat_ai') }}
                     </a>
                 </div>
             </div>
@@ -113,11 +112,9 @@
                     </div>
                     <div class="info-content">
                         <h4>{{ __('messages.contact.whatsapp') }}</h4>
-                        <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', config('app.whatsapp')) }}?text=Halo%20{{ urlencode(config('app.brand')) }}"
-                            target="_blank" rel="noopener"
-                            class="btn btn-info w-100 d-inline-flex align-items-center justify-content-center gap-2 py-2 text-dark">
-                            <i class="bi bi-whatsapp"></i>
-                            {{ __('messages.nav.whatsapp') }}
+                        <a href="#" class="abifa-open-chat btn btn-info w-100 d-inline-flex align-items-center justify-content-center gap-2 py-2 text-dark">
+                            <i class="bi bi-chat-dots-fill"></i>
+                            {{ __('messages.hero.btn_chat_ai') }}
                         </a>
                     </div>
                 </div>

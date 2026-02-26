@@ -250,9 +250,8 @@
 <section class="section">
     <div class="container text-center" data-aos="fade-up">
         <h3 class="mb-4">{{ __('messages.page_features.cta_title') }}</h3>
-        <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', config('app.whatsapp')) }}?text=Halo,%20saya%20ingin%20request%20demo%20LIMS%20PT%20Abifa%20Teknik%20Indonesia"
-            target="_blank" rel="noopener" class="btn btn-info btn-lg text-dark">
-            <i class="bi bi-whatsapp me-2"></i>{{ __('messages.page_features.cta_btn') }}
+        <a href="#" class="abifa-open-chat btn btn-info btn-lg text-dark">
+            <i class="bi bi-chat-dots-fill me-2"></i>{{ __('messages.hero.btn_chat_ai') }}
         </a>
     </div>
 </section>

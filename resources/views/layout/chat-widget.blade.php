@@ -7,7 +7,7 @@ window.ABIFA_CHAT_CONFIG = {
     apiSend: "{{ route('chat.send') }}",
     apiClear: "{{ route('chat.clear') }}",
     apiHistory: "{{ route('chat.history') }}",
-    fillRequiredAssistant: {{ json_encode(__('messages.chat.fill_required_assistant')) }}
+    whatsappUrl: "https://wa.me/{{ preg_replace('/[^0-9]/', '', config('app.whatsapp')) }}"
 };
 </script>
 <div id="abifa-chat-widget" class="abifa-chat-widget">
@@ -38,14 +38,11 @@ window.ABIFA_CHAT_CONFIG = {
             </div>
         </div>
 
-        <div id="abifa-chat-visitor-notif" class="abifa-chat-visitor-notif" hidden>
-            {{ __('messages.chat.fill_required') ?? 'Silakan isi nama dan email terlebih dahulu.' }}
-        </div>
         <div id="abifa-chat-visitor-wrap" class="abifa-chat-visitor-wrap">
             <input type="text" name="visitor_name" id="abifa-chat-visitor-name" class="abifa-chat-visitor-input"
-                placeholder="{{ __('messages.chat.visitor_name') ?? 'Nama Anda' }}" autocomplete="name" maxlength="255">
+                placeholder="{{ __('messages.chat.visitor_name_optional') ?? 'Nama Anda (optional)' }}" autocomplete="name" maxlength="255">
             <input type="email" name="visitor_email" id="abifa-chat-visitor-email" class="abifa-chat-visitor-input"
-                placeholder="{{ __('messages.chat.visitor_email') ?? 'Email Anda' }}" autocomplete="email" maxlength="255">
+                placeholder="{{ __('messages.chat.visitor_email_optional') ?? 'Email Anda (optional)' }}" autocomplete="email" maxlength="255">
         </div>
 
         <div id="abifa-chat-messages" class="abifa-chat-messages">

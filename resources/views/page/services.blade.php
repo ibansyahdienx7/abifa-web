@@ -132,9 +132,9 @@
                                         </div>
                                     @endforeach
                                 </div>
-                                <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', config('app.whatsapp')) }}?text={{ urlencode(__('messages.' . $tab['wa_text'])) }}" target="_blank" rel="noopener" class="btn-features-tabs">
-                                    <i class="bi bi-whatsapp"></i>
-                                    {{ __('messages.services.btn_whatsapp') }}
+                                <a href="#" class="abifa-open-chat btn-features-tabs">
+                                    <i class="bi bi-chat-dots-fill"></i>
+                                    {{ __('messages.hero.btn_chat_ai') }}
                                     <i class="bi bi-arrow-right"></i>
                                 </a>
                             </div>

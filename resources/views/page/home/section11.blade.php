@@ -55,9 +55,8 @@
                     <p class="text-white-50 mb-0">{{ __('messages.page_about.cta_product_desc') }}</p>
                 </div>
                 <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
-                    <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', config('app.whatsapp')) }}?text=Halo%20{{ urlencode(config('app.brand')) }},%20saya%20ingin%20bertanya%20tentang%20produk%20LIMS"
-                        target="_blank" rel="noopener" class="btn btn-info me-2">
-                        <i class="bi bi-whatsapp me-2"></i>{{ __('messages.services.lims_btn') }}
+                    <a href="#" class="abifa-open-chat btn btn-info me-2">
+                        <i class="bi bi-chat-dots-fill me-2"></i>{{ __('messages.hero.btn_chat_ai') }}
                     </a>
                     <a href="{{ route('contact') }}"
                         class="btn btn-outline-info">{{ __('messages.contact.title') }}</a>

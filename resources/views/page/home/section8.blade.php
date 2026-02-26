@@ -20,9 +20,8 @@
                         <p>{{ __('messages.pricing.consultation_desc') }}</p>
                     </div>
                     <div class="plan-pricing my-2">
-                        <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', config('app.whatsapp')) }}?text=Halo%20Marketing%20PT%20Abifa%20Teknik%20Indonesia,%20saya%20ingin%20bertanya%20tentang%20harga%20LIMS%20dan%20layanan%20konsultasi%20training"
-                            target="_blank" rel="noopener" class="btn btn-success btn-lg px-5 py-3">
-                            <i class="bi bi-whatsapp me-2"></i>{{ __('messages.pricing.btn_whatsapp') }}
+                        <a href="#" class="abifa-open-chat btn btn-success btn-lg px-5 py-3">
+                            <i class="bi bi-chat-dots-fill me-2"></i>{{ __('messages.hero.btn_chat_ai') }}
                         </a>
                     </div>
                     <div class="plan-features text-start">
