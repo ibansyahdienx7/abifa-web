@@ -688,6 +688,20 @@ return [
         'confirmation_cta' => 'Hubungi Kami',
     ],
 
+    'chat' => [
+        'toggle' => 'Buka chat',
+        'close' => 'Tutup',
+        'clear' => 'Hapus pesan',
+        'visitor_name' => 'Nama Anda',
+        'visitor_email' => 'Email Anda',
+        'fill_required' => 'Silakan isi nama dan email terlebih dahulu.',
+        'fill_required_assistant' => 'Untuk melanjutkan percakapan, silakan isi nama dan email Anda terlebih dahulu di form di atas. Dengan demikian kami dapat mengetahui siapa yang melakukan percakapan dan memberikan layanan yang lebih baik.',
+        'assistant' => 'AI Assistant',
+        'welcome' => 'Halo! Saya asisten AI PT. Abifa Teknik Indonesia. Ada yang bisa saya bantu? Tanyakan tentang LIMS, GxP, CSV, pelatihan, atau informasi kontak kami.',
+        'placeholder' => 'Ketik pesan...',
+        'send' => 'Kirim',
+    ],
+
     'testimonial' => [
         'title' => 'Testimoni Klien',
         'subtitle' => 'Apa kata klien kami tentang solusi LIMS dan compliance kami',

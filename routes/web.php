@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Web\ChatController;
 use App\Http\Controllers\Web\ContactController;
 use App\Http\Controllers\Web\FeedbackController;
 use App\Http\Controllers\Web\HomeController;
@@ -66,6 +67,9 @@ Route::post('/contact', [ContactController::class, 'submit'])->name('contact.sub
 Route::get('/feedback', [FeedbackController::class, 'index'])->name('feedback');
 Route::post('/feedback', [FeedbackController::class, 'submit'])->name('feedback.submit');
 Route::post('/testimonial', [TestimonialController::class, 'store'])->name('testimonial.submit');
+Route::post('/chat/send', [ChatController::class, 'send'])->name('chat.send');
+Route::post('/chat/clear', [ChatController::class, 'clear'])->name('chat.clear');
+Route::get('/chat/history', [ChatController::class, 'history'])->name('chat.history');
 Route::get('/legal', [HomeController::class, 'legal'])->name('legal');
 Route::get('/privacy-policy', [HomeController::class, 'privacyPolicy'])->name('privacy');
 Route::get('/cookie', [HomeController::class, 'cookie'])->name('cookie');

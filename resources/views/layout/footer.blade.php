@@ -4,8 +4,10 @@
         <div class="container">
             <div class="row gy-4">
                 <div class="col-lg-4 col-md-6 footer-about">
-                    <a href="{{ route('home') }}" class="footer-logo d-flex align-items-center gap-2 text-decoration-none">
-                        <img src="{{ asset('assets/img/iconlogo.png') }}" alt="{{ config('app.brand') }}" class="footer-logo-img">
+                    <a href="{{ route('home') }}"
+                        class="footer-logo d-flex align-items-center gap-2 text-decoration-none">
+                        <img src="{{ asset('assets/img/iconlogo.png') }}" alt="{{ config('app.brand') }}"
+                            class="footer-logo-img">
                         <span class="footer-sitename">{{ str_replace('PT.', '', config('app.brand')) }}</span>
                     </a>
                     <div class="footer-contact">
@@ -18,7 +20,8 @@
                         </div>
                         <div class="footer-contact-item">
                             <i class="bi bi-envelope-fill"></i>
-                            <a href="mailto:{{ config('app.email') }}" class="footer-contact-link">{{ config('app.email') }}</a>
+                            <a href="mailto:{{ config('app.email') }}"
+                                class="footer-contact-link">{{ config('app.email') }}</a>
                         </div>
                     </div>
                 </div>
@@ -102,6 +105,6 @@
 </footer>
 
 <!-- Scroll Top -->
-<a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center">
+{{-- <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center">
     <i class="bi bi-arrow-up-short"></i>
-</a>
+</a> --}}

@@ -19,6 +19,7 @@
 
     @include('layout.footer')
 
+    @include('layout.chat-widget')
     @include('layout.cookie-consent')
 
     <script src="{{ asset('assets/vendor/bootstrap/js/bootstrap.bundle.min.js') }}" defer></script>

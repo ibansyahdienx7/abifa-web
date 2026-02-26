@@ -1,3 +1,9 @@
+<p align="center">
+  <img src="https://abifateknikindonesia.com/assets/img/iconlogo.png" alt="PT. Abifa Teknik Indonesia" width="80" height="80" />
+  &nbsp;&nbsp;
+  <strong>PT. Abifa Teknik Indonesia</strong>
+</p>
+
 # PT Abifa Teknik Indonesia — Website
 
 Website perusahaan untuk **LIMS (Laboratory Information Management System)**, layanan konsultasi GxP, Computer System Validation (CSV), CQV, dan training untuk industri farmasi, biopharmaceutical, serta food & beverages.
@@ -161,6 +167,7 @@ abifa/
 │   │   ├── head.blade.php          # SEO, meta, schema
 │   │   ├── header.blade.php
 │   │   ├── footer.blade.php
+│   │   ├── chat-widget.blade.php   # Live chat AI assistant
 │   │   └── layout.blade.php
 │   ├── page/
 │   │   ├── content.blade.php       # Router konten
@@ -201,6 +208,14 @@ abifa/
 | `/privacy-policy` | Kebijakan privasi |
 | `/cookie` | Kebijakan cookie |
 | `/terms-of-use` | Syarat & ketentuan |
+
+### Live Chat AI Assistant
+
+- **Widget**: Tombol chat mengambang di kanan bawah (semua halaman)
+- **AI**: OpenAI API (opsional) atau rule-based FAQ untuk LIMS, GxP, CSV, kontak
+- **Storage**: `chat_conversations` + `chat_messages`
+- **Env**: `OPENAI_API_KEY` (opsional — tanpa ini menggunakan respons FAQ)
+- **Routes**: `POST /chat/send`, `GET /chat/history`
 
 ### Form & Email
 
@@ -276,6 +291,8 @@ Email akan tersimpan di `storage/logs/laravel.log`.
 
 | Tabel | Deskripsi |
 |------|-----------|
+| `chat_conversations` | Sesi percakapan live chat AI |
+| `chat_messages` | Pesan user & AI assistant |
 | `master_ticketing` | Data feedback/ticket |
 | `ls_m_document` | Lampiran feedback |
 | `sm_s_prefrensi` | Prefix/suffix nomor (branchcode, tranidx) |

@@ -688,6 +688,20 @@ return [
         'confirmation_cta' => 'Contact Us',
     ],
 
+    'chat' => [
+        'toggle' => 'Open chat',
+        'close' => 'Close',
+        'clear' => 'Clear messages',
+        'visitor_name' => 'Your name',
+        'visitor_email' => 'Your email',
+        'fill_required' => 'Please fill in your name and email first.',
+        'fill_required_assistant' => 'To continue the conversation, please fill in your name and email in the form above first. This way we can know who we are talking to and provide better service.',
+        'assistant' => 'AI Assistant',
+        'welcome' => 'Hello! I am the AI assistant for PT. Abifa Teknik Indonesia. How can I help you? Ask about our LIMS, GxP, CSV, training, or contact information.',
+        'placeholder' => 'Type your message...',
+        'send' => 'Send',
+    ],
+
     'testimonial' => [
         'title' => 'Client Testimonials',
         'subtitle' => 'What our clients say about our LIMS and compliance solutions',

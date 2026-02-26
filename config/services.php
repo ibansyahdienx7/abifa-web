@@ -35,4 +35,15 @@ return [
         ],
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | OpenAI (optional - for live chat AI assistant)
+    |--------------------------------------------------------------------------
+    | Set OPENAI_API_KEY in .env to enable AI-powered chat. Otherwise uses rule-based responses.
+    */
+    'openai' => [
+        'api_key' => env('OPENAI_API_KEY'),
+        'model' => env('OPENAI_CHAT_MODEL', 'gpt-3.5-turbo'),
+    ],
+
 ];
