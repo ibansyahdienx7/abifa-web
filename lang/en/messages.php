@@ -26,6 +26,18 @@ return [
         'terms_description' => 'Terms and conditions for using PT Abifa Teknik Indonesia website.',
     ],
 
+    'seo_chat' => [
+        'name' => 'AI Assistant Chat',
+        'description' => '24/7 AI assistant for PT Abifa Teknik Indonesia - questions about LIMS, GxP, CSV, CQV, training, and contact info. Chat directly via website widget.',
+        'feature_list' => 'LIMS queries, GxP, CSV, CQV, Training, Contact info, WhatsApp',
+        'faq' => [
+            ['q' => 'What is LIMS and services offered by PT Abifa?', 'a' => 'LIMS is Laboratory Information Management System. PT Abifa Teknik Indonesia provides implementation, CSV validation, and LIMS support for pharmaceutical, biopharmaceutical, and food & beverage industries. Chat with our AI assistant for full info.'],
+            ['q' => 'How to contact PT Abifa Teknik Indonesia?', 'a' => 'Contact via Email, WhatsApp, or use AI Assistant Chat on the website for quick 24/7 answers.'],
+            ['q' => 'What services does PT Abifa offer?', 'a' => 'Our services: LIMS implementation, GxP consultation, Computer System Validation (CSV), CQV & Audit, Training programs for pharmaceutical, biopharmaceutical, and food & beverage industries.'],
+            ['q' => 'Is there an AI assistant for LIMS questions?', 'a' => 'Yes. PT Abifa provides 24/7 AI Assistant Chat on the website to answer questions about LIMS, GxP, CSV, training, and contact information.'],
+        ],
+    ],
+
     'nav' => [
         'home' => 'Home',
         'about' => 'About',

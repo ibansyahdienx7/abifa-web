@@ -243,6 +243,13 @@ abifa/
 - **Sitemap**: `https://domain.com/sitemap.xml` — semua halaman menu
 - **Robots**: `https://domain.com/robots.txt` — dinamis, referensi sitemap
 
+### AI Chat SEO
+
+- **SoftwareApplication** schema untuk AI Assistant Chat (discovery di Google)
+- **FAQPage** schema dengan Q&A umum (LIMS, GxP, kontak, AI chat) → potensi rich results
+- **Keywords**: AI assistant LIMS, chat bot konsultasi LIMS, live chat PT Abifa
+- **noscript** fallback dengan deskripsi untuk crawler
+
 ### Schema.org (JSON-LD)
 
 - **Organization**: Nama, logo, alamat, contact

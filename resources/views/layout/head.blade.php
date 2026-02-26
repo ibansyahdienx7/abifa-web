@@ -60,7 +60,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     $seoTitle = isset($seoTitle) ? $seoTitle : $pageTitle . ' | ' . config('app.brand');
     $seoDescription = isset($seoDescription) ? $seoDescription : \Illuminate\Support\Str::limit($pageDescription, 155);
     $defaultKeywords =
-        'LIMS Indonesia, jual LIMS, penjualan LIMS, software LIMS, LIMS farmasi, Laboratory Information Management System, PT Abifa Teknik Indonesia, GxP Indonesia, CSV validation, Computer System Validation, training GxP, konsultasi LIMS, implementasi LIMS, Data Integrity, CQV, Quality Management System, farmasi Indonesia, biopharmaceutical, food beverages';
+        'LIMS Indonesia, jual LIMS, penjualan LIMS, software LIMS, LIMS farmasi, Laboratory Information Management System, PT Abifa Teknik Indonesia, GxP Indonesia, CSV validation, Computer System Validation, training GxP, konsultasi LIMS, implementasi LIMS, Data Integrity, CQV, Quality Management System, farmasi Indonesia, biopharmaceutical, food beverages, AI assistant LIMS, chat bot konsultasi LIMS, live chat PT Abifa';
     $seoKeywords = isset($seoKeywords) ? $seoKeywords : $defaultKeywords;
     $seoImage = isset($seoImage) ? $seoImage : asset('assets/img/iconlogo.png');
     $seoImageAbsolute = str_starts_with($seoImage, 'http') ? $seoImage : url($seoImage);
@@ -187,6 +187,50 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         ['@type' => 'ListItem', 'position' => 3, 'name' => $pageTitle ?? 'Service', 'item' => $canonicalUrl],
     ],
 ]) !!}
+</script>
+@endif
+
+{{-- JSON-LD Schema - AI Assistant Chat (SoftwareApplication) untuk SEO & discovery Google --}}
+<script type="application/ld+json">
+{!! json_encode([
+    '@context' => 'https://schema.org',
+    '@type' => 'SoftwareApplication',
+    'name' => __('messages.seo_chat.name'),
+    'description' => __('messages.seo_chat.description'),
+    'applicationCategory' => 'BusinessApplication',
+    'applicationSubCategory' => 'Customer Service Chat',
+    'operatingSystem' => 'Web',
+    'featureList' => __('messages.seo_chat.feature_list'),
+    'url' => $absoluteAppUrl,
+    'offers' => [
+        '@type' => 'Offer',
+        'price' => '0',
+        'priceCurrency' => 'IDR',
+    ],
+    'author' => [
+        '@type' => 'Organization',
+        'name' => config('app.brand'),
+        'url' => $absoluteAppUrl,
+    ],
+]) !!}
+</script>
+
+{{-- JSON-LD Schema - FAQPage untuk AI Assistant (rich results di Google) --}}
+@php
+    $chatFaq = __('messages.seo_chat.faq');
+    $chatFaqItems = is_array($chatFaq) ? $chatFaq : [];
+    $faqMainEntity = array_values(array_filter(array_map(function ($item) {
+        if (!is_array($item) || empty($item['q']) || empty($item['a'])) return null;
+        return [
+            '@type' => 'Question',
+            'name' => $item['q'],
+            'acceptedAnswer' => ['@type' => 'Answer', 'text' => $item['a']],
+        ];
+    }, $chatFaqItems)));
+@endphp
+@if (!empty($faqMainEntity))
+<script type="application/ld+json">
+{!! json_encode(['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqMainEntity]) !!}
 </script>
 @endif
 

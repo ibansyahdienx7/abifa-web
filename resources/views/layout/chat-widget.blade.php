@@ -1,4 +1,7 @@
 {{-- Live Chat AI Assistant Widget - PT. Abifa Teknik Indonesia --}}
+<noscript>
+    <p id="abifa-chat-seo-fallback">{{ __('messages.seo_chat.description') ?? 'Asisten AI 24/7 PT Abifa Teknik Indonesia untuk pertanyaan LIMS, GxP, CSV, CQV, pelatihan.' }}</p>
+</noscript>
 <script>
 window.ABIFA_CHAT_CONFIG = {
     apiSend: "{{ route('chat.send') }}",
