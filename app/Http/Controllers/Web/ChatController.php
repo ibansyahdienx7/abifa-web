@@ -24,6 +24,7 @@ class ChatController extends Controller
         $validator = Validator::make($request->all(), [
             'message' => ['required', 'string', 'max:2000'],
             'session_id' => ['nullable', 'string', 'max:64'],
+            'locale' => ['nullable', 'string', 'in:id,en'],
             'visitor_name' => ['nullable', 'string', 'max:255'],
             'visitor_email' => [
                 'nullable',
@@ -57,10 +58,11 @@ class ChatController extends Controller
 
         $visitorName = trim($validator->validated()['visitor_name'] ?? '') ?: '-';
         $visitorEmail = trim($validator->validated()['visitor_email'] ?? '') ?: '-';
-        $conversation->update([
-            'visitor_name' => $visitorName,
-            'visitor_email' => $visitorEmail,
-        ]);
+        $update = ['visitor_name' => $visitorName, 'visitor_email' => $visitorEmail];
+        if ($locale = $validator->validated()['locale'] ?? null) {
+            $update['locale'] = $locale;
+        }
+        $conversation->update($update);
 
         // Save user message
         ChatMessage::create([
@@ -76,19 +78,24 @@ class ChatController extends Controller
             ->map(fn ($m) => ['role' => $m->role, 'content' => $m->content])
             ->toArray();
 
-        // Generate AI response
-        $aiResult = $this->chatAi->getResponse(
-            $message,
-            $history,
-            $conversation->locale ?? app()->getLocale()
-        );
+        // Generate AI response via ChatAiService (OpenAI or rule-based - always from AI)
+        $locale = $validator->validated()['locale'] ?? $conversation->locale ?? app()->getLocale();
+        $aiResult = $this->chatAi->getResponse($message, $history, $locale);
 
-        // Save assistant message
+        $aiContent = $aiResult['content'] ?? '';
+        if ($aiContent === '') {
+            $aiContent = $locale === 'en'
+                ? 'I apologize, I could not generate a response. Please try again or contact us via WhatsApp for more information.'
+                : 'Maaf, saya tidak bisa menghasilkan respons. Silakan coba lagi atau hubungi kami via WhatsApp untuk info lebih lanjut.';
+        }
+
+        $aiModel = $aiResult['ai_model'] ?? config('services.aicc.model', 'gpt-4o');
+
         ChatMessage::create([
             'conversation_id' => $conversation->id,
             'role' => 'assistant',
-            'content' => $aiResult['content'],
-            'ai_model' => $aiResult['ai_model'] ?? null,
+            'content' => $aiContent,
+            'ai_model' => $aiModel,
             'tokens_used' => $aiResult['tokens_used'] ?? null,
         ]);
 
@@ -97,8 +104,9 @@ class ChatController extends Controller
 
         return response()->json([
             'success' => true,
-            'response' => $aiResult['content'],
+            'response' => $aiContent,
             'session_id' => $conversation->session_id,
+            'ai_model' => $aiModel,
         ]);
     }
 

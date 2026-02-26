@@ -212,9 +212,9 @@ abifa/
 ### Live Chat AI Assistant
 
 - **Widget**: Tombol chat mengambang di kanan bawah (semua halaman)
-- **AI**: OpenAI API (opsional) atau rule-based FAQ untuk LIMS, GxP, CSV, kontak
+- **AI**: AICC API (opsional) atau rule-based FAQ untuk LIMS, GxP, CSV, kontak
 - **Storage**: `chat_conversations` + `chat_messages`
-- **Env**: `OPENAI_API_KEY` (opsional — tanpa ini menggunakan respons FAQ)
+- **Env**: `AICC_API_KEY` (opsional — tanpa ini menggunakan respons FAQ). Buat key: https://api.ai.cc/console/token
 - **Routes**: `POST /chat/send`, `GET /chat/history`
 
 ### Form & Email

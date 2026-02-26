@@ -37,13 +37,19 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | OpenAI (optional - for live chat AI assistant)
+    | AICC API (optional - for live chat AI assistant)
     |--------------------------------------------------------------------------
-    | Set OPENAI_API_KEY in .env to enable AI-powered chat. Otherwise uses rule-based responses.
+    | Ref: https://docs.ai.cc/api-reference/endpoint/chat/openai
+    | Supports: /v1/chat/completions (Chat) atau /v1/responses (Responses API)
+    | Buat API key: https://api.ai.cc/console/token
     */
-    'openai' => [
-        'api_key' => env('OPENAI_API_KEY'),
-        'model' => env('OPENAI_CHAT_MODEL', 'gpt-3.5-turbo'),
+    'aicc' => [
+        'api_key' => env('AICC_API_KEY'),
+        'api_url' => env('AICC_API_URL', 'https://api.ai.cc/v1/chat/completions'),
+        'api_mode' => env('AICC_API_MODE', 'chat'), // 'chat' | 'responses'
+        'model' => env('AICC_MODEL', 'gpt-4o'),
+        'max_tokens' => (int) env('AICC_MAX_TOKENS', 500),
+        'temperature' => (float) env('AICC_TEMPERATURE', 0.7),
     ],
 
 ];

@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
 class ChatAiService
@@ -18,27 +19,110 @@ class ChatAiService
 
         return " Untuk info lebih lanjut, hubungi WhatsApp +{$wa} atau https://wa.me/{$waClean}.";
     }
+
     /**
-     * Generate AI response. Uses OpenAI API if configured, otherwise rule-based FAQ.
+     * Generate AI response. Uses AICC API (OpenAI-compatible) if configured, otherwise rule-based FAQ.
      */
     public function getResponse(string $userMessage, array $conversationHistory = [], string $locale = 'id'): array
     {
-        $apiKey = config('services.openai.api_key');
+        $apiKey = config('services.aicc.api_key');
 
-        if ($apiKey && Str::startsWith($apiKey, 'sk-')) {
-            return $this->getOpenAiResponse($userMessage, $conversationHistory, $locale);
+        if (!empty($apiKey) && Str::startsWith($apiKey, 'sk-')) {
+            return $this->getAiccResponse($userMessage, $conversationHistory, $locale);
+        }
+
+        Log::info('ChatAiService: No valid AICC API key, using rule-based', [
+            'has_key' => !empty($apiKey),
+        ]);
+
+        return $this->getRuleBasedResponse($userMessage, $locale);
+    }
+
+    /**
+     * AICC API: https://docs.ai.cc/api-reference/endpoint/chat/openai
+     * Supports Chat Completions (/v1/chat/completions) and Responses API (/v1/responses)
+     */
+    protected function getAiccResponse(string $userMessage, array $history, string $locale): array
+    {
+        $systemPrompt = $this->getSystemPrompt($locale);
+        $apiUrl = config('services.aicc.api_url', 'https://api.ai.cc/v1/chat/completions');
+        $apiMode = config('services.aicc.api_mode', 'chat');
+        $model = config('services.aicc.model', 'gpt-4o');
+        $maxTokens = config('services.aicc.max_tokens', 500);
+        $temperature = config('services.aicc.temperature', 0.7);
+
+        $models = array_unique([$model, 'gpt-4o', 'gpt-4o-mini']);
+
+        foreach ($models as $m) {
+            try {
+                $payload = $this->buildAiccPayload($apiMode, $systemPrompt, $history, $userMessage, $m, $maxTokens, $temperature);
+                $response = Http::withHeaders([
+                    'Authorization' => 'Bearer ' . config('services.aicc.api_key'),
+                    'Content-Type' => 'application/json',
+                ])->timeout(30)->post($apiUrl, $payload);
+
+                if ($response->successful()) {
+                    $data = $response->json();
+                    $content = trim($this->extractAiccContent($data, $apiMode));
+                    if ($content !== '') {
+                        $usage = $data['usage'] ?? [];
+                        $tokens = $usage['total_tokens'] ?? null;
+                        if ($tokens === null && isset($usage['prompt_tokens'], $usage['completion_tokens'])) {
+                            $tokens = $usage['prompt_tokens'] + $usage['completion_tokens'];
+                        }
+                        return [
+                            'content' => $content,
+                            'ai_model' => $data['model'] ?? $m,
+                            'tokens_used' => $tokens,
+                        ];
+                    }
+                    Log::warning('ChatAiService: AICC returned empty content', ['model' => $m]);
+                } else {
+                    $err = $response->json() ?? [];
+                    Log::warning('ChatAiService: AICC API failed', [
+                        'status' => $response->status(),
+                        'model' => $m,
+                        'body' => substr($response->body(), 0, 300),
+                    ]);
+                    $code = $err['error']['code'] ?? null;
+                    if ($code === 'model_not_found' || str_contains((string) ($err['error']['message'] ?? ''), 'model')) {
+                        continue;
+                    }
+                    break;
+                }
+            } catch (\Exception $e) {
+                Log::warning('ChatAiService: AICC request exception', ['model' => $m, 'error' => $e->getMessage()]);
+                report($e);
+                break;
+            }
         }
 
         return $this->getRuleBasedResponse($userMessage, $locale);
     }
 
-    protected function getOpenAiResponse(string $userMessage, array $history, string $locale): array
+    /**
+     * Build request payload for AICC.
+     * Chat: messages, max_tokens. Responses: input, instructions, max_output_tokens.
+     */
+    protected function buildAiccPayload(string $mode, string $systemPrompt, array $history, string $userMessage, string $model, int $maxTokens, float $temperature): array
     {
-        $systemPrompt = $this->getSystemPrompt($locale);
-        $messages = [
-            ['role' => 'system', 'content' => $systemPrompt],
-        ];
+        if ($mode === 'responses') {
+            $input = [];
+            foreach (array_slice($history, -10) as $msg) {
+                $role = $msg['role'] === 'user' ? 'user' : 'assistant';
+                $input[] = ['role' => $role, 'content' => $msg['content'], 'type' => 'message'];
+            }
+            $input[] = ['role' => 'user', 'content' => $userMessage, 'type' => 'message'];
+            return [
+                'model' => $model,
+                'instructions' => $systemPrompt,
+                'input' => $input,
+                'max_output_tokens' => $maxTokens,
+                'temperature' => $temperature,
+            ];
+        }
 
+        $messages = [['role' => 'system', 'content' => $systemPrompt]];
         foreach (array_slice($history, -10) as $msg) {
             $messages[] = [
                 'role' => $msg['role'] === 'user' ? 'user' : 'assistant',
@@ -46,53 +130,40 @@ class ChatAiService
             ];
         }
         $messages[] = ['role' => 'user', 'content' => $userMessage];
+        return [
+            'model' => $model,
+            'messages' => $messages,
+            'max_tokens' => $maxTokens,
+            'temperature' => $temperature,
+        ];
+    }
 
-        $models = array_filter([
-            config('services.openai.model', 'gpt-4o-mini'),
-            'gpt-4o-mini',
-            'gpt-3.5-turbo',
-        ]);
-        $models = array_unique(array_values($models));
-
-        foreach ($models as $model) {
-            try {
-                $response = Http::withHeaders([
-                    'Authorization' => 'Bearer ' . config('services.openai.api_key'),
-                    'Content-Type' => 'application/json',
-                ])->timeout(30)->post('https://api.openai.com/v1/chat/completions', [
-                    'model' => $model,
-                    'messages' => $messages,
-                    'max_tokens' => 500,
-                    'temperature' => 0.7,
-                ]);
-
-                if ($response->successful()) {
-                    $data = $response->json();
-                    $content = $data['choices'][0]['message']['content'] ?? '';
-                    $tokens = $data['usage']['total_tokens'] ?? null;
-                    $usedModel = $data['model'] ?? $model;
-
-                    return [
-                        'content' => trim($content),
-                        'ai_model' => $usedModel,
-                        'tokens_used' => $tokens,
-                    ];
-                }
-
-                $err = $response->json();
-                $code = $err['error']['code'] ?? null;
-                $msg = $err['error']['message'] ?? $response->body();
-                if ($code === 'model_not_found' || str_contains((string) $msg, 'model')) {
+    /**
+     * Extract text from AICC response.
+     * Chat: choices[0].message.content
+     * Responses: output[].content[].text atau output[type=message].content[type=output_text].text
+     */
+    protected function extractAiccContent(array $data, string $mode): string
+    {
+        if ($mode === 'responses') {
+            $output = $data['output'] ?? [];
+            foreach ($output as $item) {
+                if (($item['type'] ?? '') !== 'message') {
                     continue;
                 }
-                break;
-            } catch (\Exception $e) {
-                report($e);
-                break;
+                foreach ($item['content'] ?? [] as $part) {
+                    if (($part['type'] ?? '') === 'output_text' && isset($part['text'])) {
+                        return (string) trim($part['text']);
+                    }
+                    if (isset($part['text'])) {
+                        return (string) trim($part['text']);
+                    }
+                }
             }
+            return '';
         }
-
-        return $this->getRuleBasedResponse($userMessage, $locale);
+        $content = $data['choices'][0]['message']['content'] ?? null;
+        return $content !== null ? (string) trim($content) : '';
     }
 
     protected function getSystemPrompt(string $locale): string
