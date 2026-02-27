@@ -45,6 +45,81 @@
             });
         }
     </script>
+
+    {{-- Cookie Consent Banner - Modern, elegant, shows once until accept/decline --}}
+    <script>
+        /* ========== Cookie Consent ========== */
+        (function () {
+        var COOKIE_CONSENT_KEY = 'cookie_consent';
+        var banner = document.getElementById('cookie-consent-banner');
+        var liveChatWidget = document.getElementById('abifa-chat-toggle');
+
+        // Kalau elemen penting tidak ada, stop.
+        if (!banner || !liveChatWidget) return;
+
+        // Default: sebelum user memilih, chat harus hidden
+        liveChatWidget.setAttribute('hidden', 'true');
+
+        function hideBanner() {
+            banner.classList.remove('cookie-consent-visible');
+            banner.classList.add('cookie-consent-hidden');
+            banner.setAttribute('aria-hidden', 'true');
+        }
+
+        function showBanner() {
+            banner.setAttribute('aria-hidden', 'false');
+            banner.classList.remove('cookie-consent-hidden');
+            requestAnimationFrame(function () {
+            banner.classList.add('cookie-consent-visible');
+            });
+        }
+
+        function setConsent(value) {
+            try { localStorage.setItem(COOKIE_CONSENT_KEY, value); } catch (e) {}
+        }
+
+        function showChat() {
+            liveChatWidget.removeAttribute('hidden');
+        }
+
+        function hideChat() {
+            liveChatWidget.setAttribute('hidden', 'true');
+        }
+
+        function init() {
+            var consent = null;
+            try { consent = localStorage.getItem(COOKIE_CONSENT_KEY); } catch (e) {}
+
+            if (consent === 'accepted' || consent === 'declined') {
+            // Sudah memilih => banner hilang, chat tampil
+            hideBanner();
+            showChat();
+            } else {
+            // Belum memilih => banner tampil, chat hidden
+            showBanner();
+            hideChat();
+            }
+        }
+
+        var acceptBtn = document.getElementById('cookie-consent-accept');
+        var declineBtn = document.getElementById('cookie-consent-decline');
+
+        if (acceptBtn) acceptBtn.addEventListener('click', function () {
+            setConsent('accepted');
+            hideBanner();
+            showChat();
+        });
+
+        if (declineBtn) declineBtn.addEventListener('click', function () {
+            setConsent('declined');
+            hideBanner();
+            showChat();
+        });
+
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+        else init();
+        })();
+    </script>
 </body>
 
 </html>

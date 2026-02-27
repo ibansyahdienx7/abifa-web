@@ -128,34 +128,6 @@
     window.addEventListener('load', navmenuScrollspy);
     document.addEventListener('scroll', navmenuScrollspy);
 
-    /* ========== Cookie Consent ========== */
-    (function () {
-        var COOKIE_CONSENT_KEY = 'cookie_consent';
-        var banner = document.getElementById('cookie-consent-banner');
-        if (!banner) return;
-        function hideBanner() {
-            banner.classList.remove('cookie-consent-visible');
-            banner.classList.add('cookie-consent-hidden');
-        }
-        function setConsent(value) { try { localStorage.setItem(COOKIE_CONSENT_KEY, value); } catch (e) { } }
-        function showBanner() {
-            banner.setAttribute('aria-hidden', 'false');
-            banner.classList.remove('cookie-consent-hidden');
-            requestAnimationFrame(function () { banner.classList.add('cookie-consent-visible'); });
-        }
-        function init() {
-            var consent = localStorage.getItem(COOKIE_CONSENT_KEY);
-            if (consent === 'accepted' || consent === 'declined') { hideBanner(); return; }
-            showBanner();
-        }
-        var acceptBtn = document.getElementById('cookie-consent-accept');
-        var declineBtn = document.getElementById('cookie-consent-decline');
-        if (acceptBtn) acceptBtn.addEventListener('click', function () { setConsent('accepted'); hideBanner(); });
-        if (declineBtn) declineBtn.addEventListener('click', function () { setConsent('declined'); hideBanner(); });
-        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-        else init();
-    })();
-
     /* ========== Contact Form - CKEditor + Validation ========== */
     document.addEventListener('DOMContentLoaded', function () {
         var contactForm = document.querySelector('#contact form.php-email-form');
