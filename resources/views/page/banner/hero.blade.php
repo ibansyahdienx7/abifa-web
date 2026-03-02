@@ -28,7 +28,7 @@
                     <div class="hero-video-wrapper">
                         <video class="hero-video" autoplay muted playsinline loop preload="metadata"
                             poster="{{ asset('assets/img/mockup-3.png') }}"
-                            aria-label="{{ config('app.brand') }} - LIMS & Consulting">
+                            aria-label="{{ config('app.brand') }} - LIMS & Consulting" loading="lazy">
                             <source src="{{ asset('assets/video/LIMS-1.mp4') }}" type="video/mp4">
                         </video>
                     </div>
