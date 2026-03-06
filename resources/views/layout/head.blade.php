@@ -31,6 +31,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         'pricing' => __('messages.seo.pricing_title'),
         'contact' => __('messages.seo.contact_title'),
         'feedback' => __('messages.seo.feedback_title'),
+        'articles' => __('messages.seo.articles_title'),
         'legal' => __('messages.seo.legal_title'),
         'privacy' => __('messages.seo.privacy_title'),
         'cookie' => __('messages.seo.cookie_title'),
@@ -44,6 +45,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         'pricing' => __('messages.seo.pricing_description'),
         'contact' => __('messages.seo.contact_description'),
         'feedback' => __('messages.seo.feedback_description'),
+        'articles' => __('messages.seo.articles_description'),
         'legal' => __('messages.seo.legal_description'),
         'privacy' => __('messages.seo.privacy_description'),
         'cookie' => __('messages.seo.cookie_description'),
@@ -190,6 +192,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </script>
 @endif
 
+{{-- JSON-LD BlogPosting - artikel detail (Google baca judul, gambar, deskripsi, tanggal) --}}
+@if (!empty($seoArticleSchema))
+<script type="application/ld+json">
+{!! json_encode($seoArticleSchema) !!}
+</script>
+@endif
+
+{{-- JSON-LD ItemList/Blog - halaman index artikel --}}
+@if (!empty($seoArticlesListSchema))
+<script type="application/ld+json">
+{!! json_encode($seoArticlesListSchema) !!}
+</script>
+@endif
+
 {{-- JSON-LD Schema - AI Assistant Chat (SoftwareApplication) untuk SEO & discovery Google --}}
 <script type="application/ld+json">
 {!! json_encode([
@@ -242,16 +258,28 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 @endif
 
 <!-- Open Graph / Facebook (Google baca untuk rich result) -->
-<meta property="og:type" content="website">
+<meta property="og:type" content="{{ $seoOgType ?? 'website' }}">
 <meta property="og:url" content="{{ $canonicalUrl }}">
 <meta property="og:title" content="{{ $seoTitle }}">
 <meta property="og:description" content="{{ $seoDescription }}">
 <meta property="og:image" content="{{ $seoImageAbsolute }}">
 <meta property="og:image:alt" content="{{ $seoImageAlt }}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="{{ $seoImageWidth ?? 1200 }}">
+<meta property="og:image:height" content="{{ $seoImageHeight ?? 630 }}">
 <meta property="og:locale" content="{{ $locale }}">
 <meta property="og:site_name" content="{{ config('app.brand') }}">
+@if (!empty($seoArticlePublishedTime))
+<meta property="article:published_time" content="{{ $seoArticlePublishedTime }}">
+@endif
+@if (!empty($seoArticleModifiedTime))
+<meta property="article:modified_time" content="{{ $seoArticleModifiedTime }}">
+@endif
+@if (!empty($seoArticleSection))
+<meta property="article:section" content="{{ $seoArticleSection }}">
+@endif
+@if (!empty($seoArticleAuthor))
+<meta property="article:author" content="{{ $seoArticleAuthor }}">
+@endif
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">

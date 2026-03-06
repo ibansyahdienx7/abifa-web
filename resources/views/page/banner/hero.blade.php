@@ -25,12 +25,41 @@
                 </div>
 
                 <div class="hero-image-showcase" data-aos="fade-up" data-aos-delay="500">
-                    <div class="hero-video-wrapper">
-                        <video class="hero-video" autoplay muted playsinline loop preload="metadata"
-                            poster="{{ asset('assets/img/mockup-3.png') }}"
-                            aria-label="{{ config('app.brand') }} - LIMS & Consulting" loading="lazy">
-                            <source src="{{ asset('assets/video/LIMS-1.mp4') }}" type="video/mp4">
-                        </video>
+                    <button type="button" class="glitchbox-trigger" id="hero-glitchbox-trigger"
+                        aria-label="{{ __('messages.hero.watch_video', ['brand' => config('app.brand')]) }}">
+                        <span class="glitchbox-trigger-inner">
+                            <span class="glitchbox-poster-wrap">
+                                <img src="{{ asset('assets/img/iconlogo.png') }}" alt="{{ config('app.brand') }} - LIMS"
+                                    class="glitchbox-poster" loading="lazy" width="640" height="360">
+                                <span class="glitchbox-play" aria-hidden="true">
+                                    <i class="bi bi-play-fill"></i>
+                                </span>
+                            </span>
+                        </span>
+                    </button>
+
+                    {{-- Glitchbox Modal: video plays when opened --}}
+                    <div class="glitchbox-modal" id="hero-glitchbox-modal" role="dialog" aria-modal="true"
+                        aria-labelledby="glitchbox-title" aria-hidden="true">
+                        <div class="glitchbox-backdrop" data-glitchbox-close></div>
+                        <div class="glitchbox-dialog">
+                            <div class="glitchbox-content">
+                                <button type="button" class="glitchbox-close" data-glitchbox-close
+                                    aria-label="{{ __('messages.common.close') }}">
+                                    <i class="bi bi-x-lg"></i>
+                                </button>
+                                <h2 id="glitchbox-title" class="glitchbox-title visually-hidden">
+                                    {{ config('app.brand') }} - {{ __('messages.hero.watch_video_short') }}
+                                </h2>
+                                <div class="glitchbox-video-wrap">
+                                    <video class="glitchbox-video" id="hero-glitchbox-video" playsinline controls
+                                        preload="metadata" poster="{{ asset('assets/img/mockup-3.png') }}"
+                                        aria-label="{{ config('app.brand') }} - LIMS & Consulting">
+                                        <source src="{{ asset('assets/video/LIMS-1.mp4') }}" type="video/mp4">
+                                    </video>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                     <div class="floating-card card-1" data-aos="fade-right" data-aos-delay="600">
                         <div class="card-content">
@@ -63,3 +92,44 @@
         </div>
     </div>
 </section><!-- /Hero Section -->
+
+<script>
+    (function () {
+        function initGlitchbox() {
+            var trigger = document.getElementById('hero-glitchbox-trigger');
+            var modal = document.getElementById('hero-glitchbox-modal');
+            var video = document.getElementById('hero-glitchbox-video');
+            if (!trigger || !modal || !video) return;
+
+            function openGlitchbox() {
+                modal.classList.add('glitchbox-open');
+                modal.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+                document.addEventListener('keydown', onEscape);
+                requestAnimationFrame(function () { video.play().catch(function () {}); });
+            }
+
+            function closeGlitchbox() {
+                modal.classList.remove('glitchbox-open');
+                modal.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+                document.removeEventListener('keydown', onEscape);
+                video.pause();
+            }
+
+            function onEscape(e) {
+                if (e.key === 'Escape') closeGlitchbox();
+            }
+
+            trigger.addEventListener('click', function (e) { e.preventDefault(); openGlitchbox(); });
+            modal.querySelectorAll('[data-glitchbox-close]').forEach(function (el) {
+                el.addEventListener('click', closeGlitchbox);
+            });
+            modal.addEventListener('click', function (e) {
+                if (e.target === modal || e.target.classList.contains('glitchbox-backdrop')) closeGlitchbox();
+            });
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initGlitchbox);
+        else initGlitchbox();
+    })();
+</script>

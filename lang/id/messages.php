@@ -24,6 +24,8 @@ return [
         'cookie_description' => 'Cara kami menggunakan cookie dan teknologi serupa di website kami.',
         'terms_title' => 'Syarat & Ketentuan',
         'terms_description' => 'Syarat dan ketentuan penggunaan website PT Abifa Teknik Indonesia.',
+        'articles_title' => 'Artikel & Insight - LIMS, GxP, Compliance',
+        'articles_description' => 'Artikel dan insight terbaru seputar LIMS, GxP, validasi CSV, integritas data, dan compliance laboratorium. PT Abifa Teknik Indonesia.',
     ],
 
     'seo_chat' => [
@@ -46,6 +48,7 @@ return [
         'pricing' => 'Harga',
         'contact' => 'Kontak',
         'feedback' => 'Feedback',
+        'articles' => 'Artikel',
         'dropdown' => 'Lainnya',
         'our_services' => 'Layanan Kami',
         'industries' => 'Industri',
@@ -77,6 +80,39 @@ return [
         'copyright' => 'Hak Cipta Dilindungi',
     ],
 
+    'articles_page' => [
+        'title' => 'Artikel & Insight',
+        'subtitle' => 'Update terbaru seputar LIMS, GxP, compliance, dan praktik terbaik industri.',
+        'read_more' => 'Baca selengkapnya',
+        'read_less' => 'Tampilkan lebih sedikit',
+        'published_on' => 'Dipublikasikan pada',
+        'category' => 'Kategori',
+        'back_to_list' => 'Kembali ke artikel',
+        'no_articles' => 'Belum ada artikel.',
+        'new_article_subject' => 'Artikel terbaru: :title',
+        'aside_categories' => 'Kategori',
+        'aside_other_articles' => 'Artikel lainnya',
+        'show_more' => 'Tampilkan lebih banyak',
+        'show_less' => 'Tampilkan lebih sedikit',
+        'share_article' => 'Bagikan artikel',
+        'share_via' => 'Bagikan melalui',
+        'copy_link' => 'Salin tautan',
+        'link_copied' => 'Tautan disalin',
+        'share_native' => 'Bagikan',
+        'hardcoded' => [
+            1 => ['slug' => 'understanding-lims-benefits', 'title' => 'Memahami LIMS: Manfaat untuk Laboratorium Modern', 'excerpt' => 'Panduan lengkap bagaimana LIMS menyederhanakan alur kerja dan mendukung kepatuhan.', 'body' => "Sistem Manajemen Informasi Laboratorium (LIMS) menjadi penting untuk laboratorium yang mengelola sampel, hasil, dan kepatuhan dalam satu platform terintegrasi.\n\nManfaat utama meliputi manajemen data terpusat, alur kerja otomatis, dukungan 21 CFR Part 11 dan EU GMP Annex 11, integrasi dengan instrumen dan ERP, serta pelaporan real-time. Implementasi LIMS membutuhkan perencanaan, validasi (CSV), dan manajemen perubahan.", 'category' => 'LIMS'],
+            2 => ['slug' => 'gxp-compliance-pharmaceutical', 'title' => 'Kepatuhan GxP dalam Manufaktur Farmasi', 'excerpt' => 'Mempelajari dasar-dasar Good Manufacturing Practice (GMP) dan penerapannya di operasi farmasi.', 'body' => "GxP mengacu pada regulasi dan panduan yang memastikan produk aman, konsisten, dan berkualitas. Dalam manufaktur farmasi, GMP adalah fondasi utama.\n\nArea kritis meliputi prosedur dan pelatihan terdokumentasi, kualifikasi peralatan (IQ/OQ/PQ), perubahan dan manajemen penyimpangan, integritas data (ALCOA+), serta manajemen pemasok dan audit.", 'category' => 'GxP & Compliance'],
+            3 => ['slug' => 'csv-validation-best-practices', 'title' => 'Praktik Terbaik Validasi Sistem Komputer (CSV)', 'excerpt' => 'Praktik terbaik untuk memvalidasi sistem terkomputerisasi di lingkungan teregulasi.', 'body' => "Validasi Sistem Komputer (CSV) diwajibkan oleh FDA 21 CFR Part 11 dan EU GMP Annex 11 ketika menggunakan catatan dan tanda tangan elektronik.\n\nSiklus hidup CSV umumnya meliputi Rencana Validasi dan Penilaian Risiko, URS, Desain, IQ, OQ, PQ, UAT, dan Go-Live dengan Tinjauan Berkala. Validasi berbasis risiko memusatkan upaya di tempat yang paling penting.", 'category' => 'CSV & Validation'],
+            4 => ['slug' => 'trends-pharmaceutical-quality', 'title' => 'Tren dalam Manajemen Mutu Farmasi', 'excerpt' => 'Tren terkini dalam sistem manajemen mutu dan transformasi digital di sektor farmasi.', 'body' => "Industri farmasi berkembang dengan digitalisasi, budaya mutu, dan pendekatan QMS terintegrasi.\n\nTren meliputi adopsi QMS dan LIMS berbasis cloud, analitik data dan pemantauan real-time, fokus pada budaya mutu dan pelatihan, serta penekanan regulator pada integritas data dan manajemen siklus hidup.", 'category' => 'Industry Insights'],
+            5 => ['slug' => 'sample-management-lims', 'title' => 'Manajemen Sampel di LIMS: Dari Penerimaan hingga Pembuangan', 'excerpt' => 'Bagaimana LIMS mendukung siklus hidup sampel lengkap sesuai SOP.', 'body' => "Manajemen sampel adalah inti dari operasi laboratorium. LIMS yang dikonfigurasi dengan baik memastikan setiap sampel dapat dilacak dari penerimaan hingga disposisi akhir.\n\nKemampuan utama meliputi pelabelan barcode/RFID, rantai penahanan dan pelacakan lokasi, manajemen penyimpanan, penjadwalan pengujian dan entri hasil, serta alur kerja retensi dan pembuangan.", 'category' => 'LIMS'],
+            6 => ['slug' => 'data-integrity-alcoa', 'title' => 'Integritas Data: Prinsip ALCOA+ Dijelaskan', 'excerpt' => 'Panduan praktis ALCOA+ dalam operasi sehari-hari.', 'body' => "Integritas data adalah prioritas utama bagi regulator. ALCOA+ menyediakan kerangka kerja agar data andal dan dapat dipercaya.\n\nALCOA+ berarti Attributable, Legible, Contemporaneous, Original, Accurate, plus Complete, Consistent, Enduring, dan Available. Penerapan ALCOA+ melibatkan prosedur, pelatihan, dan desain sistem.", 'category' => 'GxP & Compliance'],
+            7 => ['slug' => 'iq-oq-pq-equipment-qualification', 'title' => 'IQ OQ PQ: Kualifikasi Peralatan Laboratorium', 'excerpt' => 'Memahami Kualifikasi Instalasi, Operasional, dan Kinerja untuk instrumen laboratorium.', 'body' => "Kualifikasi peralatan memastikan instrumen dan sistem terpasang dengan benar, beroperasi sesuai tujuan, dan berkinerja konsisten.\n\nIQ memverifikasi instalasi dan dokumentasi. OQ memverifikasi operasi sesuai spesifikasi. PQ memverifikasi kinerja dalam penggunaan rutin dengan sampel dan metode aktual.", 'category' => 'CSV & Validation'],
+            8 => ['slug' => 'biopharmaceutical-quality', 'title' => 'Manufaktur Biofarmasi: Pertimbangan Mutu', 'excerpt' => 'Pertimbangan mutu dan kepatuhan untuk manufaktur biofarmasi dan biologi.', 'body' => "Manufaktur biofarmasi melibatkan sel hidup dan proses kompleks. Sistem mutu harus mengatasi variabilitas, proses aseptik, dan keterlacakan.\n\nPertimbangan meliputi kualifikasi dan stabilitas bank sel, validasi proses dan strategi kontrol, kontrol dan pemantauan kontaminasi, serta validasi sistem sekali pakai.", 'category' => 'Industry Insights'],
+            9 => ['slug' => 'lims-erp-integration', 'title' => 'Integrasi LIMS dengan ERP dan Instrumen', 'excerpt' => 'Cara mengintegrasikan LIMS dengan ERP, instrumen, dan sistem lain untuk laboratorium terhubung.', 'body' => "Integrasi kunci untuk mendapatkan nilai penuh dari LIMS. Sistem terhubung mengurangi entri manual, meningkatkan alur data, dan mendukung keputusan real-time.\n\nIntegrasi umum meliputi ERP (pesanan, material, catatan batch), instrumen (pengambilan data langsung, SDMS), ELN, DMS, dan CMMS untuk pemeliharaan dan kalibrasi.", 'category' => 'LIMS'],
+            10 => ['slug' => 'fda-ema-inspection-prep', 'title' => 'Persiapan Inspeksi FDA dan EMA', 'excerpt' => 'Kiat praktis mempersiapkan sistem mutu dan situs untuk inspeksi regulator.', 'body' => "Inspeksi regulator bisa menegangkan, tetapi persiapan menyeluruh dan budaya kepatuhan membuat perbedaan signifikan.\n\nLangkah persiapan meliputi inspeksi mandiri dan penutupan gap, kesiapan dokumen dan catatan, pelatihan dan kesadaran, tim dan ruang inspeksi yang ditunjuk, serta prosedur eskalasi dan respons yang jelas. Tangani temuan dengan CAPA yang robust pasca-inspeksi.", 'category' => 'GxP & Compliance'],
+        ],
+    ],
+
     'hero' => [
         'title' => 'Solusi Terpercaya untuk',
         'typed' => 'LIMS Laboratory Information Management System,GxP & Compliance,Computer System Validation,Quality Management System',
@@ -86,6 +122,8 @@ return [
         'btn_chat_ai' => 'Chat dengan AI Assistant',
         'success_benchmark' => 'Success Benchmark',
         'satisfied_clients' => 'Klien Puas',
+        'watch_video' => 'Tonton video :brand',
+        'watch_video_short' => 'Tonton video',
     ],
 
     'about' => [
@@ -229,6 +267,7 @@ return [
 
     'common' => [
         'whatsapp' => 'WhatsApp',
+        'close' => 'Tutup',
     ],
 
     'legal' => [
@@ -722,8 +761,8 @@ return [
         'form_subtitle' => 'Bantu orang lain dengan membagikan pengalaman Anda dengan layanan kami',
         'name' => 'Nama Lengkap',
         'email' => 'Alamat Email',
-        'company' => 'Perusahaan (opsional)',
-        'position' => 'Posisi / Peran (opsional)',
+        'company' => 'Perusahaan / Usaha',
+        'position' => 'Posisi / Peran',
         'rating' => 'Rating',
         'message' => 'Testimoni Anda',
         'submit' => 'Kirim Review',

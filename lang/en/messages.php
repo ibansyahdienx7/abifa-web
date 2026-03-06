@@ -24,6 +24,8 @@ return [
         'cookie_description' => 'How we use cookies and similar technologies on our website.',
         'terms_title' => 'Terms of Use',
         'terms_description' => 'Terms and conditions for using PT Abifa Teknik Indonesia website.',
+        'articles_title' => 'Articles & Insights - LIMS, GxP, Compliance',
+        'articles_description' => 'Latest articles and insights on LIMS, GxP, CSV validation, data integrity, and laboratory compliance. PT Abifa Teknik Indonesia.',
     ],
 
     'seo_chat' => [
@@ -46,6 +48,7 @@ return [
         'pricing' => 'Pricing',
         'contact' => 'Contact',
         'feedback' => 'Feedback',
+        'articles' => 'Articles',
         'dropdown' => 'More',
         'our_services' => 'Our Services',
         'industries' => 'Industries',
@@ -77,6 +80,39 @@ return [
         'copyright' => 'All Rights Reserved',
     ],
 
+    'articles_page' => [
+        'title' => 'Articles & Insights',
+        'subtitle' => 'Latest updates on LIMS, GxP, compliance, and industry best practices.',
+        'read_more' => 'Read more',
+        'read_less' => 'Read less',
+        'published_on' => 'Published on',
+        'category' => 'Category',
+        'back_to_list' => 'Back to articles',
+        'no_articles' => 'No articles yet.',
+        'new_article_subject' => 'New article: :title',
+        'aside_categories' => 'Categories',
+        'aside_other_articles' => 'Other articles',
+        'show_more' => 'Show more',
+        'show_less' => 'Show less',
+        'share_article' => 'Share article',
+        'share_via' => 'Share via',
+        'copy_link' => 'Copy link',
+        'link_copied' => 'Link copied',
+        'share_native' => 'Share',
+        'hardcoded' => [
+            1 => ['slug' => 'understanding-lims-benefits', 'title' => 'Understanding LIMS: Benefits for Modern Laboratories', 'excerpt' => 'A comprehensive guide to how Laboratory Information Management Systems streamline workflows and support compliance.', 'body' => "Laboratory Information Management Systems (LIMS) have become essential for laboratories that need to manage samples, results, and compliance in one integrated platform.\n\nKey benefits include centralized data management, automated workflows, support for 21 CFR Part 11 and EU GMP Annex 11, integration with instruments and ERP, and real-time reporting. Implementing a LIMS requires careful planning, validation (CSV), and change management.", 'category' => 'LIMS'],
+            2 => ['slug' => 'gxp-compliance-pharmaceutical', 'title' => 'GxP Compliance in Pharmaceutical Manufacturing', 'excerpt' => 'Explore the fundamentals of Good Manufacturing Practice (GMP) and how they apply to pharmaceutical operations.', 'body' => "GxP refers to regulations and guidelines that ensure products are safe, consistent, and of high quality. In pharmaceutical manufacturing, GMP is the cornerstone.\n\nCritical areas include documented procedures and training, equipment qualification (IQ/OQ/PQ), change control and deviation management, data integrity (ALCOA+), and supplier and audit management.", 'category' => 'GxP & Compliance'],
+            3 => ['slug' => 'csv-validation-best-practices', 'title' => 'Computer System Validation (CSV) Best Practices', 'excerpt' => 'Best practices for validating computerized systems in regulated environments.', 'body' => "Computer System Validation (CSV) is required by FDA 21 CFR Part 11 and EU GMP Annex 11 when using electronic records and signatures.\n\nA typical CSV lifecycle includes Validation Plan and Risk Assessment, URS, Design, IQ, OQ, PQ, UAT, and Go-Live with Periodic Review. Risk-based validation focuses effort where it matters most.", 'category' => 'CSV & Validation'],
+            4 => ['slug' => 'trends-pharmaceutical-quality', 'title' => 'Trends in Pharmaceutical Quality Management', 'excerpt' => 'Current trends in quality management systems and digital transformation in the pharmaceutical sector.', 'body' => "The pharmaceutical industry is evolving with digitalization, quality culture, and integrated QMS approaches.\n\nTrends include cloud-based QMS and LIMS adoption, data analytics and real-time monitoring, stronger focus on quality culture and training, and regulatory emphasis on data integrity and lifecycle management.", 'category' => 'Industry Insights'],
+            5 => ['slug' => 'sample-management-lims', 'title' => 'Sample Management in LIMS: From Receipt to Disposal', 'excerpt' => 'How LIMS supports the complete sample lifecycle in compliance with SOPs.', 'body' => "Sample management is at the heart of laboratory operations. A well-configured LIMS ensures every sample is traceable from receipt to final disposition.\n\nKey capabilities include barcode/RFID labeling, chain of custody and location tracking, storage management, test scheduling and result entry, and retention and disposal workflows.", 'category' => 'LIMS'],
+            6 => ['slug' => 'data-integrity-alcoa', 'title' => 'Data Integrity: ALCOA+ Principles Explained', 'excerpt' => 'A practical guide to ALCOA+ in daily operations.', 'body' => "Data integrity is a top priority for regulators. ALCOA+ provides a framework for ensuring data is reliable and trustworthy.\n\nALCOA+ means Attributable, Legible, Contemporaneous, Original, Accurate, plus Complete, Consistent, Enduring, and Available. Implementing ALCOA+ involves procedures, training, and system design.", 'category' => 'GxP & Compliance'],
+            7 => ['slug' => 'iq-oq-pq-equipment-qualification', 'title' => 'IQ OQ PQ: Qualification of Laboratory Equipment', 'excerpt' => 'Understanding Installation, Operational, and Performance Qualification for laboratory instruments.', 'body' => "Equipment qualification ensures that instruments and systems are correctly installed, operate as intended, and perform consistently.\n\nIQ verifies correct installation and documentation. OQ verifies operation according to specifications. PQ verifies performance in routine use with actual samples and methods.", 'category' => 'CSV & Validation'],
+            8 => ['slug' => 'biopharmaceutical-quality', 'title' => 'Biopharmaceutical Manufacturing: Quality Considerations', 'excerpt' => 'Quality and compliance considerations for biopharmaceutical and biologics manufacturing.', 'body' => "Biopharmaceutical manufacturing involves living cells and complex processes. Quality systems must address variability, aseptic processing, and traceability.\n\nConsiderations include cell bank qualification and stability, process validation and control strategies, contamination control and monitoring, and single-use systems validation.", 'category' => 'Industry Insights'],
+            9 => ['slug' => 'lims-erp-integration', 'title' => 'LIMS Integration with ERP and Instruments', 'excerpt' => 'How to integrate LIMS with ERP, instruments, and other systems for a connected laboratory.', 'body' => "Integration is key to getting full value from a LIMS. Connected systems reduce manual entry, improve data flow, and support real-time decisions.\n\nCommon integrations include ERP (orders, materials, batch records), instruments (direct data capture, SDMS), ELN, DMS, and CMMS for maintenance and calibration.", 'category' => 'LIMS'],
+            10 => ['slug' => 'fda-ema-inspection-prep', 'title' => 'Preparing for FDA and EMA Inspections', 'excerpt' => 'Practical tips for preparing your quality system and site for regulatory inspections.', 'body' => "Regulatory inspections can be stressful, but thorough preparation and a culture of compliance make a significant difference.\n\nPreparation steps include self-inspection and gap closure, document and record readiness, training and awareness, designated inspection team and room, and clear escalation and response procedures. Address observations with robust CAPA post-inspection.", 'category' => 'GxP & Compliance'],
+        ],
+    ],
+
     'hero' => [
         'title' => 'Trusted Solutions for',
         'typed' => 'LIMS Laboratory Information Management System,GxP & Compliance,Computer System Validation,Quality Management System',
@@ -86,6 +122,8 @@ return [
         'btn_chat_ai' => 'Chat with AI Assistant',
         'success_benchmark' => 'Success Benchmark',
         'satisfied_clients' => 'Satisfied Clients',
+        'watch_video' => 'Watch :brand video',
+        'watch_video_short' => 'Watch video',
     ],
 
     'about' => [
@@ -229,6 +267,7 @@ return [
 
     'common' => [
         'whatsapp' => 'WhatsApp',
+        'close' => 'Close',
     ],
 
     'legal' => [
@@ -722,8 +761,8 @@ return [
         'form_subtitle' => 'Help others by sharing your experience with our services',
         'name' => 'Full Name',
         'email' => 'Email Address',
-        'company' => 'Company (optional)',
-        'position' => 'Position / Role (optional)',
+        'company' => 'Company / Business',
+        'position' => 'Position / Role',
         'rating' => 'Rating',
         'message' => 'Your testimonial',
         'submit' => 'Submit Review',

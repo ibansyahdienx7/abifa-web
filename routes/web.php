@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Web\ArticleController;
 use App\Http\Controllers\Web\ChatController;
 use App\Http\Controllers\Web\ContactController;
 use App\Http\Controllers\Web\FeedbackController;
@@ -8,13 +9,12 @@ use App\Http\Controllers\Web\SitemapController;
 use App\Http\Controllers\Web\TestimonialController;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
-use Laravel\Fortify\Features;
 
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 
 Route::get('/site.webmanifest', function () {
     $base = rtrim(config('app.url'), '/');
+
     return response()->json([
         'name' => config('app.brand'),
         'short_name' => config('app.brand'),
@@ -38,6 +38,7 @@ Route::get('/site.webmanifest', function () {
 })->name('manifest');
 Route::get('/robots.txt', function () {
     $sitemap = url('/sitemap.xml');
+
     return response("User-agent: *\nDisallow:\n\nSitemap: {$sitemap}\n", 200, ['Content-Type' => 'text/plain']);
 })->name('robots');
 
@@ -46,6 +47,7 @@ Route::get('/locale/{locale}', function (string $locale) {
         session(['locale' => $locale]);
         App::setLocale($locale);
     }
+
     return redirect()->back();
 })->name('locale.switch');
 
@@ -64,6 +66,9 @@ Route::get('/services/food-beverages', [HomeController::class, 'serviceFoodBever
 Route::get('/pricing', [HomeController::class, 'pricing'])->name('pricing');
 Route::get('/contact', [HomeController::class, 'contact'])->name('contact');
 Route::post('/contact', [ContactController::class, 'submit'])->name('contact.submit');
+Route::get('/articles', [ArticleController::class, 'index'])->name('articles');
+Route::get('/articles/insight/{slug}', [ArticleController::class, 'insight'])->name('articles.insight');
+Route::get('/articles/{article:slug}', [ArticleController::class, 'show'])->name('articles.show');
 Route::get('/feedback', [FeedbackController::class, 'index'])->name('feedback');
 Route::post('/feedback', [FeedbackController::class, 'submit'])->name('feedback.submit');
 Route::post('/testimonial', [TestimonialController::class, 'store'])->name('testimonial.submit');

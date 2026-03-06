@@ -13,31 +13,36 @@
     };
 </script>
 <style>
-#abifa-chat-widget .abifa-chat-typing {
-    padding: 14px 20px;
-    background: var(--chat-surface, #1a1a20);
-    border-radius: 12px;
-    border: 1px solid rgba(255,255,255,0.06);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    min-height: 24px;
-}
-#abifa-chat-widget .abifa-chat-typing-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--chat-accent, #2596be);
-    animation: abifa-typing-pulse 0.6s ease-in-out infinite both;
-}
-#abifa-chat-widget .abifa-chat-typing-dot:nth-child(1) { animation-delay: 0s; }
-#abifa-chat-widget .abifa-chat-typing-dot:nth-child(2) { animation-delay: 0.15s; }
-#abifa-chat-widget .abifa-chat-typing-dot:nth-child(3) { animation-delay: 0.3s; }
-@keyframes abifa-typing-pulse {
-    0%, 100% { transform: scale(0.6); opacity: 0.4; }
-    50% { transform: scale(1.2); opacity: 1; }
-}
+    .abifa-chat-widget,
+    .abifa-chat-toggle,
+    .abifa-chat-panel {
+        z-index: 2;
+    }
+    #abifa-chat-widget .abifa-chat-typing {
+        padding: 14px 20px;
+        background: var(--chat-surface, #1a1a20);
+        border-radius: 12px;
+        border: 1px solid rgba(255,255,255,0.06);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 24px;
+    }
+    #abifa-chat-widget .abifa-chat-typing-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--chat-accent, #2596be);
+        animation: abifa-typing-pulse 0.6s ease-in-out infinite both;
+    }
+    #abifa-chat-widget .abifa-chat-typing-dot:nth-child(1) { animation-delay: 0s; }
+    #abifa-chat-widget .abifa-chat-typing-dot:nth-child(2) { animation-delay: 0.15s; }
+    #abifa-chat-widget .abifa-chat-typing-dot:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes abifa-typing-pulse {
+        0%, 100% { transform: scale(0.6); opacity: 0.4; }
+        50% { transform: scale(1.2); opacity: 1; }
+    }
 </style>
 <div id="abifa-chat-widget" class="abifa-chat-widget">
     <button type="button" id="abifa-chat-toggle" class="abifa-chat-toggle"

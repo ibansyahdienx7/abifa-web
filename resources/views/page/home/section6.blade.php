@@ -89,20 +89,22 @@
                                 <div class="col-md-6">
                                     <label class="form-label">{{ __('messages.testimonial.name') }} <span
                                             class="text-danger">*</span></label>
-                                    <input type="text" name="name" class="form-control" required>
+                                    <input type="text" name="name" class="form-control" placeholder="{{ __('messages.testimonial.name') }}" required>
                                 </div>
                                 <div class="col-md-6">
                                     <label class="form-label">{{ __('messages.testimonial.email') }} <span
                                             class="text-danger">*</span></label>
-                                    <input type="email" name="email" class="form-control" required>
+                                    <input type="email" name="email" class="form-control" placeholder="{{ __('messages.testimonial.email') }}" required>
                                 </div>
                                 <div class="col-md-6">
-                                    <label class="form-label">{{ __('messages.testimonial.company') }}</label>
-                                    <input type="text" name="company" class="form-control">
+                                    <label class="form-label">{{ __('messages.testimonial.company') }} <span
+                                            class="text-danger">*</span></label>
+                                    <input type="text" name="company" class="form-control" placeholder="{{ __('messages.testimonial.company') }}" required>
                                 </div>
                                 <div class="col-md-6">
-                                    <label class="form-label">{{ __('messages.testimonial.position') }}</label>
-                                    <input type="text" name="position" class="form-control">
+                                    <label class="form-label">{{ __('messages.testimonial.position') }} <span
+                                            class="text-danger">*</span></label>
+                                    <input type="text" name="position" class="form-control" placeholder="{{ __('messages.testimonial.position') }}" required>
                                 </div>
                                 <div class="col-12">
                                     <label class="form-label">{{ __('messages.testimonial.rating') }} <span

@@ -123,7 +123,7 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
-    'brand' => 'Abifa Teknik Indonesia',
+    'brand' => 'PT. Abifa Teknik Indonesia',
 
     'whatsapp' => '6281283803024',
 

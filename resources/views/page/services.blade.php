@@ -15,7 +15,7 @@
             'card_icon' => 'bi-clipboard-check',
             'card_tag' => 'phase_1_card_tag',
             'card_strong' => 'phase_1_card_strong',
-            'img' => 'assets/img/features/features-4.webp',
+            'img' => 'assets/img/services/01_Discovery_Requirements_split_4096_clean.png',
             'wa_text' => 'page_services.hero_title',
         ],
         [
@@ -33,7 +33,7 @@
             'card_icon' => 'bi-shield-check',
             'card_tag' => 'phase_2_card_tag',
             'card_strong' => 'phase_2_card_strong',
-            'img' => 'assets/img/features/features-2.webp',
+            'img' => 'assets/img/services/02_Konfigurasi_Validasi_split_4096_clean.png',
             'wa_text' => 'page_services.phase_2',
         ],
         [
@@ -51,7 +51,7 @@
             'card_icon' => 'bi-rocket-takeoff',
             'card_tag' => 'phase_3_card_tag',
             'card_strong' => 'phase_3_card_strong',
-            'img' => 'assets/img/features/features-6.webp',
+            'img' => 'assets/img/services/03_Training_GoLive_split_4096_clean.png',
             'wa_text' => 'page_services.phase_3',
         ],
         [
@@ -69,7 +69,7 @@
             'card_icon' => 'bi-heart-pulse',
             'card_tag' => 'phase_4_card_tag',
             'card_strong' => 'phase_4_card_strong',
-            'img' => 'assets/img/features/features-1.webp',
+            'img' => 'assets/img/services/04_Dukungan_Berkelanjutan_split_4096_clean.png',
             'wa_text' => 'page_services.support_title',
         ],
     ];
@@ -142,7 +142,7 @@
                                 <div class="features-tabs-img-wrap">
                                     <img src="{{ asset($tab['img']) }}"
                                         alt="{{ __('messages.page_services.' . $tab['title']) }}" class="img-fluid"
-                                        loading="lazy">
+                                        loading="lazy" style="max-width: 100%; height: auto;">
                                     <div class="features-tabs-badge">
                                         <i class="bi {{ $tab['card_icon'] }}"></i>
                                         <div>

@@ -104,7 +104,7 @@
                             </li>
                         </ul>
                     </div>
-                    <a href="#" class="abifa-open-chat btn btn-info btn-lg text-dark">
+                    <a href="#" class="abifa-open-chat btn btn-info text-dark">
                         <i class="bi bi-chat-dots-fill me-2"></i>{{ __('messages.hero.btn_chat_ai') }} <i class="bi bi-chevron-right"></i>
                     </a>
                 </div>

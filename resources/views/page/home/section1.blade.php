@@ -6,8 +6,12 @@
         <div class="row align-items-center justify-content-between g-lg-5">
             <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
                 <div class="image-wrapper">
-                    <img src="{{ asset('assets/img/iconlogo.png') }}" class="img-fluid rounded" loading="lazy"
-                        alt="{{ config('app.brand') }} - {{ __('messages.about.title') }}">
+                    <div class="about-brand-block d-flex flex-column align-items-center align-items-lg-start gap-3">
+                        <span class="sitename">{{ config('app.brand') }}</span>
+                        <img src="{{ asset('assets/img/iconlogo.png') }}"
+                            class="about-section-logo-img rounded" loading="lazy"
+                            alt="{{ config('app.brand') }} - {{ __('messages.about.title') }}">
+                    </div>
                 </div>
             </div>
 

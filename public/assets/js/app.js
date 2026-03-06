@@ -96,6 +96,7 @@
             }
         });
     }
+    window.initSwiper = initSwiper;
     window.addEventListener("load", initSwiper);
 
     document.querySelectorAll('.faq-item h3, .faq-item .faq-toggle, .faq-item .faq-header').forEach(function (faqItem) {

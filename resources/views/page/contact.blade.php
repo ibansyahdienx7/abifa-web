@@ -67,7 +67,7 @@
                     </div>
                     <h3>{{ __('messages.page_contact.faq_card_title') }}</h3>
                     <p class="faq-card-desc">{{ __('messages.page_contact.faq_card_desc') }}</p>
-                    <a href="#" class="abifa-open-chat btn-whatsapp">
+                    <a href="#" class="abifa-open-chat btn-info btn">
                         <i class="bi bi-chat-dots-fill"></i>
                         {{ __('messages.hero.btn_chat_ai') }}
                     </a>
@@ -108,10 +108,10 @@
             <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
                 <div class="contact-info-box contact-whatsapp-sticky">
                     <div class="icon-box">
-                        <i class="bi bi-whatsapp"></i>
+                        <i class="bi bi-chat-dots-fill"></i>
                     </div>
                     <div class="info-content">
-                        <h4>{{ __('messages.contact.whatsapp') }}</h4>
+                        <h4>Chat Assistant</h4>
                         <a href="#" class="abifa-open-chat btn btn-info w-100 d-inline-flex align-items-center justify-content-center gap-2 py-2 text-dark">
                             <i class="bi bi-chat-dots-fill"></i>
                             {{ __('messages.hero.btn_chat_ai') }}

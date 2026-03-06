@@ -43,6 +43,10 @@
                     <a href="#"><span>{{ __('messages.nav.dropdown') }}</span> <i
                             class="bi bi-chevron-down toggle-dropdown"></i></a>
                     <ul>
+                        <li>
+                            <a href="{{ route('articles') }}"
+                                class="{{ ($currentRoute ?? '') === 'articles' || str_starts_with($currentRoute ?? '', 'articles.') ? 'active' : '' }}">{{ __('messages.nav.articles') }}</a>
+                        </li>
                         <li class="dropdown">
                             <a href="{{ route('services') }}#services"><span>{{ __('messages.nav.our_services') }}</span>
                                 <i class="bi bi-chevron-down toggle-dropdown"></i></a>
