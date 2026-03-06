@@ -2,30 +2,30 @@
 
 return [
     'seo' => [
-        'home_title' => 'LIMS, Consulting & Training Farmasi Indonesia',
-        'home_description' => 'PT Abifa Teknik Indonesia sejak 2014. Layanan konsultasi & training untuk farmasi, biopharmaceutical, food & beverages. LIMS, GxP, CSV, CQV, Data Integrity. Hubungi WhatsApp untuk harga.',
+        'home_title' => 'LIMS, Konsultasi & Training Farmasi Indonesia',
+        'home_description' => 'PT Abifa Teknik Indonesia sejak 2014: layanan konsultasi dan training untuk farmasi, biopharmaceutical, food & beverages. LIMS, GxP, CSV, CQV, Data Integrity. Hubungi WhatsApp untuk demo dan penawaran harga.',
         'about_title' => 'Tentang Kami - LIMS & Laboratory Compliance',
-        'about_description' => 'PT Abifa Teknik Indonesia sejak 2014. Mitra terpercaya untuk LIMS dan compliance laboratorium di industri farmasi, biopharmaceutical, dan food & beverages.',
-        'features_title' => 'LIMS Capabilities & Features',
-        'features_description' => 'Explore fitur LIMS: Data Integrity, Sample Management, GxP Compliance, Real-time Reporting. Dirancang untuk laboratorium farmasi, biopharmaceutical, dan food & beverages.',
-        'services_title' => 'LIMS Implementation & Support',
-        'services_description' => 'Implementasi LIMS dari discovery hingga go-live. GxP, CSV, dukungan validasi. Konsultasi profesional untuk industri farmasi dan teratur.',
-        'pricing_title' => 'LIMS Pricing & Packages',
-        'pricing_description' => 'Harga LIMS dan paket konsultasi. Starter, Professional, Enterprise. Hubungi WhatsApp untuk penawaran harga.',
-        'contact_title' => 'Hubungi Kami',
-        'contact_description' => 'Hubungi PT Abifa Teknik Indonesia untuk demo LIMS, konsultasi GxP/CSV, atau training. Respons cepat via WhatsApp.',
-        'feedback_title' => 'Feedback & Dukungan',
-        'feedback_description' => 'Kirim feedback, saran, atau laporan. Respon cepat untuk pertanyaan LIMS, GxP, CSV, dan compliance laboratorium. Kami menghargai masukan Anda.',
-        'legal_title' => 'Informasi Legal',
-        'legal_description' => 'Dokumen legal dan informasi perusahaan. Privacy Policy, Cookie Policy, Terms of Use.',
+        'about_description' => 'PT Abifa Teknik Indonesia sejak 2014. Mitra terpercaya untuk LIMS dan compliance laboratorium di industri farmasi, biopharmaceutical, dan food & beverages. Tim ahli lokal untuk implementasi dan validasi.',
+        'features_title' => 'Fitur & Kemampuan LIMS',
+        'features_description' => 'Jelajahi fitur LIMS: Data Integrity, Sample Management, GxP Compliance, Real-time Reporting. Dirancang untuk laboratorium farmasi, biopharmaceutical, dan food & beverages di Indonesia.',
+        'services_title' => 'Implementasi & Dukungan LIMS',
+        'services_description' => 'Implementasi LIMS dari discovery hingga go-live. GxP, CSV, dukungan validasi. Konsultasi profesional untuk industri farmasi dan teregulasi. Fase discovery, konfigurasi, training.',
+        'pricing_title' => 'Harga & Paket LIMS',
+        'pricing_description' => 'Harga LIMS dan paket konsultasi: Starter, Professional, Enterprise. Penawaran fleksibel sesuai ukuran laboratorium. Hubungi WhatsApp untuk penawaran harga dan konsultasi gratis.',
+        'contact_title' => 'Hubungi Kami - Kontak & Demo LIMS',
+        'contact_description' => 'Hubungi PT Abifa Teknik Indonesia untuk demo LIMS, konsultasi GxP/CSV, atau training. Respons cepat via WhatsApp. Tim siap membantu kebutuhan laboratorium dan compliance Anda.',
+        'feedback_title' => 'Feedback & Dukungan Pelanggan',
+        'feedback_description' => 'Kirim feedback, saran, atau laporan kepada kami. Respon cepat untuk pertanyaan LIMS, GxP, CSV, dan compliance laboratorium. Kami menghargai setiap masukan Anda untuk perbaikan layanan.',
+        'legal_title' => 'Informasi Legal & Kebijakan',
+        'legal_description' => 'Dokumen legal dan informasi perusahaan: Kebijakan Privasi, Kebijakan Cookie, Syarat & Ketentuan. PT Abifa Teknik Indonesia.',
         'privacy_title' => 'Kebijakan Privasi',
-        'privacy_description' => 'Cara kami mengumpulkan, menggunakan, dan melindungi informasi pribadi Anda. Kebijakan privasi PT Abifa Teknik Indonesia.',
+        'privacy_description' => 'Cara PT Abifa Teknik Indonesia mengumpulkan, menggunakan, dan melindungi informasi pribadi Anda. Kebijakan privasi untuk penggunaan website dan layanan LIMS, konsultasi, serta komunikasi.',
         'cookie_title' => 'Kebijakan Cookie',
-        'cookie_description' => 'Cara kami menggunakan cookie dan teknologi serupa di website kami.',
-        'terms_title' => 'Syarat & Ketentuan',
-        'terms_description' => 'Syarat dan ketentuan penggunaan website PT Abifa Teknik Indonesia.',
-        'articles_title' => 'Artikel & Insight - LIMS, GxP, Compliance',
-        'articles_description' => 'Artikel dan insight terbaru seputar LIMS, GxP, validasi CSV, integritas data, dan compliance laboratorium. PT Abifa Teknik Indonesia.',
+        'cookie_description' => 'Cara kami menggunakan cookie dan teknologi serupa di website PT Abifa Teknik Indonesia. Jenis cookie, tujuan penggunaan, dan cara mengelola preferensi Anda.',
+        'terms_title' => 'Syarat & Ketentuan Penggunaan',
+        'terms_description' => 'Syarat dan ketentuan penggunaan website PT Abifa Teknik Indonesia. Hak dan kewajiban pengguna, kekayaan intelektual, serta batasan tanggung jawab.',
+        'articles_title' => 'Artikel & Insight LIMS, GxP, Compliance',
+        'articles_description' => 'Artikel dan insight terbaru seputar LIMS, GxP, validasi CSV, integritas data, dan compliance laboratorium. PT Abifa Teknik Indonesia. Update regulasi dan praktik terbaik industri.',
     ],
 
     'seo_chat' => [
@@ -81,7 +81,7 @@ return [
     ],
 
     'articles_page' => [
-        'title' => 'Artikel & Insight',
+        'title' => 'Artikel & Insight - LIMS, GxP, CSV & Compliance Laboratorium',
         'subtitle' => 'Update terbaru seputar LIMS, GxP, compliance, dan praktik terbaik industri.',
         'read_more' => 'Baca selengkapnya',
         'read_less' => 'Tampilkan lebih sedikit',
@@ -271,10 +271,10 @@ return [
     ],
 
     'legal' => [
-        'legal_title' => 'Informasi Legal',
+        'legal_title' => 'Informasi Legal - Kebijakan Privasi, Cookie & Syarat Ketentuan',
         'legal_subtitle' => 'Dokumen legal dan informasi perusahaan',
         'legal_content' => 'Halaman ini berisi tautan ke dokumen legal kami. Silakan tinjau Kebijakan Privasi, Kebijakan Cookie, dan Syarat & Ketentuan untuk informasi tentang cara kami menangani data Anda dan mengatur penggunaan website kami.',
-        'privacy_title' => 'Kebijakan Privasi',
+        'privacy_title' => 'Kebijakan Privasi - Perlindungan Data Pribadi Anda',
         'privacy_subtitle' => 'Bagaimana kami mengumpulkan, menggunakan, dan melindungi informasi pribadi Anda',
         'privacy_intro' => 'PT Abifa Teknik Indonesia ("kami") berkomitmen untuk melindungi privasi Anda. Kebijakan Privasi ini menjelaskan bagaimana kami mengumpulkan, menggunakan, mengungkapkan, dan melindungi informasi Anda saat Anda mengunjungi website kami atau menggunakan layanan kami.',
         'privacy_collect' => 'Informasi yang Kami Kumpulkan',
@@ -288,7 +288,7 @@ return [
         'privacy_rights' => 'Hak Pengguna',
         'privacy_rights_desc' => 'Anda berhak mengakses, memperbarui, atau menghapus data pribadi Anda. Untuk mengajukan permintaan, hubungi kami melalui email atau WhatsApp yang tercantum di halaman kontak.',
         'privacy_contact' => 'Untuk pertanyaan tentang Kebijakan Privasi ini, hubungi kami di',
-        'cookie_title' => 'Kebijakan Cookie',
+        'cookie_title' => 'Kebijakan Cookie - Penggunaan Cookie di Website Kami',
         'cookie_subtitle' => 'Bagaimana kami menggunakan cookie dan teknologi serupa',
         'cookie_intro' => 'Website kami menggunakan cookie dan teknologi serupa untuk meningkatkan pengalaman browsing Anda, menganalisis lalu lintas situs, dan menampilkan iklan yang relevan. Dengan menggunakan website ini, Anda menyetujui penggunaan cookie sesuai kebijakan ini.',
         'cookie_what' => 'Apa Itu Cookie',
@@ -300,7 +300,7 @@ return [
         'cookie_ads' => 'Cookie iklan — Google AdSense untuk menampilkan iklan yang relevan berdasarkan minat Anda.',
         'cookie_manage' => 'Cara Mengelola Cookie',
         'cookie_manage_desc' => 'Anda dapat mengelola atau menonaktifkan cookie melalui pengaturan browser Anda. Menonaktifkan cookie esensial dapat memengaruhi fungsi website. Untuk menonaktifkan iklan personalisasi Google, kunjungi pengaturan iklan Google.',
-        'terms_title' => 'Syarat & Ketentuan',
+        'terms_title' => 'Syarat & Ketentuan - Ketentuan Penggunaan Website',
         'terms_subtitle' => 'Ketentuan penggunaan website kami',
         'terms_intro' => 'Dengan mengakses dan menggunakan website PT Abifa Teknik Indonesia, Anda setuju untuk terikat oleh Syarat & Ketentuan ini.',
         'terms_use' => 'Penggunaan Website',
@@ -319,7 +319,7 @@ return [
     ],
 
     'page_about' => [
-        'hero_title' => 'Tentang :brand',
+        'hero_title' => 'Tentang :brand - Mitra LIMS & Compliance Laboratorium',
         'hero_subtitle' => 'Partner terpercaya Anda untuk LIMS dan compliance laboratorium sejak 2014',
         'intro_title' => 'Penyedia Produk LIMS & Konsultasi',
         'intro_desc' => ':brand adalah penyedia solusi Laboratory Information Management System (LIMS) untuk industri farmasi, biopharmaceutical, dan food & beverages. Kami menawarkan penjualan software, implementasi, validasi (CSV), konsultasi GxP, dan training — semuanya dari satu partner terpercaya.',
@@ -378,7 +378,7 @@ return [
     ],
 
     'page_features' => [
-        'hero_title' => 'Kemampuan LIMS',
+        'hero_title' => 'Kemampuan LIMS - Data Integrity, Sample Management & GxP',
         'hero_subtitle' => 'Jelajahi kekuatan penuh Laboratory Information Management System kami',
         'section1_title' => 'Data Integrity & ALCOA+',
         'section1_subtitle' => 'Compliance penuh dengan FDA 21 CFR Part 11, MHRA, dan persyaratan data integrity GMP',
@@ -426,7 +426,7 @@ return [
     ],
 
     'page_services' => [
-        'hero_title' => 'Implementasi & Dukungan LIMS',
+        'hero_title' => 'Implementasi & Dukungan LIMS - Dari Discovery Hingga Go-Live',
         'hero_subtitle' => 'Dari seleksi hingga go-live — kami memandu Anda setiap langkah',
         'phase_title' => 'Fase Implementasi',
         'phase_1' => 'Discovery & Requirements',
@@ -511,7 +511,7 @@ return [
     ],
 
     'page_pricing' => [
-        'hero_title' => 'Harga & Paket LIMS',
+        'hero_title' => 'Harga & Paket LIMS - Starter, Professional, Enterprise',
         'hero_subtitle' => 'Opsi fleksibel sesuai ukuran dan kebutuhan laboratorium Anda',
         'package_title' => 'Opsi Paket',
         'package_starter' => 'Starter',
@@ -650,7 +650,7 @@ return [
     ],
 
     'page_contact' => [
-        'hero_title' => 'Hubungi Kami',
+        'hero_title' => 'Hubungi Kami - Demo LIMS, Konsultasi GxP & Dukungan',
         'hero_subtitle' => 'Kami siap membantu kebutuhan LIMS dan compliance Anda',
         'inquiry_title' => 'Jenis Inquery',
         'inquiry_demo' => 'Permintaan Demo LIMS',
@@ -711,7 +711,7 @@ return [
     ],
 
     'feedback' => [
-        'hero_title' => 'Feedback',
+        'hero_title' => 'Kirim Feedback & Saran - Dukungan Pelanggan PT Abifa',
         'hero_subtitle' => 'Kirim masukan, saran, atau laporan kepada kami. Kami menghargai setiap feedback Anda.',
         'form_name' => 'Nama Lengkap',
         'form_email' => 'Alamat Email',

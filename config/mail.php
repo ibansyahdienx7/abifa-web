@@ -111,8 +111,8 @@ return [
     */
 
     'from' => [
-        'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
-        'name' => env('MAIL_FROM_NAME', 'Example'),
+        'address' => env('MAIL_FROM_ADDRESS', 'admin@abi-fa.net'),
+        'name' => env('MAIL_FROM_NAME', 'PT. Abifa Teknik Indonesia'),
     ],
 
     /*
@@ -125,5 +125,5 @@ return [
     |
     */
 
-    'contact_to' => array_filter(array_map('trim', explode(',', env('MAIL_CONTACT_TO', env('APP_EMAIL', 'info@example.com'))))) ?: [env('APP_EMAIL', 'info@example.com')],
+    'contact_to' => array_filter(array_map('trim', explode(',', env('MAIL_CONTACT_TO', env('APP_EMAIL', 'admin@abi-fa.net'))))) ?: ['admin@abi-fa.net'],
 ];

@@ -97,7 +97,7 @@ npm run build:scss
 | `APP_LOCALE` | Bahasa default | `id` / `en` |
 | `APP_WHATSAPP` | Nomor WhatsApp (62xxx) | `6281283803024` |
 | `APP_ADDRESS` | Alamat kantor | `INFINITI OFFICE, ...` |
-| `APP_EMAIL` | Email utama | `info@abifateknik.co.id` |
+| `APP_EMAIL` | Email utama | `admin@abi-fa.net` |
 | `APP_LONGLAT` | Koordinat peta (lat,lng) | `-6.1750,106.7920` |
 | `MAIL_*` | Konfigurasi SMTP | Lihat [Email](#-email) |
 | `GOOGLE_SITE_VERIFICATION` | Kode verifikasi Search Console | `abcdef...` |
@@ -277,7 +277,7 @@ MAIL_PORT=465
 MAIL_USERNAME=your@gmail.com
 MAIL_PASSWORD=app_password
 MAIL_ENCRYPTION=tls
-MAIL_FROM_ADDRESS=your@gmail.com
+MAIL_FROM_ADDRESS=admin@abi-fa.net
 MAIL_FROM_NAME="PT. Abifa Teknik Indonesia"
 MAIL_CONTACT_TO=admin@example.com
 ```
@@ -344,4 +344,4 @@ MIT License
 
 **PT Abifa Teknik Indonesia**  
 INFINITI OFFICE, PERMATA REGENCY D/37, Jakarta Barat, Indonesia  
-Email: info@abifateknik.co.id
+Email: admin@abi-fa.net

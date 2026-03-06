@@ -39,7 +39,7 @@ Route::get('/site.webmanifest', function () {
 Route::get('/robots.txt', function () {
     $sitemap = url('/sitemap.xml');
 
-    return response("User-agent: *\nDisallow:\n\nSitemap: {$sitemap}\n", 200, ['Content-Type' => 'text/plain']);
+    return response("User-agent: *\nAllow: /\n\nSitemap: {$sitemap}\n", 200, ['Content-Type' => 'text/plain']);
 })->name('robots');
 
 Route::get('/locale/{locale}', function (string $locale) {
