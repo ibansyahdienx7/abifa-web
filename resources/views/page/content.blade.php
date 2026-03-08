@@ -19,6 +19,7 @@
 @elseif ($currentRoute === 'home')
     @include('page.banner.hero')
     @include('page.home.section1')
+    @include('page.home.landing_content')
     @include('page.home.section2')
     @include('page.home.section3')
     @include('page.home.section4')
@@ -61,6 +62,7 @@
     @include('page.terms')
 @else
     @include('page.banner.hero')
+    @include('page.home.landing_content')
     @include('page.home.section1')
     @include('page.home.section2')
     @include('page.home.section3')

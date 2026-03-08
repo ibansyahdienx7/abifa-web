@@ -2194,6 +2194,202 @@ body.scrolled-hero-1 #hero .hero-title {
 }
 
 /*--------------------------------------------------------------
+# Home landing content (LIMS) – modern, elegant, responsive
+--------------------------------------------------------------*/
+.landing-content {
+    position: relative;
+    padding: 2.5rem 0;
+
+    @media (min-width: 768px) {
+        padding: 3.5rem 0;
+    }
+
+    @media (min-width: 992px) {
+        padding: 4rem 0;
+    }
+}
+
+.landing-content-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--accent-color), transparent 96%) 0%, transparent 40%, transparent 100%);
+    pointer-events: none;
+}
+
+.landing-content-container {
+    position: relative;
+    z-index: 1;
+}
+
+.landing-content-card {
+    position: relative;
+    background: color-mix(in srgb, var(--surface-color) 98%, var(--accent-color));
+    border-radius: 20px;
+    padding: 1.75rem 1.25rem;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12), 0 0 0 1px var(--border-subtle);
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--default-color), transparent 94%);
+
+    @media (min-width: 576px) {
+        padding: 2.25rem 2rem;
+        border-radius: 24px;
+    }
+
+    @media (min-width: 992px) {
+        padding: 3rem 3rem;
+        max-width: 880px;
+        margin-left: auto;
+        margin-right: auto;
+        border-radius: 28px;
+        box-shadow: 0 8px 40px rgba(0, 0, 0, 0.14), 0 0 0 1px var(--border-subtle);
+    }
+}
+
+.landing-content-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent-color);
+    margin-bottom: 1.25rem;
+    padding: 0.35rem 0.75rem;
+    background: color-mix(in srgb, var(--accent-color), transparent 90%);
+    border-radius: 8px;
+}
+
+.landing-content-accent {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, var(--accent-color), var(--accent-hover));
+    border-radius: 20px 0 0 20px;
+    opacity: 0.9;
+}
+
+.landing-content-inner {
+    color: var(--default-color);
+    line-height: 1.85;
+    position: relative;
+    z-index: 1;
+
+    h2 {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--heading-color);
+        margin-top: 2.5rem;
+        margin-bottom: 1rem;
+        letter-spacing: -0.025em;
+        line-height: 1.25;
+        padding-bottom: 0.6rem;
+        border-bottom: 2px solid color-mix(in srgb, var(--accent-color), transparent 75%);
+
+        &:first-child {
+            margin-top: 0;
+        }
+    }
+
+    h3 {
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: var(--heading-color);
+        margin-top: 1.75rem;
+        margin-bottom: 0.5rem;
+        letter-spacing: -0.015em;
+    }
+
+    p {
+        margin-bottom: 1.25rem;
+        color: color-mix(in srgb, var(--default-color), transparent 12%);
+        max-width: 70ch;
+        font-size: 0.9875rem;
+    }
+
+    p:first-of-type {
+        font-size: 1rem;
+        color: color-mix(in srgb, var(--default-color), transparent 5%);
+    }
+
+    ul {
+        margin-bottom: 1.5rem;
+        padding-left: 0;
+        list-style: none;
+    }
+
+    li {
+        position: relative;
+        margin-bottom: 0.65rem;
+        padding-left: 1.6rem;
+        color: color-mix(in srgb, var(--default-color), transparent 8%);
+        font-size: 0.9875rem;
+
+        &::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.6em;
+            width: 5px;
+            height: 5px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-color), transparent 85%);
+        }
+    }
+
+    strong, b {
+        color: var(--heading-color);
+        font-weight: 600;
+    }
+}
+
+@media (max-width: 575px) {
+    .landing-content {
+        padding: 2rem 0;
+    }
+
+    .landing-content-card {
+        padding: 1.5rem 1rem;
+        border-radius: 16px;
+    }
+
+    .landing-content-badge {
+        font-size: 0.7rem;
+        padding: 0.3rem 0.6rem;
+        margin-bottom: 1rem;
+    }
+
+    .landing-content-inner {
+        h2 {
+            font-size: 1.22rem;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        h3 {
+            font-size: 1.05rem;
+            margin-top: 1.35rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        p:first-of-type {
+            font-size: 0.9875rem;
+        }
+
+        li {
+            padding-left: 1.35rem;
+            margin-bottom: 0.55rem;
+            font-size: 0.95rem;
+        }
+    }
+}
+
+/*--------------------------------------------------------------
 # Features Section
 --------------------------------------------------------------*/
 .features .intro-content h2 {

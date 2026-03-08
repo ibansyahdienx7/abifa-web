@@ -4,7 +4,8 @@
     "type": "module",
     "scripts": {
         "build": "vite build",
-        "build:scss": "sass public/assets/scss/main.scss public/assets/css/main.min.css --style=compressed --no-source-map",
+        "build:scss": "npx sass public/assets/scss/main.scss public/assets/css/main.min.css --style=compressed --no-source-map",
+        "watch:scss": "npx sass public/assets/scss/main.scss public/assets/css/main.min.css --style=compressed --no-source-map --watch",
         "build:ssr": "vite build && vite build --ssr",
         "dev": "vite",
         "format": "prettier --write resources/",

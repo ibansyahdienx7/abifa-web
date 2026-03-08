@@ -2,8 +2,8 @@
 
 return [
     'seo' => [
-        'home_title' => 'LIMS, Consulting & Training Indonesia',
-        'home_description' => 'PT Abifa Teknik Indonesia since 2014: consulting and training for pharmaceutical, biopharmaceutical, food & beverages. LIMS, GxP, CSV, CQV, Data Integrity. Contact WhatsApp for demo and pricing.',
+        'home_title' => 'Best LIMS Software in Indonesia: Sell LIMS & Consultation | PT Abifa Teknik Indonesia',
+        'home_description' => 'PT Abifa Teknik Indonesia, the best LIMS provider in Indonesia, offers the best LIMS software for your industry. We sell LIMS, including LIMS implementation & LIMS consultation.',
         'about_title' => 'About Us - LIMS & Laboratory Compliance',
         'about_description' => 'PT Abifa Teknik Indonesia since 2014. Trusted partner for LIMS and laboratory compliance in pharmaceutical, biopharmaceutical, and food & beverages. Local expertise for implementation and validation.',
         'features_title' => 'LIMS Capabilities & Features',
@@ -115,8 +115,11 @@ return [
 
     'hero' => [
         'title' => 'Trusted Solutions for',
+        'title_before' => 'The Best ',
+        'title_highlight' => 'Laboratory Information Management System',
+        'title_after' => ' Solution in Indonesia',
         'typed' => 'LIMS Laboratory Information Management System,GxP & Compliance,Computer System Validation,Quality Management System',
-        'description' => ':brand — Professional consulting & training for pharmaceutical, biopharmaceutical, and food & beverages industries since 2014.',
+        'description' => ':brand is your trusted partner for laboratory digitalization. We provide advanced LIMS software designed for pharmaceutical, biopharmaceutical, and food & beverage industries, ensuring compliance and operational efficiency.',
         'btn_services' => 'View Our Services',
         'btn_whatsapp' => 'Contact via WhatsApp',
         'btn_chat_ai' => 'Chat with AI Assistant',
@@ -124,6 +127,10 @@ return [
         'satisfied_clients' => 'Satisfied Clients',
         'watch_video' => 'Watch :brand video',
         'watch_video_short' => 'Watch video',
+    ],
+
+    'home_landing' => [
+        'content' => '<h2><span>Why Choose </span><span>Abifa LIMS Services</span><span>?</span></h2><p><span>Since 2014, we have been committed to delivering pragmatic solutions aligned with current regulatory standards. Our expert team supports you from start to finish, ensuring smooth </span><b><strong>LIMS implementation</strong></b><span> and optimal results for your business.</span></p><h3><span>Our Competitive Advantages</span></h3><ul><li><b><strong>Industry Expertise:</strong></b><span> Deep experience in the pharmaceutical sector and </span><b><strong>GxP Indonesia</strong></b><span> regulation.</span></li><li><b><strong>Integrated Solutions:</strong></b><span> Our systems are designed to enhance data integrity and simplify laboratory workflows.</span></li><li><b><strong>After-Sales Support:</strong></b><span> We offer ongoing </span><b><strong>LIMS consulting</strong></b><span> to ensure you get the most from your investment.</span></li></ul><h2><span>Key Features of Our </span><b><strong>LIMS Software</strong></b></h2><p><span>Our LIMS platform offers a complete solution for modern laboratory challenges. We provide the tools you need to maintain compliance and achieve operational excellence.</span></p><h3><span>Data Management and Compliance</span></h3><p><span>With a focus on data integrity, our system supports standards such as ALCOA+ and 21 CFR Part 11. This makes our </span><b><strong>pharmaceutical LIMS</strong></b><span> the preferred choice for companies that prioritize data security and traceability.</span></p><h3><span>Laboratory Workflow Automation</span></h3><p><span>Increase productivity with efficient sample management features, from receipt to reporting. Our system automates processes to reduce human error and speed up analysis time.</span></p><h2><span>LIMS Solutions</span><span> with Professional Support</span></h2><p><span>We do not just </span><b><strong>sell LIMS</strong></b><span>; we provide a full package including needs analysis, installation, training, and system validation. As a leading </span><b><strong>LIMS Indonesia</strong></b><span> provider, we ensure every client gets the solution that best fits their unique needs. Contact </span><b><strong>PT Abifa Teknik Indonesia</strong></b><span> today to discover how </span><b><strong>Abifa LIMS services</strong></b><span> can transform your laboratory.</span></p>',
     ],
 
     'about' => [

@@ -5,8 +5,7 @@
 
             <div class="hero-main-content text-center">
                 <h1 class="hero-title" data-aos="zoom-in" data-aos-delay="200">
-                    {{ __('messages.hero.title') }}<br>
-                    <span class="typed" data-typed-items="{{ __('messages.hero.typed') }}"></span>
+                    {{ __('messages.hero.title_before') }}<span class="typed" data-typed-items="{{ __('messages.hero.typed') }}"></span>{{ __('messages.hero.title_after') }}
                 </h1>
 
                 <p class="hero-description" data-aos="fade-up" data-aos-delay="300">

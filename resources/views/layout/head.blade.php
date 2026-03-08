@@ -62,7 +62,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     $seoTitle = isset($seoTitle) ? $seoTitle : $pageTitle . ' | ' . config('app.brand');
     $seoDescription = isset($seoDescription) ? $seoDescription : \Illuminate\Support\Str::limit($pageDescription, 155);
     $defaultKeywords =
-        'LIMS Indonesia, jual LIMS, penjualan LIMS, software LIMS, LIMS farmasi, Laboratory Information Management System, PT Abifa Teknik Indonesia, GxP Indonesia, CSV validation, Computer System Validation, training GxP, konsultasi LIMS, implementasi LIMS, Data Integrity, CQV, Quality Management System, farmasi Indonesia, biopharmaceutical, food beverages, AI assistant LIMS, chat bot konsultasi LIMS, live chat PT Abifa';
+        'lims indonesia, layanan lims abifa, software lims, laboratory information management system, implementasi lims, jual lims, lims farmasi, pt abifa teknik indonesia, gxp indonesia, konsultasi lims, data integrity lims, penjualan lims, farmasi indonesia, biopharmaceutical, food beverages';
     $seoKeywords = isset($seoKeywords) ? $seoKeywords : $defaultKeywords;
     $seoImage = isset($seoImage) ? $seoImage : asset('assets/img/iconlogo.png');
     $seoImageAbsolute = str_starts_with($seoImage, 'http') ? $seoImage : url($seoImage);
@@ -323,5 +323,5 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link href="{{ asset('assets/vendor/glightbox/css/glightbox.min.css') }}" rel="stylesheet">
 <link href="{{ asset('assets/vendor/swiper/swiper-bundle.min.css') }}" rel="stylesheet">
 
-{{-- Main CSS (cache-bust: ?v= untuk dev agar perubahan SCSS langsung terlihat) --}}
-<link href="{{ asset('assets/css/main.min.css') }}" rel="stylesheet">
+{{-- Main CSS (cache-bust: ?v= mtime agar perubahan SCSS langsung terlihat setelah compile) --}}
+<link href="{{ asset('assets/css/main.min.css') }}?v={{ filemtime(public_path('assets/css/main.min.css')) }}" rel="stylesheet">

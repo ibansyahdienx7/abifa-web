@@ -1,0 +1,19 @@
+[Unit]
+Description=Abifa Teknik Indonesia - SCSS watcher (compile main.scss to main.min.css)
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/html/abifateknikindonesia
+ExecStart=/usr/bin/npx sass public/assets/scss/main.scss public/assets/css/main.min.css --style=compressed --no-source-map --watch
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+# Optional: jika Node/npx dari nvm, sesuaikan PATH atau gunakan full path ke npx
+# Environment=PATH=/home/deploy/.nvm/versions/node/v20.x.x/bin:/usr/bin:/bin
+
+[Install]
+WantedBy=multi-user.target
