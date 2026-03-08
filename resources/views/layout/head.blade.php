@@ -250,13 +250,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </script>
 @endif
 
-{{-- Google AdSense - Publisher ID di .env: GOOGLE_ADSENSE_ID=ca-pub-xxx --}}
-@if (config('app.google_adsense_id'))
-    <script async
-        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ config('app.google_adsense_id') }}"
-        crossorigin="anonymous"></script>
-@endif
-
 <!-- Open Graph / Facebook (Google baca untuk rich result) -->
 <meta property="og:type" content="{{ $seoOgType ?? 'website' }}">
 <meta property="og:url" content="{{ $canonicalUrl }}">
@@ -325,3 +318,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 {{-- Main CSS (cache-bust: ?v= mtime agar perubahan SCSS langsung terlihat setelah compile) --}}
 <link href="{{ asset('assets/css/main.min.css') }}?v={{ filemtime(public_path('assets/css/main.min.css')) }}" rel="stylesheet">
+
+{{-- Google AdSense - Publisher ID di .env: GOOGLE_ADSENSE_ID=ca-pub-xxx --}}
+@if (config('app.google_adsense_id'))
+<script async
+    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ config('app.google_adsense_id') }}"
+    crossorigin="anonymous"></script>
+@endif
