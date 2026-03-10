@@ -57,7 +57,7 @@
                                     @php
                                         $isHardcoded = isset($item->is_hardcoded) && $item->is_hardcoded;
                                         $itemUrl = $isHardcoded ? route('articles.insight', $item->slug) : route('articles.show', $item);
-                                        $itemDate = $item->published_at instanceof \Carbon\Carbon ? $item->published_at->translatedFormat('d M Y') : (is_string($item->published_at ?? null) ? $item->published_at : '');
+                                        $itemDate = $item->published_at instanceof \Carbon\Carbon ? $item->published_at->translatedFormat('d M Y') : (is_string($item->published_at->translatedFormat('d M Y') ?? date('d M Y')) ? $item->published_at->translatedFormat('d M Y') : date('d M Y'));
                                     @endphp
                                     <li class="articles-aside-list-item">
                                         <a href="{{ $itemUrl }}" class="articles-aside-list-link">{{ Str::limit($item->title, 55) }}</a>

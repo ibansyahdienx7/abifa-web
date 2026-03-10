@@ -72,12 +72,13 @@
                     ])
                 </div>
             </article>
+
             <aside class="col-lg-4 articles-aside" data-aos="fade-left" data-aos-delay="150">
-                <div class="articles-aside-sticky">
+                <div class="articles-aside-sticky" id="articles-aside-realtime">
                     @if($articleCategories->isNotEmpty())
-                        <div class="articles-aside-block mb-4">
+                        <div class="articles-aside-block mb-4" id="aside-categories-block">
                             <h4 class="articles-aside-title">{{ __('messages.articles_page.aside_categories') }}</h4>
-                            <ul class="articles-aside-categories list-unstyled mb-0">
+                            <ul class="articles-aside-categories list-unstyled mb-0" id="aside-categories-list">
                                 @foreach($articleCategories as $cat)
                                     <li><a href="{{ route('articles') }}?category={{ $cat->slug }}" class="articles-aside-category-link">{{ $cat->name }} <span class="count">({{ $cat->articles_count ?? 0 }})</span></a></li>
                                 @endforeach
@@ -85,13 +86,13 @@
                         </div>
                     @endif
                     @if($asideArticles->isNotEmpty())
-                        <div class="articles-aside-block articles-aside-block--bordered">
+                        <div class="articles-aside-block articles-aside-block--bordered" id="aside-articles-block">
                             <h4 class="articles-aside-title">{{ __('messages.articles_page.aside_other_articles') }}</h4>
-                            <ul class="articles-aside-list list-unstyled mb-0">
+                            <ul class="articles-aside-list list-unstyled mb-0" id="aside-articles-list">
                                 @foreach($asideArticles as $item)
                                     @php
                                         $itemUrl = route('articles.show', $item);
-                                        $itemDate = $item->published_at instanceof \Carbon\Carbon ? $item->published_at->translatedFormat('d M Y') : (is_string($item->published_at ?? null) ? $item->published_at : '');
+                                        $itemDate = $item->published_at instanceof \Carbon\Carbon ? $item->published_at->translatedFormat('d M Y') : (is_string($item->published_at->translatedFormat('d M Y') ?? date('d M Y')) ? $item->published_at->translatedFormat('d M Y') : date('d M Y'));
                                     @endphp
                                     <li class="articles-aside-list-item">
                                         <a href="{{ $itemUrl }}" class="articles-aside-list-link">{{ Str::limit($item->title, 55) }}</a>
@@ -102,6 +103,64 @@
                         </div>
                     @endif
                 </div>
+                @if($articleCategories->isNotEmpty() || $asideArticles->isNotEmpty())
+                <script>
+                (function() {
+                    var categoriesData = @json($articleCategories->map(fn($c) => ['name' => $c->name, 'slug' => $c->slug, 'count' => $c->articles_count ?? 0])->values()->all());
+                    var articlesData = @json($asideArticles->map(function($item) {
+                                        $itemUrl = route('articles.show', $item);
+                                        $itemDate = $item->published_at instanceof \Carbon\Carbon ? $item->published_at->translatedFormat('d M Y') : (is_string($item->published_at ?? null) ? $item->published_at : '');
+                                        return ['title' => Str::limit($item->title, 55), 'url' => $itemUrl, 'date' => $itemDate];
+                                    })->values()->all());
+                    var articlesUrl = @json(route('articles'));
+                    var categoriesLabel = @json(__('messages.articles_page.aside_categories'));
+                    var otherArticlesLabel = @json(__('messages.articles_page.aside_other_articles'));
+
+                    function shuffleArray(arr) {
+                        var a = arr.slice();
+                        for (var i = a.length - 1; i > 0; i--) {
+                            var j = Math.floor(Math.random() * (i + 1));
+                            var t = a[i]; a[i] = a[j]; a[j] = t;
+                        }
+                        return a;
+                    }
+
+                    function renderCategories() {
+                        var list = document.getElementById('aside-categories-list');
+                        if (!list || !categoriesData.length) return;
+                        var shuffled = shuffleArray(categoriesData);
+                        list.innerHTML = shuffled.map(function(c) {
+                            return '<li><a href="' + articlesUrl + '?category=' + encodeURIComponent(c.slug) + '" class="articles-aside-category-link">' + escapeHtml(c.name) + ' <span class="count">(' + c.count + ')</span></a></li>';
+                        }).join('');
+                    }
+
+                    function renderArticles() {
+                        var list = document.getElementById('aside-articles-list');
+                        if (!list || !articlesData.length) return;
+                        var shuffled = shuffleArray(articlesData);
+                        list.innerHTML = shuffled.map(function(a) {
+                            var datePart = a.date ? '<span class="articles-aside-list-date">' + escapeHtml(a.date) + '</span>' : '';
+                            return '<li class="articles-aside-list-item"><a href="' + escapeHtml(a.url) + '" class="articles-aside-list-link">' + escapeHtml(a.title) + '</a>' + datePart + '</li>';
+                        }).join('');
+                    }
+
+                    function escapeHtml(s) {
+                        if (!s) return '';
+                        var div = document.createElement('div');
+                        div.textContent = s;
+                        return div.innerHTML;
+                    }
+
+                    function refreshAside() {
+                        renderCategories();
+                        renderArticles();
+                    }
+
+                    refreshAside();
+                    setInterval(refreshAside, 60000);
+                })();
+                </script>
+                @endif
             </aside>
         </div>
     </div>
