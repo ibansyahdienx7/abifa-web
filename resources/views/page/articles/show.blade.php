@@ -92,7 +92,9 @@
                                 @foreach($asideArticles as $item)
                                     @php
                                         $itemUrl = route('articles.show', $item);
-                                        $itemDate = $item->published_at instanceof \Carbon\Carbon ? $item->published_at->translatedFormat('d M Y') : (is_string($item->published_at->translatedFormat('d M Y') ?? date('d M Y')) ? $item->published_at->translatedFormat('d M Y') : date('d M Y'));
+                                        $itemDate = $item->published_at instanceof \Carbon\Carbon
+                                            ? $item->published_at->translatedFormat('d M Y')
+                                            : (is_string($item->published_at ?? null) ? $item->published_at : '');
                                     @endphp
                                     <li class="articles-aside-list-item">
                                         <a href="{{ $itemUrl }}" class="articles-aside-list-link">{{ Str::limit($item->title, 55) }}</a>
