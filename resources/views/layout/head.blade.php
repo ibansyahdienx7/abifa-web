@@ -4,11 +4,22 @@
 <meta name="format-detection" content="telephone=no">
 
 {{-- Google Tag Manager --}}
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-WJMFWCP8');</script>
+<script>
+    (function(w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({
+            'gtm.start': new Date().getTime(),
+            event: 'gtm.js'
+        });
+        var f = d.getElementsByTagName(s)[0],
+            j = d.createElement(s),
+            dl = l != 'dataLayer' ? '&l=' + l : '';
+        j.async = true;
+        j.src =
+            'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-WJMFWCP8');
+</script>
 {{-- End Google Tag Manager --}}
 
 @php
@@ -66,7 +77,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     $seoKeywords = isset($seoKeywords) ? $seoKeywords : $defaultKeywords;
     $seoImage = isset($seoImage) ? $seoImage : asset('assets/img/iconlogo.png');
     $seoImageAbsolute = str_starts_with($seoImage, 'http') ? $seoImage : url($seoImage);
-    $seoImageAlt = isset($seoImageAlt) ? $seoImageAlt : (config('app.brand') . ' - LIMS & Consulting Farmasi Indonesia');
+    $seoImageAlt = isset($seoImageAlt) ? $seoImageAlt : config('app.brand') . ' - LIMS & Consulting Farmasi Indonesia';
     $canonicalUrl = isset($canonicalUrl) ? $canonicalUrl : url()->current();
     $locale = str_replace('_', '-', app()->getLocale());
     $altLocale = $locale === 'id' ? 'en' : 'id';
@@ -88,11 +99,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 {{-- Google tag (gtag.js) --}}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-5LT0NYVEB5"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+    window.dataLayer = window.dataLayer || [];
 
-  gtag('config', 'G-5LT0NYVEB5');
+    function gtag() {
+        dataLayer.push(arguments);
+    }
+    gtag('js', new Date());
+
+    gtag('config', 'G-5LT0NYVEB5');
 </script>
 
 {{-- Google Search Console - Verifikasi di .env: GOOGLE_SITE_VERIFICATION=xxx --}}
@@ -103,7 +117,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 {{-- JSON-LD Schema - Organization & WebSite (URL absolut agar Google baca icon/logo) --}}
 @php
     $absoluteAppUrl = rtrim(config('app.url'), '/');
-    $absoluteLogo = str_starts_with($absoluteAppUrl, 'http') ? $absoluteAppUrl . '/assets/img/iconlogo.png' : url(asset('assets/img/iconlogo.png'));
+    $absoluteLogo = str_starts_with($absoluteAppUrl, 'http')
+        ? $absoluteAppUrl . '/assets/img/iconlogo.png'
+        : url(asset('assets/img/iconlogo.png'));
 @endphp
 <script type="application/ld+json">
 {!! json_encode([
@@ -194,14 +210,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 {{-- JSON-LD BlogPosting - artikel detail (Google baca judul, gambar, deskripsi, tanggal) --}}
 @if (!empty($seoArticleSchema))
-<script type="application/ld+json">
+    <script type="application/ld+json">
 {!! json_encode($seoArticleSchema) !!}
 </script>
 @endif
 
 {{-- JSON-LD ItemList/Blog - halaman index artikel --}}
 @if (!empty($seoArticlesListSchema))
-<script type="application/ld+json">
+    <script type="application/ld+json">
 {!! json_encode($seoArticlesListSchema) !!}
 </script>
 @endif
@@ -235,17 +251,23 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 @php
     $chatFaq = __('messages.seo_chat.faq');
     $chatFaqItems = is_array($chatFaq) ? $chatFaq : [];
-    $faqMainEntity = array_values(array_filter(array_map(function ($item) {
-        if (!is_array($item) || empty($item['q']) || empty($item['a'])) return null;
-        return [
-            '@type' => 'Question',
-            'name' => $item['q'],
-            'acceptedAnswer' => ['@type' => 'Answer', 'text' => $item['a']],
-        ];
-    }, $chatFaqItems)));
+    $faqMainEntity = array_values(
+        array_filter(
+            array_map(function ($item) {
+                if (!is_array($item) || empty($item['q']) || empty($item['a'])) {
+                    return null;
+                }
+                return [
+                    '@type' => 'Question',
+                    'name' => $item['q'],
+                    'acceptedAnswer' => ['@type' => 'Answer', 'text' => $item['a']],
+                ];
+            }, $chatFaqItems),
+        ),
+    );
 @endphp
 @if (!empty($faqMainEntity))
-<script type="application/ld+json">
+    <script type="application/ld+json">
 {!! json_encode(['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqMainEntity]) !!}
 </script>
 @endif
@@ -262,16 +284,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="og:locale" content="{{ $locale }}">
 <meta property="og:site_name" content="{{ config('app.brand') }}">
 @if (!empty($seoArticlePublishedTime))
-<meta property="article:published_time" content="{{ $seoArticlePublishedTime }}">
+    <meta property="article:published_time" content="{{ $seoArticlePublishedTime }}">
 @endif
 @if (!empty($seoArticleModifiedTime))
-<meta property="article:modified_time" content="{{ $seoArticleModifiedTime }}">
+    <meta property="article:modified_time" content="{{ $seoArticleModifiedTime }}">
 @endif
 @if (!empty($seoArticleSection))
-<meta property="article:section" content="{{ $seoArticleSection }}">
+    <meta property="article:section" content="{{ $seoArticleSection }}">
 @endif
 @if (!empty($seoArticleAuthor))
-<meta property="article:author" content="{{ $seoArticleAuthor }}">
+    <meta property="article:author" content="{{ $seoArticleAuthor }}">
 @endif
 
 <!-- Twitter Card -->
@@ -287,20 +309,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     $faviconBase = rtrim(config('app.url'), '/');
     $faviconBaseAbsolute = str_starts_with($faviconBase, 'http') ? $faviconBase : url($faviconBase);
 @endphp
-<link rel="icon" type="image/x-icon" href="{{ $faviconBaseAbsolute }}/favicon.ico">
-<link rel="icon" type="image/png" sizes="32x32" href="{{ $faviconBaseAbsolute }}/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="{{ $faviconBaseAbsolute }}/favicon-16x16.png">
-<link rel="icon" type="image/png" sizes="48x48" href="{{ $faviconBaseAbsolute }}/favicon-32x32.png">
+<link rel="icon" type="image/png" href="{{ $faviconBaseAbsolute }}/favicon-96x96.png" sizes="96x96">
+<link rel="icon" type="image/svg+xml" href="{{ $faviconBaseAbsolute }}/favicon.svg">
+<link rel="shortcut icon" href="{{ $faviconBaseAbsolute }}/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="{{ $faviconBaseAbsolute }}/apple-touch-icon.png">
-<link rel="apple-touch-icon" sizes="152x152" href="{{ $faviconBaseAbsolute }}/apple-touch-icon.png">
-<link rel="apple-touch-icon" sizes="120x120" href="{{ $faviconBaseAbsolute }}/apple-touch-icon.png">
-<meta name="msapplication-TileColor" content="#2596be">
-<meta name="msapplication-config" content="{{ $faviconBaseAbsolute }}/browserconfig.xml">
-<link rel="manifest" href="{{ route('manifest') }}">
-{{-- PWA: iOS/tablet Add to Home Screen --}}
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="{{ config('app.brand') }}">
+<link rel="manifest" href="{{ $faviconBaseAbsolute }}/site.webmanifest">
 
 <!-- Fonts -->
 <link href="https://fonts.googleapis.com" rel="preconnect">
@@ -317,11 +331,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link href="{{ asset('assets/vendor/swiper/swiper-bundle.min.css') }}" rel="stylesheet">
 
 {{-- Main CSS (cache-bust: ?v= mtime agar perubahan SCSS langsung terlihat setelah compile) --}}
-<link href="{{ asset('assets/css/main.min.css') }}?v={{ filemtime(public_path('assets/css/main.min.css')) }}" rel="stylesheet">
+<link href="{{ asset('assets/css/main.min.css') }}?v={{ filemtime(public_path('assets/css/main.min.css')) }}"
+    rel="stylesheet">
 
 {{-- Google AdSense - Publisher ID di .env: GOOGLE_ADSENSE_ID=ca-pub-xxx --}}
 @if (config('app.google_adsense_id'))
-<script async
-    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ config('app.google_adsense_id') }}"
-    crossorigin="anonymous"></script>
+    <script async
+        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ config('app.google_adsense_id') }}"
+        crossorigin="anonymous"></script>
 @endif
