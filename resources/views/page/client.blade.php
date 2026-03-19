@@ -14,7 +14,7 @@
             </div>
 
             <div class="client-slider-wrapper" data-swiper-nav-outside>
-                <div class="client-logos-slider swiper init-swiper" data-aos="fade-up" data-aos-delay="100">
+                <div class="client-logos-slider swiper init-swiper" data-aos="fade-up" data-aos-delay="30">
                     <script type="application/json" class="swiper-config">
                 {
                     "loop": true,
@@ -76,7 +76,7 @@
             </div>
 
             <div class="client-slider-wrapper" data-swiper-nav-outside>
-                <div class="client-logos-slider swiper init-swiper" data-aos="fade-up" data-aos-delay="100">
+                <div class="client-logos-slider swiper init-swiper" data-aos="fade-up" data-aos-delay="30">
                     @php
                         $clientLogos = [
                             [

@@ -27,9 +27,9 @@
 @endphp
 
 <section id="stats" class="stats section light-background">
-    <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <div class="container" data-aos="fade-up" data-aos-delay="30">
         <div class="row align-items-center g-4">
-            <div class="col-lg-12" data-aos="fade-up" data-aos-delay="200">
+            <div class="col-lg-12" data-aos="fade-up" data-aos-delay="30">
                 <div class="client-slider-wrapper" data-swiper-nav-outside>
                     <div class="client-logos-slider swiper init-swiper">
                         <script type="application/json" class="swiper-config">
@@ -80,17 +80,17 @@
 
             <div class="col-lg-12">
                 <div class="row counters">
-                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="30">
                         <h2><span data-purecounter-start="0" data-purecounter-end="{{ __('messages.stats.stat1') }}"
                                 data-purecounter-duration="2" class="purecounter"></span>+</h2>
                         <p>{{ __('messages.stats.stat1_label') }}</p>
                     </div>
-                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="30">
                         <h2><span data-purecounter-start="0" data-purecounter-end="{{ __('messages.stats.stat2') }}"
                                 data-purecounter-duration="2" class="purecounter"></span>+</h2>
                         <p>{{ __('messages.stats.stat2_label') }}</p>
                     </div>
-                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="500">
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="30">
                         <h2><span data-purecounter-start="0" data-purecounter-end="{{ __('messages.stats.stat3') }}"
                                 data-purecounter-duration="2" class="purecounter"></span>+</h2>
                         <p>{{ __('messages.stats.stat3_label') }}</p>

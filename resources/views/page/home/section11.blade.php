@@ -1,13 +1,13 @@
 {{-- LIMS Product Section --}}
 <section id="lims-product" class="section light-background">
-    <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <div class="container" data-aos="fade-up" data-aos-delay="30">
         <div class="section-title">
             <h2>{{ __('messages.page_about.lims_products_title') }}</h2>
             <p>{{ __('messages.page_about.lims_products_desc') }}</p>
         </div>
 
         <div class="row g-4 align-items-stretch">
-            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="30">
                 <div class="about-chart-card p-4 rounded h-100 page-card-surface-alt">
                     <div class="d-flex align-items-center gap-3 mb-3">
                         <div class="icon-box-accent rounded d-flex align-items-center justify-content-center">
@@ -19,7 +19,7 @@
                     <p class="small text-white-50 mb-0">{{ __('messages.page_about.product_sample_desc') }}</p>
                 </div>
             </div>
-            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="30">
                 <div class="about-chart-card p-4 rounded h-100 page-card-surface-alt">
                     <div class="d-flex align-items-center gap-3 mb-3">
                         <div class="icon-box-accent rounded d-flex align-items-center justify-content-center">
@@ -31,7 +31,7 @@
                     <p class="small text-white-50 mb-0">{{ __('messages.page_about.product_quality_desc') }}</p>
                 </div>
             </div>
-            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="30">
                 <div class="about-chart-card p-4 rounded h-100 page-card-surface-alt">
                     <div class="d-flex align-items-center gap-3 mb-3">
                         <div class="icon-box-accent rounded d-flex align-items-center justify-content-center">
@@ -46,7 +46,7 @@
         </div>
 
         <!-- CTA Block -->
-        <div class="about-mockup-cta mt-5" data-aos="fade-up" data-aos-delay="400">
+        <div class="about-mockup-cta mt-5" data-aos="fade-up" data-aos-delay="30">
             <div class="row align-items-center">
                 <div class="col-lg-8">
                     <span class="about-mockup-cta__badge">LIMS</span>

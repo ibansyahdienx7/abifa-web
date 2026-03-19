@@ -29,6 +29,7 @@
     <script src="{{ asset('assets/vendor/purecounter/purecounter_vanilla.js') }}" defer></script>
     <script src="{{ asset('assets/vendor/typed.js/typed.umd.js') }}" defer></script>
     <script src="{{ asset('assets/vendor/swiper/swiper-bundle.min.js') }}" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/@ckeditor/ckeditor5-build-classic@41.0.0/build/ckeditor.min.js" defer>
     </script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" crossorigin="anonymous" defer></script>
@@ -52,13 +53,15 @@
         (function () {
         var COOKIE_CONSENT_KEY = 'cookie_consent';
         var banner = document.getElementById('cookie-consent-banner');
-        var liveChatWidget = document.getElementById('abifa-chat-toggle');
+        var liveChatWidget = document.getElementById('abifa-chat-widget');
+        var liveChatToggle = document.getElementById('abifa-chat-toggle');
 
         // Kalau elemen penting tidak ada, stop.
-        if (!banner || !liveChatWidget) return;
+        if (!banner || (!liveChatWidget && !liveChatToggle)) return;
 
         // Default: sebelum user memilih, chat harus hidden
-        liveChatWidget.setAttribute('hidden', 'true');
+        if (liveChatWidget) liveChatWidget.setAttribute('hidden', 'true');
+        if (liveChatToggle) liveChatToggle.setAttribute('hidden', 'true');
 
         function hideBanner() {
             banner.classList.remove('cookie-consent-visible');
@@ -79,11 +82,13 @@
         }
 
         function showChat() {
-            liveChatWidget.removeAttribute('hidden');
+            if (liveChatWidget) liveChatWidget.removeAttribute('hidden');
+            if (liveChatToggle) liveChatToggle.removeAttribute('hidden');
         }
 
         function hideChat() {
-            liveChatWidget.setAttribute('hidden', 'true');
+            if (liveChatWidget) liveChatWidget.setAttribute('hidden', 'true');
+            if (liveChatToggle) liveChatToggle.setAttribute('hidden', 'true');
         }
 
         function init() {

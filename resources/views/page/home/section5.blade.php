@@ -1,11 +1,11 @@
 <!-- Call To Action Section -->
 <section id="call-to-action" class="call-to-action section light-background">
 
-    <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <div class="container" data-aos="fade-up" data-aos-delay="30">
 
         <div class="advertise-1 d-flex flex-column flex-lg-row gap-4 align-items-center position-relative">
 
-            <div class="content-left flex-grow-1" data-aos="fade-right" data-aos-delay="200">
+            <div class="content-left flex-grow-1" data-aos="fade-right" data-aos-delay="30">
                 <span class="badge text-uppercase mb-2">Don't Miss!</span>
                 <h2>Revolutionize Your Digital Experience Today</h2>
                 <p class="my-4">Strategia accelerates your business growth through innovative solutions and
@@ -33,7 +33,7 @@
                 </div>
             </div>
 
-            <div class="content-right position-relative" data-aos="fade-left" data-aos-delay="300">
+            <div class="content-right position-relative" data-aos="fade-left" data-aos-delay="30">
                 <img src="{{ asset('assets/img/fiturlainnya.png') }}" alt="Digital Platform" class="img-fluid rounded-4"
                     loading="lazy">
                 <div class="floating-card">

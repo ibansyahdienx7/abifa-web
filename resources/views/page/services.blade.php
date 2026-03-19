@@ -90,7 +90,7 @@
             <p class="features-tabs-subtitle">{{ __('messages.page_services.hero_subtitle') }}</p>
         </div>
 
-        <div class="features-tabs-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="features-tabs-card" data-aos="fade-up" data-aos-delay="30">
             <div class="features-tabs-nav-wrap">
                 <ul class="nav nav-tabs features-tabs-nav" role="tablist">
                     @foreach ($tabs as $i => $tab)
@@ -168,42 +168,42 @@
             <p class="features-tabs-subtitle mx-auto">{{ __('messages.page_services.services_section_subtitle') }}</p>
         </div>
         <div class="row g-4">
-            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="30">
                 <div class="services-offering-card p-4 h-100">
                     <div class="services-offering-icon mb-3"><i class="bi bi-search"></i></div>
                     <h5 class="services-offering-title mb-2">{{ __('messages.page_services.services_item1_title') }}</h5>
                     <p class="services-offering-desc mb-0">{{ __('messages.page_services.services_item1_desc') }}</p>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="150">
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="30">
                 <div class="services-offering-card p-4 h-100">
                     <div class="services-offering-icon mb-3"><i class="bi bi-gear"></i></div>
                     <h5 class="services-offering-title mb-2">{{ __('messages.page_services.services_item2_title') }}</h5>
                     <p class="services-offering-desc mb-0">{{ __('messages.page_services.services_item2_desc') }}</p>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="30">
                 <div class="services-offering-card p-4 h-100">
                     <div class="services-offering-icon mb-3"><i class="bi bi-shield-check"></i></div>
                     <h5 class="services-offering-title mb-2">{{ __('messages.page_services.services_item3_title') }}</h5>
                     <p class="services-offering-desc mb-0">{{ __('messages.page_services.services_item3_desc') }}</p>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="250">
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="30">
                 <div class="services-offering-card p-4 h-100">
                     <div class="services-offering-icon mb-3"><i class="bi bi-database"></i></div>
                     <h5 class="services-offering-title mb-2">{{ __('messages.page_services.services_item4_title') }}</h5>
                     <p class="services-offering-desc mb-0">{{ __('messages.page_services.services_item4_desc') }}</p>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="30">
                 <div class="services-offering-card p-4 h-100">
                     <div class="services-offering-icon mb-3"><i class="bi bi-people"></i></div>
                     <h5 class="services-offering-title mb-2">{{ __('messages.page_services.services_item5_title') }}</h5>
                     <p class="services-offering-desc mb-0">{{ __('messages.page_services.services_item5_desc') }}</p>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="350">
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="30">
                 <div class="services-offering-card p-4 h-100">
                     <div class="services-offering-icon mb-3"><i class="bi bi-headset"></i></div>
                     <h5 class="services-offering-title mb-2">{{ __('messages.page_services.services_item6_title') }}</h5>

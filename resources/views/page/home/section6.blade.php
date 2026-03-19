@@ -10,7 +10,7 @@
         <p>{{ __('messages.testimonial.subtitle') }}</p>
     </div>
 
-    <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <div class="container" data-aos="fade-up" data-aos-delay="30">
         @if ($hasTestimonials)
             @php
                 $slideCount = $testimonials->count();
@@ -75,7 +75,7 @@
         @endif
 
         {{-- Submit Review Form --}}
-        <div class="testimonial-form-wrapper mt-5" data-aos="fade-up" data-aos-delay="200">
+        <div class="testimonial-form-wrapper mt-5" data-aos="fade-up" data-aos-delay="30">
             <div class="row justify-content-center">
                 <div class="col-lg-8">
                     <div class="p-4 rounded page-card-surface">

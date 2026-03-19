@@ -7,10 +7,10 @@
         <p>{{ __('messages.features.subtitle') }}</p>
     </div><!-- End Section Title -->
 
-    <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <div class="container" data-aos="fade-up" data-aos-delay="30">
 
         <div class="row align-items-center mb-5">
-            <div class="col-lg-6" data-aos="fade-right" data-aos-delay="150">
+            <div class="col-lg-6" data-aos="fade-right" data-aos-delay="30">
                 <div class="intro-content">
                     <h2>{{ __('messages.features.intro_title') }}</h2>
                     <p>{{ __('messages.features.intro_desc') }}</p>
@@ -30,7 +30,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+            <div class="col-lg-6" data-aos="fade-left" data-aos-delay="30">
                 <div class="intro-image">
                     <img src="{{ asset('assets/img/fitur.png') }}" alt="{{ __('messages.features.title') }}"
                         loading="lazy" class="img-fluid">
@@ -39,7 +39,7 @@
         </div>
 
         <div class="features-grid">
-            <div class="feature-item" data-aos="flip-up" data-aos-delay="250">
+            <div class="feature-item" data-aos="flip-up" data-aos-delay="30">
                 <div class="feature-number">01</div>
                 <div class="feature-content">
                     <div class="feature-icon">
@@ -54,7 +54,7 @@
                 </div>
             </div>
 
-            <div class="feature-item" data-aos="flip-up" data-aos-delay="300">
+            <div class="feature-item" data-aos="flip-up" data-aos-delay="30">
                 <div class="feature-number">02</div>
                 <div class="feature-content">
                     <div class="feature-icon">
@@ -69,7 +69,7 @@
                 </div>
             </div>
 
-            <div class="feature-item" data-aos="flip-up" data-aos-delay="350">
+            <div class="feature-item" data-aos="flip-up" data-aos-delay="30">
                 <div class="feature-number">03</div>
                 <div class="feature-content">
                     <div class="feature-icon">
@@ -84,7 +84,7 @@
                 </div>
             </div>
 
-            <div class="feature-item" data-aos="flip-up" data-aos-delay="400">
+            <div class="feature-item" data-aos="flip-up" data-aos-delay="30">
                 <div class="feature-number">04</div>
                 <div class="feature-content">
                     <div class="feature-icon">
@@ -99,7 +99,7 @@
                 </div>
             </div>
 
-            <div class="feature-item" data-aos="flip-up" data-aos-delay="450">
+            <div class="feature-item" data-aos="flip-up" data-aos-delay="30">
                 <div class="feature-number">05</div>
                 <div class="feature-content">
                     <div class="feature-icon">
@@ -114,7 +114,7 @@
                 </div>
             </div>
 
-            <div class="feature-item" data-aos="flip-up" data-aos-delay="500">
+            <div class="feature-item" data-aos="flip-up" data-aos-delay="30">
                 <div class="feature-number">06</div>
                 <div class="feature-content">
                     <div class="feature-icon">

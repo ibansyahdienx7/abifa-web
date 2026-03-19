@@ -22,21 +22,21 @@
 <section class="section light-background">
     <div class="container">
         <div class="row g-4">
-            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="30">
                 <div class="services-offering-card p-4 h-100">
                     <div class="services-offering-icon mb-3"><i class="bi bi-box-seam"></i></div>
                     <h5 class="services-offering-title mb-2">{{ __($m . '.feature1_title') }}</h5>
                     <p class="services-offering-desc mb-0">{{ __($m . '.feature1_desc') }}</p>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="150">
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="30">
                 <div class="services-offering-card p-4 h-100">
                     <div class="services-offering-icon mb-3"><i class="bi bi-shield-check"></i></div>
                     <h5 class="services-offering-title mb-2">{{ __($m . '.feature2_title') }}</h5>
                     <p class="services-offering-desc mb-0">{{ __($m . '.feature2_desc') }}</p>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="30">
                 <div class="services-offering-card p-4 h-100">
                     <div class="services-offering-icon mb-3"><i class="bi bi-graph-up-arrow"></i></div>
                     <h5 class="services-offering-title mb-2">{{ __($m . '.feature3_title') }}</h5>

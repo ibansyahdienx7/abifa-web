@@ -1,6 +1,6 @@
 <!-- FAQ Section -->
 <section id="faq" class="faq section light-background">
-    <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <div class="container" data-aos="fade-up" data-aos-delay="30">
         <div class="section-title mb-5">
             <h2>{{ __('messages.page_contact.faq_title') }}</h2>
             <p>{{ __('messages.page_contact.faq_subtitle') }}</p>
@@ -21,7 +21,7 @@
                 </div>
             </div>
 
-            <div class="col-lg-4 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="200">
+            <div class="col-lg-4 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="30">
                 <div class="faq-card-modern w-100">
                     <div class="faq-card-icon">
                         <i class="bi bi-chat-dots-fill"></i>

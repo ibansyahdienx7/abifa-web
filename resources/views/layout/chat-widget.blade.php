@@ -61,6 +61,11 @@
                 </div>
             </div>
             <div class="abifa-chat-header-actions">
+                <button type="button" id="abifa-chat-mute-toggle" class="abifa-chat-header-btn"
+                    aria-label="Unmute voice"
+                    title="Unmute voice">
+                    <i id="abifa-chat-mute-icon" class="bi bi-volume-mute-fill"></i>
+                </button>
                 <button type="button" id="abifa-chat-clear" class="abifa-chat-header-btn"
                     aria-label="{{ __('messages.chat.clear') ?? 'Hapus pesan' }}"
                     title="{{ __('messages.chat.clear') ?? 'Hapus pesan' }}">
@@ -106,10 +111,40 @@
 
 
 <script>
+    function abifaHasCookieConsent() {
+        var consent = null;
+        try {
+            consent = localStorage.getItem('cookie_consent');
+        } catch (_) {}
+        return consent === 'accepted' || consent === 'declined';
+    }
+
+    function abifaShowCookieConsentAlert() {
+        var title = @json(__('messages.legal.cookie_chat_required_title'));
+        var text = @json(__('messages.legal.cookie_chat_required_text'));
+        var buttonText = @json(__('messages.legal.cookie_chat_required_button'));
+
+        if (typeof Swal !== 'undefined' && typeof Swal.fire === 'function') {
+            Swal.fire({
+                icon: 'info',
+                title: title,
+                text: text,
+                confirmButtonText: buttonText,
+            });
+            return;
+        }
+
+        alert(text);
+    }
+
     document.addEventListener('click', function(e) {
         var openChat = e.target.closest('.abifa-open-chat');
         if (openChat) {
             e.preventDefault();
+            if (!abifaHasCookieConsent()) {
+                abifaShowCookieConsentAlert();
+                return;
+            }
             var panel = document.getElementById('abifa-chat-panel');
             if (panel && !panel.classList.contains('abifa-chat-panel--open')) {
                 panel.classList.add('abifa-chat-panel--open');
@@ -127,6 +162,8 @@
         const panel = document.getElementById('abifa-chat-panel');
         const closeBtn = document.getElementById('abifa-chat-close');
         const clearBtn = document.getElementById('abifa-chat-clear');
+        const muteToggleBtn = document.getElementById('abifa-chat-mute-toggle');
+        const muteIcon = document.getElementById('abifa-chat-mute-icon');
         const form = document.getElementById('abifa-chat-form');
         const input = document.getElementById('abifa-chat-input');
         const sendBtn = document.getElementById('abifa-chat-send');
@@ -136,6 +173,7 @@
         const visitorNameInput = document.getElementById('abifa-chat-visitor-name');
         const visitorEmailInput = document.getElementById('abifa-chat-visitor-email');
         const VISITOR_STORAGE_KEY = 'abifa_chat_visitor';
+        const MUTE_STORAGE_KEY = 'abifa_chat_muted';
         const initialWelcomeHtml = welcomeEl ? welcomeEl.outerHTML :
             '<div class="abifa-chat-welcome" id="abifa-chat-welcome">Halo! Ada yang bisa saya bantu?</div>';
 
@@ -143,10 +181,48 @@
         const API_SEND = (window.ABIFA_CHAT_CONFIG && window.ABIFA_CHAT_CONFIG.apiSend) || '/chat/send';
         const API_CLEAR = (window.ABIFA_CHAT_CONFIG && window.ABIFA_CHAT_CONFIG.apiClear) || '/chat/clear';
         const API_HISTORY = (window.ABIFA_CHAT_CONFIG && window.ABIFA_CHAT_CONFIG.apiHistory) || '/chat/history';
+        let isMuted = true;
+
+        function loadMuteState() {
+            try {
+                const saved = sessionStorage.getItem(MUTE_STORAGE_KEY);
+                if (saved === null) {
+                    isMuted = true; // Default muted
+                    sessionStorage.setItem(MUTE_STORAGE_KEY, '1');
+                } else {
+                    isMuted = saved === '1';
+                }
+            } catch (_) {
+                isMuted = true;
+            }
+        }
+
+        function renderMuteState() {
+            if (!muteToggleBtn || !muteIcon) {
+                return;
+            }
+            if (isMuted) {
+                muteIcon.className = 'bi bi-volume-mute-fill';
+                muteToggleBtn.setAttribute('aria-label', 'Unmute voice');
+                muteToggleBtn.setAttribute('title', 'Unmute voice');
+            } else {
+                muteIcon.className = 'bi bi-volume-up-fill';
+                muteToggleBtn.setAttribute('aria-label', 'Mute voice');
+                muteToggleBtn.setAttribute('title', 'Mute voice');
+            }
+        }
 
         function getWebsiteLang() {
             var lang = (document.documentElement.getAttribute('lang') || 'id').replace('_', '-').split('-')[0];
             return lang === 'en' ? 'en' : 'id';
+        }
+
+        function hasCookieConsent() {
+            return abifaHasCookieConsent();
+        }
+
+        function showCookieConsentAlert() {
+            abifaShowCookieConsentAlert();
         }
 
         var cachedFemaleVoiceByLang = {};
@@ -181,6 +257,7 @@
 
         function speakText(text) {
             if (typeof speechSynthesis === 'undefined') return;
+            if (isMuted) return;
             var plain = (text || '').replace(/<[^>]+>/g, ' ').replace(/https?:\/\/[^\s]+/g, '').replace(/\s+/g, ' ').trim();
             if (!plain) return;
             speechSynthesis.cancel();
@@ -417,6 +494,19 @@
 
         if (clearBtn) clearBtn.addEventListener('click', clearMessages);
 
+        if (muteToggleBtn) {
+            muteToggleBtn.addEventListener('click', function() {
+                isMuted = !isMuted;
+                try {
+                    sessionStorage.setItem(MUTE_STORAGE_KEY, isMuted ? '1' : '0');
+                } catch (_) {}
+                if (isMuted && typeof speechSynthesis !== 'undefined') {
+                    speechSynthesis.cancel();
+                }
+                renderMuteState();
+            });
+        }
+
         function loadVisitorFromStorage() {
             try {
                 const saved = sessionStorage.getItem(VISITOR_STORAGE_KEY);
@@ -457,6 +547,10 @@
         }
 
         if (toggle) toggle.addEventListener('click', function() {
+            if (!hasCookieConsent()) {
+                showCookieConsentAlert();
+                return;
+            }
             const willOpen = !panel.classList.contains('abifa-chat-panel--open');
             panel.classList.toggle('abifa-chat-panel--open', willOpen);
             panel.hidden = !willOpen;
@@ -472,6 +566,10 @@
             const openChat = e.target.closest('.abifa-open-chat');
             if (openChat) {
                 e.preventDefault();
+                if (!hasCookieConsent()) {
+                    showCookieConsentAlert();
+                    return;
+                }
                 if (panel && !panel.classList.contains('abifa-chat-panel--open')) {
                     panel.classList.add('abifa-chat-panel--open');
                     panel.hidden = false;
@@ -497,6 +595,8 @@
 
         ensureSession();
         loadVisitorFromStorage();
+        loadMuteState();
+        renderMuteState();
 
     })();
 </script>

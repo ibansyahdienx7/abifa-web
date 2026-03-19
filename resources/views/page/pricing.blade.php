@@ -10,20 +10,20 @@
     <div class="container">
         <h2 class="text-center mb-5" data-aos="fade-up">{{ __('messages.page_pricing.package_title') }}</h2>
         <div class="row g-4">
-            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="30">
                 <div class="pricing-card p-4 rounded h-100 page-card-surface-alt">
                     <h5 class="text-warning mb-3">{{ __('messages.page_pricing.package_starter') }}</h5>
                     <p class="text-white mb-0">{{ __('messages.page_pricing.package_starter_desc') }}</p>
                 </div>
             </div>
-            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="30">
                 <div class="pricing-card p-4 rounded h-100 border border-warning page-card-surface-alt">
                     <span class="badge bg-warning text-dark mb-2">Popular</span>
                     <h5 class="text-warning mb-3">{{ __('messages.page_pricing.package_pro') }}</h5>
                     <p class="text-white mb-0">{{ __('messages.page_pricing.package_pro_desc') }}</p>
                 </div>
             </div>
-            <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="30">
                 <div class="pricing-card p-4 rounded h-100 page-card-surface-alt">
                     <h5 class="text-warning mb-3">{{ __('messages.page_pricing.package_enterprise') }}</h5>
                     <p class="text-white mb-0">{{ __('messages.page_pricing.package_enterprise_desc') }}</p>
@@ -41,35 +41,35 @@
             <p class="features-tabs-subtitle mx-auto">{{ __('messages.page_pricing.pricing_factors_subtitle') }}</p>
         </div>
         <div class="row g-4">
-            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="30">
                 <div class="services-offering-card p-4 h-100">
                     <div class="services-offering-icon mb-3"><i class="bi bi-people"></i></div>
                     <h5 class="services-offering-title mb-2">{{ __('messages.page_pricing.price1_title') }}</h5>
                     <p class="services-offering-desc mb-0">{{ __('messages.page_pricing.price1_desc') }}</p>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="150">
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="30">
                 <div class="services-offering-card p-4 h-100">
                     <div class="services-offering-icon mb-3"><i class="bi bi-grid-3x3-gap"></i></div>
                     <h5 class="services-offering-title mb-2">{{ __('messages.page_pricing.price2_title') }}</h5>
                     <p class="services-offering-desc mb-0">{{ __('messages.page_pricing.price2_desc') }}</p>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="30">
                 <div class="services-offering-card p-4 h-100">
                     <div class="services-offering-icon mb-3"><i class="bi bi-gear-wide-connected"></i></div>
                     <h5 class="services-offering-title mb-2">{{ __('messages.page_pricing.price3_title') }}</h5>
                     <p class="services-offering-desc mb-0">{{ __('messages.page_pricing.price3_desc') }}</p>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="250">
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="30">
                 <div class="services-offering-card p-4 h-100">
                     <div class="services-offering-icon mb-3"><i class="bi bi-headset"></i></div>
                     <h5 class="services-offering-title mb-2">{{ __('messages.page_pricing.price4_title') }}</h5>
                     <p class="services-offering-desc mb-0">{{ __('messages.page_pricing.price4_desc') }}</p>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="30">
                 <div class="services-offering-card p-4 h-100">
                     <div class="services-offering-icon mb-3"><i class="bi bi-credit-card"></i></div>
                     <h5 class="services-offering-title mb-2">{{ __('messages.page_pricing.price5_title') }}</h5>

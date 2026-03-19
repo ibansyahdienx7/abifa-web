@@ -7,10 +7,10 @@
         <p>{{ __('messages.pricing.subtitle') }}</p>
     </div><!-- End Section Title -->
 
-    <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <div class="container" data-aos="fade-up" data-aos-delay="30">
 
         <div class="row justify-content-center">
-            <div class="col-lg-8" data-aos="zoom-in" data-aos-delay="200">
+            <div class="col-lg-8" data-aos="zoom-in" data-aos-delay="30">
                 <div class="pricing-card popular text-center p-5">
                     <div class="plan-header">
                         <div class="plan-icon mx-auto mb-3">

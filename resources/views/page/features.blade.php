@@ -10,7 +10,7 @@
     <div class="container">
         <h2 class="text-center mb-5" data-aos="fade-up">{{ __('messages.page_features.use_cases_title') }}</h2>
         <div class="row g-4">
-            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="30">
                 <div class="card h-100 border-0" style="background: var(--surface-color);">
                     <div class="card-body p-4">
                         <i class="bi bi-capsule text-warning fs-1 mb-3 d-block"></i>
@@ -19,7 +19,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="30">
                 <div class="card h-100 border-0" style="background: var(--surface-color);">
                     <div class="card-body p-4">
                         <i class="bi bi-droplet text-warning fs-1 mb-3 d-block"></i>
@@ -28,7 +28,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="30">
                 <div class="card h-100 border-0" style="background: var(--surface-color);">
                     <div class="card-body p-4">
                         <i class="bi bi-cup-hot text-warning fs-1 mb-3 d-block"></i>
@@ -49,25 +49,25 @@
             <p class="features-tabs-subtitle mx-auto">{{ __('messages.page_features.section1_subtitle') }}</p>
         </div>
         <div class="row g-4 justify-content-center">
-            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="30">
                 <div class="services-offering-card p-4 h-100">
                     <div class="services-offering-icon mb-3"><i class="bi bi-shield-check"></i></div>
                     <p class="services-offering-desc mb-0">{{ __('messages.page_features.section1_item1') }}</p>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="150">
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="30">
                 <div class="services-offering-card p-4 h-100">
                     <div class="services-offering-icon mb-3"><i class="bi bi-file-earmark-check"></i></div>
                     <p class="services-offering-desc mb-0">{{ __('messages.page_features.section1_item2') }}</p>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="30">
                 <div class="services-offering-card p-4 h-100">
                     <div class="services-offering-icon mb-3"><i class="bi bi-globe2"></i></div>
                     <p class="services-offering-desc mb-0">{{ __('messages.page_features.section1_item3') }}</p>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="250">
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="30">
                 <div class="services-offering-card p-4 h-100">
                     <div class="services-offering-icon mb-3"><i class="bi bi-lock"></i></div>
                     <p class="services-offering-desc mb-0">{{ __('messages.page_features.section1_item4') }}</p>
@@ -85,25 +85,25 @@
             <p class="features-tabs-subtitle mx-auto">{{ __('messages.page_features.section2_subtitle') }}</p>
         </div>
         <div class="row g-4 justify-content-center">
-            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="30">
                 <div class="services-offering-card p-4 h-100">
                     <div class="services-offering-icon mb-3"><i class="bi bi-arrow-repeat"></i></div>
                     <p class="services-offering-desc mb-0">{{ __('messages.page_features.section2_item1') }}</p>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="150">
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="30">
                 <div class="services-offering-card p-4 h-100">
                     <div class="services-offering-icon mb-3"><i class="bi bi-upc-scan"></i></div>
                     <p class="services-offering-desc mb-0">{{ __('messages.page_features.section2_item2') }}</p>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="30">
                 <div class="services-offering-card p-4 h-100">
                     <div class="services-offering-icon mb-3"><i class="bi bi-diagram-3"></i></div>
                     <p class="services-offering-desc mb-0">{{ __('messages.page_features.section2_item3') }}</p>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="250">
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="30">
                 <div class="services-offering-card p-4 h-100">
                     <div class="services-offering-icon mb-3"><i class="bi bi-box-seam"></i></div>
                     <p class="services-offering-desc mb-0">{{ __('messages.page_features.section2_item4') }}</p>
@@ -121,25 +121,25 @@
             <p class="features-tabs-subtitle mx-auto">{{ __('messages.page_features.section3_subtitle') }}</p>
         </div>
         <div class="row g-4 justify-content-center">
-            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="30">
                 <div class="services-offering-card p-4 h-100">
                     <div class="services-offering-icon mb-3"><i class="bi bi-cpu"></i></div>
                     <p class="services-offering-desc mb-0">{{ __('messages.page_features.section3_item1') }}</p>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="150">
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="30">
                 <div class="services-offering-card p-4 h-100">
                     <div class="services-offering-icon mb-3"><i class="bi bi-speedometer2"></i></div>
                     <p class="services-offering-desc mb-0">{{ __('messages.page_features.section3_item2') }}</p>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="30">
                 <div class="services-offering-card p-4 h-100">
                     <div class="services-offering-icon mb-3"><i class="bi bi-check2-circle"></i></div>
                     <p class="services-offering-desc mb-0">{{ __('messages.page_features.section3_item3') }}</p>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="250">
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="30">
                 <div class="services-offering-card p-4 h-100">
                     <div class="services-offering-icon mb-3"><i class="bi bi-arrow-left-right"></i></div>
                     <p class="services-offering-desc mb-0">{{ __('messages.page_features.section3_item4') }}</p>
@@ -157,25 +157,25 @@
             <p class="features-tabs-subtitle mx-auto">{{ __('messages.page_features.section4_subtitle') }}</p>
         </div>
         <div class="row g-4 justify-content-center">
-            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="30">
                 <div class="services-offering-card p-4 h-100">
                     <div class="services-offering-icon mb-3"><i class="bi bi-graph-up-arrow"></i></div>
                     <p class="services-offering-desc mb-0">{{ __('messages.page_features.section4_item1') }}</p>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="150">
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="30">
                 <div class="services-offering-card p-4 h-100">
                     <div class="services-offering-icon mb-3"><i class="bi bi-search"></i></div>
                     <p class="services-offering-desc mb-0">{{ __('messages.page_features.section4_item2') }}</p>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="30">
                 <div class="services-offering-card p-4 h-100">
                     <div class="services-offering-icon mb-3"><i class="bi bi-clipboard-data"></i></div>
                     <p class="services-offering-desc mb-0">{{ __('messages.page_features.section4_item3') }}</p>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="250">
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="30">
                 <div class="services-offering-card p-4 h-100">
                     <div class="services-offering-icon mb-3"><i class="bi bi-file-earmark-bar-graph"></i></div>
                     <p class="services-offering-desc mb-0">{{ __('messages.page_features.section4_item4') }}</p>
@@ -193,25 +193,25 @@
             <p class="features-tabs-subtitle mx-auto">{{ __('messages.page_features.section5_subtitle') }}</p>
         </div>
         <div class="row g-4 justify-content-center">
-            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="30">
                 <div class="services-offering-card p-4 h-100">
                     <div class="services-offering-icon mb-3"><i class="bi bi-clipboard-check"></i></div>
                     <p class="services-offering-desc mb-0">{{ __('messages.page_features.section5_item1') }}</p>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="150">
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="30">
                 <div class="services-offering-card p-4 h-100">
                     <div class="services-offering-icon mb-3"><i class="bi bi-shield-shaded"></i></div>
                     <p class="services-offering-desc mb-0">{{ __('messages.page_features.section5_item2') }}</p>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="30">
                 <div class="services-offering-card p-4 h-100">
                     <div class="services-offering-icon mb-3"><i class="bi bi-award"></i></div>
                     <p class="services-offering-desc mb-0">{{ __('messages.page_features.section5_item3') }}</p>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="250">
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="30">
                 <div class="services-offering-card p-4 h-100">
                     <div class="services-offering-icon mb-3"><i class="bi bi-person-badge"></i></div>
                     <p class="services-offering-desc mb-0">{{ __('messages.page_features.section5_item4') }}</p>
@@ -225,19 +225,19 @@
     <div class="container">
         <h2 class="text-center mb-5" data-aos="fade-up">{{ __('messages.page_features.benefits_title') }}</h2>
         <div class="row g-4 justify-content-center">
-            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="30">
                 <div class="d-flex align-items-start gap-3 p-4 rounded" style="background: var(--surface-color);">
                     <i class="bi bi-check2-circle text-info fs-2"></i>
                     <p class="mb-0">{{ __('messages.page_features.benefit_1') }}</p>
                 </div>
             </div>
-            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="30">
                 <div class="d-flex align-items-start gap-3 p-4 rounded" style="background: var(--surface-color);">
                     <i class="bi bi-check2-circle text-info fs-2"></i>
                     <p class="mb-0">{{ __('messages.page_features.benefit_2') }}</p>
                 </div>
             </div>
-            <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="30">
                 <div class="d-flex align-items-start gap-3 p-4 rounded" style="background: var(--surface-color);">
                     <i class="bi bi-check2-circle text-info fs-2"></i>
                     <p class="mb-0">{{ __('messages.page_features.benefit_3') }}</p>

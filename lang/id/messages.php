@@ -344,6 +344,9 @@ return [
         'cookie_banner_accept' => 'Terima Semua',
         'cookie_banner_decline' => 'Tolak',
         'cookie_banner_settings' => 'Pengaturan Cookie',
+        'cookie_chat_required_title' => 'Persetujuan Cookie Diperlukan',
+        'cookie_chat_required_text' => 'Silakan klik Terima atau Tolak pada banner cookie terlebih dahulu sebelum menggunakan Chat Assistant.',
+        'cookie_chat_required_button' => 'Mengerti',
     ],
 
     'page_about' => [

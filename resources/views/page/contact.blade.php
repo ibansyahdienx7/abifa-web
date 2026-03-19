@@ -8,7 +8,7 @@
 
 {{-- FAQ Section --}}
 <div class="faq section light-background">
-    <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <div class="container" data-aos="fade-up" data-aos-delay="30">
         <div class="section-title mb-5">
             <h2>{{ __('messages.page_contact.faq_title') }}</h2>
             <p>{{ __('messages.page_contact.faq_subtitle') }}</p>
@@ -16,42 +16,42 @@
         <div class="row gy-4 justify-content-between">
             <div class="col-lg-8">
                 <div class="faq-list">
-                    <div class="faq-item faq-active" data-aos="fade-up" data-aos-delay="100">
+                    <div class="faq-item faq-active" data-aos="fade-up" data-aos-delay="30">
                         <h3>{{ __('messages.page_contact.faq1_q') }}</h3>
                         <div class="faq-content">
                             <p>{{ __('messages.page_contact.faq1_a') }}</p>
                         </div>
                         <i class="bi bi-plus faq-toggle"></i>
                     </div>
-                    <div class="faq-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="faq-item" data-aos="fade-up" data-aos-delay="30">
                         <h3>{{ __('messages.page_contact.faq2_q') }}</h3>
                         <div class="faq-content">
                             <p>{{ __('messages.page_contact.faq2_a') }}</p>
                         </div>
                         <i class="bi bi-plus faq-toggle"></i>
                     </div>
-                    <div class="faq-item" data-aos="fade-up" data-aos-delay="300">
+                    <div class="faq-item" data-aos="fade-up" data-aos-delay="30">
                         <h3>{{ __('messages.page_contact.faq3_q') }}</h3>
                         <div class="faq-content">
                             <p>{{ __('messages.page_contact.faq3_a') }}</p>
                         </div>
                         <i class="bi bi-plus faq-toggle"></i>
                     </div>
-                    <div class="faq-item" data-aos="fade-up" data-aos-delay="400">
+                    <div class="faq-item" data-aos="fade-up" data-aos-delay="30">
                         <h3>{{ __('messages.page_contact.faq4_q') }}</h3>
                         <div class="faq-content">
                             <p>{{ __('messages.page_contact.faq4_a') }}</p>
                         </div>
                         <i class="bi bi-plus faq-toggle"></i>
                     </div>
-                    <div class="faq-item" data-aos="fade-up" data-aos-delay="500">
+                    <div class="faq-item" data-aos="fade-up" data-aos-delay="30">
                         <h3>{{ __('messages.page_contact.faq5_q') }}</h3>
                         <div class="faq-content">
                             <p>{{ __('messages.page_contact.faq5_a') }}</p>
                         </div>
                         <i class="bi bi-plus faq-toggle"></i>
                     </div>
-                    <div class="faq-item" data-aos="fade-up" data-aos-delay="600">
+                    <div class="faq-item" data-aos="fade-up" data-aos-delay="30">
                         <h3>{{ __('messages.page_contact.faq6_q') }}</h3>
                         <div class="faq-content">
                             <p>{{ __('messages.page_contact.faq6_a') }}</p>
@@ -60,7 +60,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-lg-4 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="200">
+            <div class="col-lg-4 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="30">
                 <div class="faq-card-modern w-100">
                     <div class="faq-card-icon">
                         <i class="bi bi-chat-dots-fill"></i>
@@ -79,9 +79,9 @@
 
 <section id="contact" class="contact section">
 
-    <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <div class="container" data-aos="fade-up" data-aos-delay="30">
         <div class="row gy-4 mb-5">
-            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="30">
                 <div class="contact-info-box">
                     <div class="icon-box">
                         <i class="bi bi-geo-alt"></i>
@@ -92,7 +92,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="30">
                 <div class="contact-info-box">
                     <div class="icon-box">
                         <i class="bi bi-envelope"></i>
@@ -105,7 +105,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="30">
                 <div class="contact-info-box contact-whatsapp-sticky">
                     <div class="icon-box">
                         <i class="bi bi-chat-dots-fill"></i>
@@ -126,7 +126,7 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 
-    <div class="map-section position-relative" data-aos="fade-up" data-aos-delay="200">
+    <div class="map-section position-relative" data-aos="fade-up" data-aos-delay="30">
         <div id="contact-map" style="width: 100%; height: 500px; z-index: 1; border-radius: 0;"></div>
         <div class="map-overlay-card">
             <h5 class="text-dark">{{ config('app.brand') }}</h5>
@@ -251,7 +251,7 @@
 
     {{-- Contact Form --}}
     <div class="container form-container-overlap mt-5">
-        <div class="row justify-content-center" data-aos="fade-up" data-aos-delay="300">
+        <div class="row justify-content-center" data-aos="fade-up" data-aos-delay="30">
             <div class="col-lg-8">
                 <div class="contact-form-wrapper">
                     <h2 class="text-center mb-4">{{ __('messages.contact.form_title') }}</h2>

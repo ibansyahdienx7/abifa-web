@@ -7,9 +7,9 @@
 </div>
 
 <section id="feedback" class="contact section">
-    <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <div class="container" data-aos="fade-up" data-aos-delay="30">
         <div class="row gy-4 mb-5">
-            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="30">
                 <div class="contact-info-box">
                     <div class="icon-box">
                         <i class="bi bi-geo-alt"></i>
@@ -20,7 +20,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="30">
                 <div class="contact-info-box">
                     <div class="icon-box">
                         <i class="bi bi-envelope"></i>
@@ -33,7 +33,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="30">
                 <div class="contact-info-box contact-whatsapp-sticky">
                     <div class="icon-box">
                         <i class="bi bi-chat-dots-fill"></i>
@@ -52,7 +52,7 @@
 
     {{-- Feedback Form --}}
     <div class="container form-container-overlap mt-5">
-        <div class="row justify-content-center" data-aos="fade-up" data-aos-delay="300">
+        <div class="row justify-content-center" data-aos="fade-up" data-aos-delay="30">
             <div class="col-lg-8">
                 @if (session('success'))
                     <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">

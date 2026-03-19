@@ -1,9 +1,9 @@
 <!-- Team Section -->
 <section id="team" class="team section">
 
-    <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <div class="container" data-aos="fade-up" data-aos-delay="30">
 
-        <div class="team-header" data-aos="fade-up" data-aos-delay="200">
+        <div class="team-header" data-aos="fade-up" data-aos-delay="30">
             <div class="row align-items-center">
                 <div class="col-lg-6">
                     <h2>{{ __('messages.team.title') }}</h2>
@@ -18,7 +18,7 @@
             </div>
         </div>
 
-        <div class="team-slider swiper init-swiper" data-aos="fade-up" data-aos-delay="300">
+        <div class="team-slider swiper init-swiper" data-aos="fade-up" data-aos-delay="30">
             <script type="application/json" class="swiper-config">
         {
           "loop": true,

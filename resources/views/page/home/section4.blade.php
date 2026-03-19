@@ -10,18 +10,18 @@
         <!-- Hero Block: Intro + Visual -->
         <div class="row align-items-center services-hero-row">
             <div class="col-lg-6 order-lg-1 order-2">
-                <div class="intro-content" data-aos="fade-right" data-aos-delay="100">
+                <div class="intro-content" data-aos="fade-right" data-aos-delay="30">
                     <span class="section-badge">{{ __('messages.services.badge') }}</span>
                     <h2 class="section-heading">{{ __('messages.services.heading') }}</h2>
                     <p class="section-description">{{ __('messages.services.description') }}</p>
-                    <a href="#" class="abifa-open-chat cta-button" data-aos="fade-right" data-aos-delay="200">
+                    <a href="#" class="abifa-open-chat cta-button" data-aos="fade-right" data-aos-delay="30">
                         <i class="bi bi-chat-dots-fill"></i>
                         <span>{{ __('messages.hero.btn_chat_ai') }}</span>
                     </a>
                 </div>
             </div>
             <div class="col-lg-6 order-lg-2 order-1">
-                <div class="hero-visual" data-aos="fade-left" data-aos-delay="150">
+                <div class="hero-visual" data-aos="fade-left" data-aos-delay="30">
                     <div class="hero-visual-frame">
                         <img src="{{ asset('assets/img/service.png') }}" alt="PT Abifa Teknik Indonesia Services"
                             loading="lazy">
@@ -32,7 +32,7 @@
 
         <!-- Service Cards Grid -->
         <div class="row services-grid g-4">
-            <div id="gxp-consultation" class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+            <div id="gxp-consultation" class="col-lg-6" data-aos="fade-up" data-aos-delay="30">
                 <div class="service-card">
                     <div class="card-number"><span>01</span></div>
                     <div class="card-content">
@@ -47,7 +47,7 @@
                 </div>
             </div>
 
-            <div id="cqv-audit" class="col-lg-6" data-aos="fade-up" data-aos-delay="150">
+            <div id="cqv-audit" class="col-lg-6" data-aos="fade-up" data-aos-delay="30">
                 <div class="service-card">
                     <div class="card-number"><span>02</span></div>
                     <div class="card-content">
@@ -62,7 +62,7 @@
                 </div>
             </div>
 
-            <div id="training" class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+            <div id="training" class="col-lg-6" data-aos="fade-up" data-aos-delay="30">
                 <div class="service-card">
                     <div class="card-number"><span>03</span></div>
                     <div class="card-content">
@@ -77,7 +77,7 @@
                 </div>
             </div>
 
-            <div id="csv" class="col-lg-6" data-aos="fade-up" data-aos-delay="250">
+            <div id="csv" class="col-lg-6" data-aos="fade-up" data-aos-delay="30">
                 <div class="service-card">
                     <div class="card-number"><span>04</span></div>
                     <div class="card-content">
@@ -93,7 +93,7 @@
         </div>
 
         <!-- LIMS Highlight Card -->
-        <div id="lims" class="lims-highlight" data-aos="fade-up" data-aos-delay="300">
+        <div id="lims" class="lims-highlight" data-aos="fade-up" data-aos-delay="30">
             <div class="lims-card">
                 <div class="lims-icon">
                     <i class="bi bi-database-gear"></i>
@@ -110,7 +110,7 @@
         </div>
 
         <!-- Industries -->
-        <div id="industries" class="industries-block" data-aos="fade-up" data-aos-delay="350">
+        <div id="industries" class="industries-block" data-aos="fade-up" data-aos-delay="30">
             <h5 class="industries-title">{{ __('messages.footer.industry') }}</h5>
             <div class="industries-tags">
                 <span id="pharmaceutical" class="industry-tag">{{ __('messages.footer.pharmaceutical') }}</span>

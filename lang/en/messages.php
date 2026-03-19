@@ -344,6 +344,9 @@ return [
         'cookie_banner_accept' => 'Accept All',
         'cookie_banner_decline' => 'Decline',
         'cookie_banner_settings' => 'Cookie Settings',
+        'cookie_chat_required_title' => 'Cookie Consent Required',
+        'cookie_chat_required_text' => 'Please click Accept or Decline on the cookie banner first before using the Chat Assistant.',
+        'cookie_chat_required_button' => 'Understood',
     ],
 
     'page_about' => [

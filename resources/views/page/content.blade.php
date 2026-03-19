@@ -14,64 +14,154 @@
 @endphp
 
 @if ($serviceKey)
-    @include('page.service.detail', ['serviceKey' => $serviceKey])
-    @include('page.client')
+    <div data-aos-delay="30">
+        @include('page.service.detail', ['serviceKey' => $serviceKey])
+    </div>
+    <div data-aos-delay="30">
+        @include('page.client')
+    </div>
 @elseif ($currentRoute === 'home')
-    @include('page.banner.hero')
-    @include('page.home.section1')
-    @include('page.home.landing_content')
-    @include('page.home.section2')
-    @include('page.home.section3')
-    @include('page.home.section4')
-    @include('page.home.section5')
-    @include('page.home.section6')
-    @include('page.home.section7')
-    @include('page.home.section8')
-    @include('page.home.section9')
-    @include('page.home.section11')
+    <div data-aos-delay="30">
+        @include('page.banner.hero')
+    </div>
+    <div data-aos-delay="30">
+        @include('page.home.section1')
+    </div>
+    <div data-aos-delay="30">
+        @include('page.home.landing_content')
+    </div>
+    <div data-aos-delay="30">
+        @include('page.home.section2')
+    </div>
+    <div data-aos-delay="30">
+        @include('page.home.section3')
+    </div>
+    <div data-aos-delay="30">
+        @include('page.home.section4')
+    </div>
+    <div data-aos-delay="30">
+        @include('page.home.section5')
+    </div>
+    <div data-aos-delay="30">
+        @include('page.home.section6')
+    </div>
+    <div data-aos-delay="30">
+        @include('page.home.section7')
+    </div>
+    <div data-aos-delay="30">
+        @include('page.home.section8')
+    </div>
+    <div data-aos-delay="30">
+        @include('page.home.section9')
+    </div>
+    <div data-aos-delay="30">
+        @include('page.home.section11')
+    </div>
 @elseif($currentRoute === 'about')
-    @include('page.about')
-    @include('page.client')
+    <div data-aos-delay="30">
+        @include('page.about')
+    </div>
+    <div data-aos-delay="30">
+        @include('page.client')
+    </div>
 @elseif($currentRoute === 'features')
-    @include('page.features')
-    @include('page.client')
+    <div data-aos-delay="30">
+        @include('page.features')
+    </div>
+    <div data-aos-delay="30">
+        @include('page.client')
+    </div>
 @elseif($currentRoute === 'services')
-    @include('page.services')
-    @include('page.client')
+    <div data-aos-delay="30">
+        @include('page.services')
+    </div>
+    <div data-aos-delay="30">
+        @include('page.client')
+    </div>
 @elseif($currentRoute === 'pricing')
-    @include('page.pricing')
-    @include('page.client')
+    <div data-aos-delay="30">
+        @include('page.pricing')
+    </div>
+    <div data-aos-delay="30">
+        @include('page.client')
+    </div>
 @elseif($currentRoute === 'contact')
-    @include('page.contact')
-    @include('page.client')
+    <div data-aos-delay="30">
+        @include('page.contact')
+    </div>
+    <div data-aos-delay="30">
+        @include('page.client')
+    </div>
 @elseif($currentRoute === 'articles')
-    @include('page.articles.index')
+    <div data-aos-delay="30">
+        @include('page.articles.index')
+    </div>
 @elseif($currentRoute === 'articles.show')
-    @include('page.articles.show')
+    <div data-aos-delay="30">
+        @include('page.articles.show')
+    </div>
 @elseif($currentRoute === 'articles.insight')
-    @include('page.articles.insight')
+    <div data-aos-delay="30">
+        @include('page.articles.insight')
+    </div>
 @elseif($currentRoute === 'feedback')
-    @include('page.feedback')
+    <div data-aos-delay="30">
+        @include('page.feedback')
+    </div>
 @elseif($currentRoute === 'legal')
-    @include('page.legal')
+    <div data-aos-delay="30">
+        @include('page.legal')
+    </div>
 @elseif($currentRoute === 'privacy')
-    @include('page.privacy')
+    <div data-aos-delay="30">
+        @include('page.privacy')
+    </div>
 @elseif($currentRoute === 'cookie')
-    @include('page.cookie')
+    <div data-aos-delay="30">
+        @include('page.cookie')
+    </div>
 @elseif($currentRoute === 'terms')
-    @include('page.terms')
+    <div data-aos-delay="30">
+        @include('page.terms')
+    </div>
 @else
-    @include('page.banner.hero')
-    @include('page.home.landing_content')
-    @include('page.home.section1')
-    @include('page.home.section2')
-    @include('page.home.section3')
-    @include('page.home.section4')
-    @include('page.home.section5')
-    @include('page.client')
-    @include('page.home.section6')
-    @include('page.home.section7')
-    @include('page.home.section8')
-    @include('page.home.section9')
-    @include('page.home.section11')
+    <div data-aos-delay="30">
+        @include('page.banner.hero')
+    </div>
+    <div data-aos-delay="30">
+        @include('page.home.landing_content')
+    </div>
+    <div data-aos-delay="30">
+        @include('page.home.section1')
+    </div>
+    <div data-aos-delay="30">
+        @include('page.home.section2')
+    </div>
+    <div data-aos-delay="30">
+        @include('page.home.section3')
+    </div>
+    <div data-aos-delay="30">
+        @include('page.home.section4')
+    </div>
+    <div data-aos-delay="30">
+        @include('page.home.section5')
+    </div>
+    <div data-aos-delay="30">
+        @include('page.client')
+    </div>
+    <div data-aos-delay="30">
+        @include('page.home.section6')
+    </div>
+    <div data-aos-delay="30">
+        @include('page.home.section7')
+    </div>
+    <div data-aos-delay="30">
+        @include('page.home.section8')
+    </div>
+    <div data-aos-delay="30">
+        @include('page.home.section9')
+    </div>
+    <div data-aos-delay="30">
+        @include('page.home.section11')
+    </div>
 @endif

@@ -51,21 +51,21 @@
         <p class="text-center text-white-50 mb-5" data-aos="fade-up">{{ __('messages.page_about.lims_products_desc') }}
         </p>
         <div class="row g-4">
-            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="30">
                 <div class="p-4 rounded h-100 page-card-surface-alt">
                     <i class="bi bi-box-seam text-warning fs-2 mb-3 d-block"></i>
                     <h5 class="text-warning mb-3">{{ __('messages.page_about.product_sample') }}</h5>
                     <p class="mb-0 text-white-50">{{ __('messages.page_about.product_sample_desc') }}</p>
                 </div>
             </div>
-            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="30">
                 <div class="p-4 rounded h-100 page-card-surface-alt">
                     <i class="bi bi-shield-check text-warning fs-2 mb-3 d-block"></i>
                     <h5 class="text-warning mb-3">{{ __('messages.page_about.product_quality') }}</h5>
                     <p class="mb-0 text-white-50">{{ __('messages.page_about.product_quality_desc') }}</p>
                 </div>
             </div>
-            <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="30">
                 <div class="p-4 rounded h-100 page-card-surface-alt">
                     <i class="bi bi-graph-up-arrow text-warning fs-2 mb-3 d-block"></i>
                     <h5 class="text-warning mb-3">{{ __('messages.page_about.product_reporting') }}</h5>
@@ -83,7 +83,7 @@
         <p class="text-center text-white-50 mb-5" data-aos="fade-up">{{ __('messages.page_about.charts_subtitle') }}
         </p>
         <div class="row g-4 align-items-start">
-            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="30">
                 <div class="about-chart-card p-4 rounded h-100 page-card-surface-alt">
                     <h6 class="text-warning mb-2">{{ __('messages.page_about.chart_industry_title') }}</h6>
                     <p class="small text-white-50 mb-3">{{ __('messages.page_about.chart_industry_desc') }}</p>
@@ -92,7 +92,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="30">
                 <div class="about-chart-card p-4 rounded h-100 page-card-surface-alt">
                     <h6 class="text-warning mb-2">{{ __('messages.page_about.chart_services_title') }}</h6>
                     <p class="small text-white-50 mb-3">{{ __('messages.page_about.chart_services_desc') }}</p>
@@ -101,7 +101,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="30">
                 <div class="about-chart-card p-4 rounded h-100 page-card-surface-alt">
                     <h6 class="text-warning mb-2">{{ __('messages.page_about.chart_capabilities_title') }}</h6>
                     <p class="small text-white-50 mb-3">{{ __('messages.page_about.chart_capabilities_desc') }}</p>
@@ -121,21 +121,21 @@
         <p class="text-center text-white-50 mb-5" data-aos="fade-up">{{ __('messages.page_about.industries_desc') }}
         </p>
         <div class="row g-4">
-            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="30">
                 <div class="p-4 rounded text-center h-100 page-card-surface-alt">
                     <i class="bi bi-capsule text-warning fs-1 mb-2"></i>
                     <h6 class="text-warning mb-2">{{ __('messages.page_about.industries_pharma') }}</h6>
                     <p class="mb-0 small text-white-50">{{ __('messages.page_about.industries_pharma_desc') }}</p>
                 </div>
             </div>
-            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="30">
                 <div class="p-4 rounded text-center h-100 page-card-surface-alt">
                     <i class="bi bi-droplet text-warning fs-1 mb-2"></i>
                     <h6 class="text-warning mb-2">{{ __('messages.page_about.industries_bio') }}</h6>
                     <p class="mb-0 small text-white-50">{{ __('messages.page_about.industries_bio_desc') }}</p>
                 </div>
             </div>
-            <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="30">
                 <div class="p-4 rounded text-center h-100 page-card-surface-alt">
                     <i class="bi bi-cup-hot text-warning fs-1 mb-2"></i>
                     <h6 class="text-warning mb-2">{{ __('messages.page_about.industries_food') }}</h6>
@@ -226,19 +226,19 @@
     <div class="container">
         <h2 class="text-center mb-5" data-aos="fade-up">{{ __('messages.page_about.why_title') }}</h2>
         <div class="row g-4">
-            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="30">
                 <div class="p-4 rounded page-card-surface-alt">
                     <i class="bi bi-shield-check text-warning fs-2 mb-3 d-block"></i>
                     <p class="mb-0">{{ __('messages.page_about.why_1') }}</p>
                 </div>
             </div>
-            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="30">
                 <div class="p-4 rounded page-card-surface-alt">
                     <i class="bi bi-geo-alt text-warning fs-2 mb-3 d-block"></i>
                     <p class="mb-0">{{ __('messages.page_about.why_2') }}</p>
                 </div>
             </div>
-            <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="30">
                 <div class="p-4 rounded page-card-surface-alt">
                     <i class="bi bi-headset text-warning fs-2 mb-3 d-block"></i>
                     <p class="mb-0">{{ __('messages.page_about.why_3') }}</p>

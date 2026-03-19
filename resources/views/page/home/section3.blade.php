@@ -75,7 +75,7 @@
             <p class="features-tabs-subtitle">{{ __('messages.features.subtitle') }}</p>
         </div>
 
-        <div class="features-tabs-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="features-tabs-card" data-aos="fade-up" data-aos-delay="30">
             <div class="features-tabs-nav-wrap">
                 <ul class="nav nav-tabs features-tabs-nav" role="tablist">
                     @foreach ($tabs as $i => $tab)
