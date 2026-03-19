@@ -56,16 +56,16 @@
                             <img src="{{ asset('assets/img/person/person-m-3.webp') }}" class="img-fluid" alt=""
                                 loading="lazy">
                             <div class="member-social">
-                                <a href="#"><i class="bi bi-twitter-x"></i></a>
-                                <a href="#"><i class="bi bi-facebook"></i></a>
-                                <a href="#"><i class="bi bi-instagram"></i></a>
-                                <a href="#"><i class="bi bi-linkedin"></i></a>
+                                <a href="{{ config('app.instagram') }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-twitter-x"></i></a>
+                                <a href="{{ config('app.instagram') }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-facebook"></i></a>
+                                <a href="{{ config('app.instagram') }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-instagram"></i></a>
+                                <a href="{{ config('app.instagram') }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin"></i></a>
                             </div>
                         </div>
                         <div class="member-content">
-                            <h3>Marcus Wilson</h3>
-                            <span>Chief Technology Officer</span>
-                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec.</p>
+                            <h3>{{ __('messages.team.member1_name') }}</h3>
+                            <span>{{ __('messages.team.member1_role') }}</span>
+                            <p>{{ __('messages.team.member1_desc') }}</p>
                         </div>
                     </div>
                 </div><!-- End slide item -->
@@ -76,17 +76,16 @@
                             <img src="{{ asset('assets/img/person/person-f-5.webp') }}" class="img-fluid" alt=""
                                 loading="lazy">
                             <div class="member-social">
-                                <a href="#"><i class="bi bi-twitter-x"></i></a>
-                                <a href="#"><i class="bi bi-facebook"></i></a>
-                                <a href="#"><i class="bi bi-instagram"></i></a>
-                                <a href="#"><i class="bi bi-linkedin"></i></a>
+                                <a href="{{ config('app.instagram') }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-twitter-x"></i></a>
+                                <a href="{{ config('app.instagram') }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-facebook"></i></a>
+                                <a href="{{ config('app.instagram') }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-instagram"></i></a>
+                                <a href="{{ config('app.instagram') }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin"></i></a>
                             </div>
                         </div>
                         <div class="member-content">
-                            <h3>Sophia Reynolds</h3>
-                            <span>Product Designer</span>
-                            <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat.
-                            </p>
+                            <h3>{{ __('messages.team.member2_name') }}</h3>
+                            <span>{{ __('messages.team.member2_role') }}</span>
+                            <p>{{ __('messages.team.member2_desc') }}</p>
                         </div>
                     </div>
                 </div><!-- End slide item -->
@@ -97,16 +96,16 @@
                             <img src="{{ asset('assets/img/person/person-m-8.webp') }}" class="img-fluid" alt=""
                                 loading="lazy">
                             <div class="member-social">
-                                <a href="#"><i class="bi bi-twitter-x"></i></a>
-                                <a href="#"><i class="bi bi-facebook"></i></a>
-                                <a href="#"><i class="bi bi-instagram"></i></a>
-                                <a href="#"><i class="bi bi-linkedin"></i></a>
+                                <a href="{{ config('app.instagram') }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-twitter-x"></i></a>
+                                <a href="{{ config('app.instagram') }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-facebook"></i></a>
+                                <a href="{{ config('app.instagram') }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-instagram"></i></a>
+                                <a href="{{ config('app.instagram') }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin"></i></a>
                             </div>
                         </div>
                         <div class="member-content">
-                            <h3>Daniel Chen</h3>
-                            <span>Marketing Specialist</span>
-                            <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.</p>
+                            <h3>{{ __('messages.team.member3_name') }}</h3>
+                            <span>{{ __('messages.team.member3_role') }}</span>
+                            <p>{{ __('messages.team.member3_desc') }}</p>
                         </div>
                     </div>
                 </div><!-- End slide item -->
@@ -117,17 +116,16 @@
                             <img src="{{ asset('assets/img/person/person-f-9.webp') }}" class="img-fluid" alt=""
                                 loading="lazy">
                             <div class="member-social">
-                                <a href="#"><i class="bi bi-twitter-x"></i></a>
-                                <a href="#"><i class="bi bi-facebook"></i></a>
-                                <a href="#"><i class="bi bi-instagram"></i></a>
-                                <a href="#"><i class="bi bi-linkedin"></i></a>
+                                <a href="{{ config('app.instagram') }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-twitter-x"></i></a>
+                                <a href="{{ config('app.instagram') }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-facebook"></i></a>
+                                <a href="{{ config('app.instagram') }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-instagram"></i></a>
+                                <a href="{{ config('app.instagram') }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin"></i></a>
                             </div>
                         </div>
                         <div class="member-content">
-                            <h3>Olivia Thompson</h3>
-                            <span>Lead Developer</span>
-                            <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque.
-                            </p>
+                            <h3>{{ __('messages.team.member4_name') }}</h3>
+                            <span>{{ __('messages.team.member4_role') }}</span>
+                            <p>{{ __('messages.team.member4_desc') }}</p>
                         </div>
                     </div>
                 </div><!-- End slide item -->
@@ -138,16 +136,16 @@
                             <img src="{{ asset('assets/img/person/person-m-12.webp') }}" class="img-fluid" alt=""
                                 loading="lazy">
                             <div class="member-social">
-                                <a href="#"><i class="bi bi-twitter-x"></i></a>
-                                <a href="#"><i class="bi bi-facebook"></i></a>
-                                <a href="#"><i class="bi bi-instagram"></i></a>
-                                <a href="#"><i class="bi bi-linkedin"></i></a>
+                                <a href="{{ config('app.instagram') }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-twitter-x"></i></a>
+                                <a href="{{ config('app.instagram') }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-facebook"></i></a>
+                                <a href="{{ config('app.instagram') }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-instagram"></i></a>
+                                <a href="{{ config('app.instagram') }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin"></i></a>
                             </div>
                         </div>
                         <div class="member-content">
-                            <h3>Jason Parker</h3>
-                            <span>UI/UX Designer</span>
-                            <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia.</p>
+                            <h3>{{ __('messages.team.member5_name') }}</h3>
+                            <span>{{ __('messages.team.member5_role') }}</span>
+                            <p>{{ __('messages.team.member5_desc') }}</p>
                         </div>
                     </div>
                 </div><!-- End slide item -->
@@ -158,17 +156,16 @@
                             <img src="{{ asset('assets/img/person/person-f-7.webp') }}" class="img-fluid" alt=""
                                 loading="lazy">
                             <div class="member-social">
-                                <a href="#"><i class="bi bi-twitter-x"></i></a>
-                                <a href="#"><i class="bi bi-facebook"></i></a>
-                                <a href="#"><i class="bi bi-instagram"></i></a>
-                                <a href="#"><i class="bi bi-linkedin"></i></a>
+                                <a href="{{ config('app.instagram') }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-twitter-x"></i></a>
+                                <a href="{{ config('app.instagram') }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-facebook"></i></a>
+                                <a href="{{ config('app.instagram') }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-instagram"></i></a>
+                                <a href="{{ config('app.instagram') }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin"></i></a>
                             </div>
                         </div>
                         <div class="member-content">
-                            <h3>Emily Rodriguez</h3>
-                            <span>Project Manager</span>
-                            <p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium.
-                            </p>
+                            <h3>{{ __('messages.team.member6_name') }}</h3>
+                            <span>{{ __('messages.team.member6_role') }}</span>
+                            <p>{{ __('messages.team.member6_desc') }}</p>
                         </div>
                     </div>
                 </div><!-- End slide item -->

@@ -200,20 +200,20 @@
             <div class="col-lg-8 mx-auto" data-aos="fade-up">
                 <h2 class="mb-4">{{ __('messages.page_about.timeline_title') }}</h2>
                 <div class="timeline-style">
-                    <div class="d-flex gap-3 mb-4">
-                        <span class="badge bg-warning text-dark">2014</span>
+                    <div class="d-flex gap-3 flex-wrap mb-4">
+                        <span class="badge bg-outline-info text-dark">2014</span>
                         <p class="mb-0">{{ __('messages.page_about.timeline_2014') }}</p>
                     </div>
-                    <div class="d-flex gap-3 mb-4">
-                        <span class="badge bg-warning text-dark">2016</span>
+                    <div class="d-flex gap-3 flex-wrap mb-4">
+                        <span class="badge bg-outline-info text-dark">2016</span>
                         <p class="mb-0">{{ __('messages.page_about.timeline_2016') }}</p>
                     </div>
-                    <div class="d-flex gap-3 mb-4">
-                        <span class="badge bg-warning text-dark">2019</span>
+                    <div class="d-flex gap-3 flex-wrap mb-4">
+                        <span class="badge bg-outline-info text-dark">2019</span>
                         <p class="mb-0">{{ __('messages.page_about.timeline_2019') }}</p>
                     </div>
-                    <div class="d-flex gap-3 mb-4">
-                        <span class="badge bg-warning text-dark">2024</span>
+                    <div class="d-flex gap-3 flex-wrap mb-4">
+                        <span class="badge bg-outline-info text-dark">2024</span>
                         <p class="mb-0">{{ __('messages.page_about.timeline_2024') }}</p>
                     </div>
                 </div>
@@ -259,7 +259,7 @@
                     <p class="text-white-50 mb-0">{{ __('messages.page_about.cta_product_desc') }}</p>
                 </div>
                 <div class="col-lg-5 text-lg-end">
-                    <a href="{{ route('services') }}" class="btn btn-warning text-dark px-4 py-3 fw-semibold">
+                    <a href="{{ route('services') }}" class="btn btn-info text-dark px-4 py-3 fw-semibold">
                         <i class="bi bi-arrow-right-circle me-2"></i>{{ __('messages.about.btn_services') }}
                     </a>
                 </div>
@@ -279,10 +279,10 @@
             <span class="badge bg-warning py-2 px-3 text-dark">BPOM</span>
             <span class="badge bg-warning py-2 px-3 text-dark">ALCOA+</span>
         </div>
-        <div class="mt-5">
+        <div class="mt-5 d-flex justify-content-center gap-3 flex-wrap">
             <a href="{{ route('services') }}"
                 class="btn btn-info me-2 text-dark">{{ __('messages.about.btn_services') }}</a>
-            <a href="#" class="abifa-open-chat btn btn-outline-warning">
+            <a href="#" class="abifa-open-chat btn btn-outline-info">
                 <i class="bi bi-chat-dots-fill me-2"></i>{{ __('messages.hero.btn_chat_ai') }}
             </a>
         </div>

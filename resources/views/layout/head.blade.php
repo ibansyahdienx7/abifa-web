@@ -78,7 +78,12 @@
     $seoImage = isset($seoImage) ? $seoImage : asset('assets/img/iconlogo.png');
     $seoImageAbsolute = str_starts_with($seoImage, 'http') ? $seoImage : url($seoImage);
     $seoImageAlt = isset($seoImageAlt) ? $seoImageAlt : config('app.brand') . ' - LIMS & Consulting Farmasi Indonesia';
-    $canonicalUrl = isset($canonicalUrl) ? $canonicalUrl : url()->current();
+    // Use canonical based on the configured app URL (scheme/host),
+    // so redirects (http->https, domain->domain) don't create a mismatch.
+    // Also remove query string to prevent multiple canonicals.
+    $canonicalUrl = isset($canonicalUrl)
+        ? $canonicalUrl
+        : rtrim((string) config('app.url'), '/') . (request()->path() ? ('/' . ltrim(request()->path(), '/')) : '');
     $locale = str_replace('_', '-', app()->getLocale());
     $altLocale = $locale === 'id' ? 'en' : 'id';
 @endphp
@@ -94,7 +99,7 @@
 
 {{-- Hreflang - Alternate language untuk SEO multilingual --}}
 <link rel="alternate" hreflang="{{ $locale }}" href="{{ $canonicalUrl }}">
-<link rel="alternate" hreflang="x-default" href="{{ url()->current() }}">
+<link rel="alternate" hreflang="x-default" href="{{ $canonicalUrl }}">
 
 {{-- Google tag (gtag.js) --}}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-5LT0NYVEB5"></script>

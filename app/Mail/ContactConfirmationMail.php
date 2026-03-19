@@ -15,12 +15,14 @@ class ContactConfirmationMail extends Mailable
     public function __construct(
         public string $senderName,
         public string $subjectLine,
+        public array $ccRecipients = [],
     ) {}
 
     public function envelope(): Envelope
     {
         return new Envelope(
             subject: '[' . config('app.brand') . '] ' . __('messages.page_contact.confirmation_subject'),
+            cc: $this->ccRecipients,
         );
     }
 

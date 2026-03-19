@@ -10,7 +10,14 @@ use App\Http\Controllers\Web\TestimonialController;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
+Route::get('/sitemap.xml', function () {
+    $path = public_path('sitemap.xml');
+    abort_unless(file_exists($path), 404);
+
+    return response()->file($path, [
+        'Content-Type' => 'application/xml',
+    ]);
+})->name('sitemap');
 
 Route::get('/site.webmanifest', function () {
     $base = rtrim(config('app.url'), '/');

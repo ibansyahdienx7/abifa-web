@@ -20,7 +20,8 @@ class FeedbackMail extends Mailable
         public string $description,
         public string $priority,
         public string $ticketNumber,
-        public array $uploadedFiles = []
+        public array $uploadedFiles = [],
+        public array $ccRecipients = [],
     ) {}
 
     public function envelope(): Envelope
@@ -28,6 +29,7 @@ class FeedbackMail extends Mailable
         return new Envelope(
             subject: '[Feedback #' . $this->ticketNumber . '] ' . $this->subjectLine,
             replyTo: [$this->senderEmail],
+            cc: $this->ccRecipients,
         );
     }
 

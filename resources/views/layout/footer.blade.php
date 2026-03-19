@@ -23,6 +23,11 @@
                             <a href="mailto:{{ config('app.email') }}"
                                 class="footer-contact-link">{{ config('app.email') }}</a>
                         </div>
+                        <div class="footer-contact-item">
+                            <i class="bi bi-envelope-fill"></i>
+                                <a href="mailto:	hello@abifateknikindonesia.com"
+                                    class="footer-contact-link">hello@abifateknikindonesia.com</a>
+                        </div>
                     </div>
                 </div>
 

@@ -20,7 +20,7 @@
                         <p>{{ __('messages.pricing.consultation_desc') }}</p>
                     </div>
                     <div class="plan-pricing my-2">
-                        <a href="#" class="abifa-open-chat btn btn-success btn-lg px-5 py-3">
+                        <a href="#" class="abifa-open-chat btn btn-sm btn-outline-info btn-lg px-5 py-3">
                             <i class="bi bi-chat-dots-fill me-2"></i>{{ __('messages.hero.btn_chat_ai') }}
                         </a>
                     </div>

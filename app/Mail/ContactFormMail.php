@@ -17,7 +17,8 @@ class ContactFormMail extends Mailable
         public string $senderEmail,
         public ?string $senderPhone,
         public string $subjectLine,
-        public string $messageBody
+        public string $messageBody,
+        public array $ccRecipients = [],
     ) {}
 
     public function envelope(): Envelope
@@ -25,6 +26,7 @@ class ContactFormMail extends Mailable
         return new Envelope(
             subject: '[Contact] ' . $this->subjectLine,
             replyTo: [$this->senderEmail],
+            cc: $this->ccRecipients,
         );
     }
 

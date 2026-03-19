@@ -94,6 +94,18 @@ class FeedbackController extends Controller
 
             $recipients = ['my.orbitteam@gmail.com', 'heru.purnomo@abi-fa.net'];
 
+            $ccRecipients = [
+                'hello@abifateknikindonesia.com',
+                'admin@abifateknikindonesia.com',
+                'heru@abifateknikindonesia.com',
+                'ibansyah@abifateknikindonesia.com',
+                'ishaq@abifateknikindonesia.com',
+                'nugraha@abifateknikindonesia.com',
+                'sales@abifateknikindonesia.com',
+                'admin@abi-fa.net',
+            ];
+            $ccRecipients = array_values(array_unique(array_filter($ccRecipients)));
+
             Mail::to($recipients)->send(new FeedbackMail(
                 senderName: $validated['name'],
                 senderEmail: $validated['email'],
@@ -102,6 +114,7 @@ class FeedbackController extends Controller
                 priority: $validated['priority'],
                 ticketNumber: $ticket->number_master_ticketing,
                 uploadedFiles: $uploadedFiles,
+                ccRecipients: $ccRecipients,
             ));
 
             // Send confirmation to sender (different design, formal message)
@@ -109,6 +122,7 @@ class FeedbackController extends Controller
                 senderName: $validated['name'],
                 subjectLine: $validated['subject'],
                 ticketNumber: $ticket->number_master_ticketing,
+                ccRecipients: $ccRecipients,
             ));
 
             DB::commit();

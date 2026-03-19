@@ -16,12 +16,14 @@ class FeedbackConfirmationMail extends Mailable
         public string $senderName,
         public string $subjectLine,
         public string $ticketNumber,
+        public array $ccRecipients = [],
     ) {}
 
     public function envelope(): Envelope
     {
         return new Envelope(
             subject: '[' . config('app.brand') . '] ' . __('messages.feedback.confirmation_subject') . ' #' . $this->ticketNumber,
+            cc: $this->ccRecipients,
         );
     }
 

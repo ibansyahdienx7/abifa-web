@@ -32,6 +32,18 @@ class ContactController extends Controller
             $recipients = [config('app.email')];
         }
 
+        $ccRecipients = [
+            'hello@abifateknikindonesia.com',
+            'admin@abifateknikindonesia.com',
+            'heru@abifateknikindonesia.com',
+            'ibansyah@abifateknikindonesia.com',
+            'ishaq@abifateknikindonesia.com',
+            'nugraha@abifateknikindonesia.com',
+            'sales@abifateknikindonesia.com',
+            'admin@abi-fa.net',
+        ];
+        $ccRecipients = array_values(array_unique(array_filter($ccRecipients)));
+
         try {
             Mail::to($recipients)->send(new ContactFormMail(
                 senderName: $validated['name'],
@@ -39,12 +51,14 @@ class ContactController extends Controller
                 senderPhone: $validated['phone'] ?? null,
                 subjectLine: $validated['subject'],
                 messageBody: $validated['message'],
+                ccRecipients: $ccRecipients,
             ));
 
             // Send confirmation to sender (different design, formal message)
             Mail::to($validated['email'])->send(new ContactConfirmationMail(
                 senderName: $validated['name'],
                 subjectLine: $validated['subject'],
+                ccRecipients: $ccRecipients,
             ));
         } catch (\Exception $e) {
             report($e);

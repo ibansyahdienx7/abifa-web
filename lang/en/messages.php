@@ -2,7 +2,8 @@
 
 return [
     'seo' => [
-        'home_title' => 'Best LIMS Software in Indonesia: Sell LIMS & Consultation | PT Abifa Teknik Indonesia',
+        // Keep title aligned with keyword checks (EN).
+        'home_title' => 'Abifa Teknik Indonesia - LIMS & Laboratory Compliance | Layanan LIMS Abifa - Software LIMS Indonesia | Lims Indonesia',
         'home_description' => 'PT Abifa Teknik Indonesia, the best LIMS provider in Indonesia, offers the best LIMS software for your industry. We sell LIMS, including LIMS implementation & LIMS consultation.',
         'about_title' => 'About Us - LIMS & Laboratory Compliance',
         'about_description' => 'PT Abifa Teknik Indonesia since 2014. Trusted partner for LIMS and laboratory compliance in pharmaceutical, biopharmaceutical, and food & beverages. Local expertise for implementation and validation.',
@@ -258,6 +259,24 @@ return [
     'team' => [
         'title' => 'The Team',
         'description' => 'Our team is composed of experts from a range of disciplines. Pharmacists, Chemical Engineering, IT, Statistics and other professionals work seriously, diligently and ethically to give our clients a personalized service in order to help them achieve compliance as efficiently as possible.',
+        'member1_name' => 'Solution Architecture Team',
+        'member1_role' => 'LIMS System and Integration Designer',
+        'member1_desc' => 'Leads the technology strategy so the LIMS system runs stable, secure, and ready to support compliance needs and audits.',
+        'member2_name' => 'UX and Workflow Team',
+        'member2_role' => 'Laboratory Workflow Design',
+        'member2_desc' => 'Designs a clear, fast, and easy-to-understand user experience for laboratory workflows for QC and compliance teams.',
+        'member3_name' => 'LIMS Service Consulting Team',
+        'member3_role' => 'Demo, Consultation, and Quotation',
+        'member3_desc' => 'Supports marketing and communication needs, including preparing LIMS demo materials, quotations, and implementation education for prospective clients.',
+        'member4_name' => 'Development and Integration Team',
+        'member4_role' => 'Module Implementation and Data Flow',
+        'member4_desc' => 'Acts as a lead developer to help integrate data, workflows, and LIMS module configuration according to industry and lab processes.',
+        'member5_name' => 'Validation and Support Team',
+        'member5_role' => 'Data Integrity, CSV, and Handover',
+        'member5_desc' => 'Coordinates solution development and ensures each implementation includes data integrity validation and go-live support.',
+        'member6_name' => 'Project Implementation Team',
+        'member6_role' => 'Project Management and Go-Live',
+        'member6_desc' => 'Ensures documentation quality, user training, and post-implementation support so the system is ready for adoption and inspection.',
     ],
 
     'contact' => [

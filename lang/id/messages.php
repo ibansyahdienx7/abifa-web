@@ -2,8 +2,9 @@
 
 return [
     'seo' => [
-        'home_title' => 'Software LIMS Indonesia: Jual LIMS & Konsultasi | PT Abifa Teknik Indonesia',
-        'home_description' => 'PT Abifa Teknik Indonesia, pakar LIMS Indonesia, menawarkan software LIMS terbaik untuk industri Anda. Kami jual LIMS, termasuk implementasi LIMS & konsultasi LIMS.',
+        // RankingCoach asks keywords must be present in <title>.
+        'home_title' => 'Abifa Teknik Indonesia - LIMS & Laboratory Compliance | Layanan LIMS Abifa - Software LIMS Indonesia | Lims Indonesia',
+        'home_description' => 'PT Abifa Teknik Indonesia, pakar LIMS Indonesia, menawarkan software LIMS terbaik untuk industri Anda. Kami jual LIMS dan menyediakan layanan lims abifa: implementasi LIMS serta konsultasi LIMS.',
         'about_title' => 'Tentang Kami - LIMS & Laboratory Compliance',
         'about_description' => 'PT Abifa Teknik Indonesia sejak 2014. Mitra terpercaya untuk LIMS dan compliance laboratorium di industri farmasi, biopharmaceutical, dan food & beverages. Tim ahli lokal untuk implementasi dan validasi.',
         'features_title' => 'Fitur & Kemampuan LIMS',
@@ -132,7 +133,7 @@ return [
     ],
 
     'home_landing' => [
-        'content' => '<h2><span>Mengapa Memilih </span><span>Layanan LIMS Abifa</span><span>?</span></h2><p><span>Sejak 2014, kami telah berkomitmen untuk memberikan solusi yang pragmatis dan sesuai dengan standar regulasi terkini. Tim ahli kami siap membantu Anda dari tahap awal hingga akhir, memastikan </span><b><strong>implementasi LIMS</strong></b><span> berjalan lancar dan memberikan hasil yang optimal bagi bisnis Anda.</span></p><h3><span>Keunggulan Kompetitif Kami</span></h3><ul><li><b><strong>Keahlian Industri:</strong></b><span> Pengalaman mendalam di sektor farmasi dan regulasi </span><b><strong>GxP Indonesia</strong></b><span>.</span></li><li><b><strong>Solusi Terintegrasi:</strong></b><span> Sistem kami dirancang untuk meningkatkan integritas data dan menyederhanakan alur kerja laboratorium.</span></li><li><b><strong>Dukungan Purna Jual:</strong></b><span> Kami menawarkan </span><b><strong>konsultasi LIMS</strong></b><span> berkelanjutan untuk memastikan Anda mendapatkan manfaat maksimal dari investasi Anda.</span></li></ul><h2><span>Fitur Unggulan </span><b><strong>Software LIMS</strong></b><span> Kami</span></h2><p><span>Platform LIMS kami menawarkan solusi lengkap untuk menjawab tantangan laboratorium modern. Kami menyediakan alat yang Anda butuhkan untuk menjaga kepatuhan dan mencapai keunggulan operasional.</span></p><h3><span>Manajemen Data dan Kepatuhan</span></h3><p><span>Dengan fokus pada integritas data, sistem kami mendukung standar seperti ALCOA+ dan 21 CFR Part 11. Ini menjadikan </span><b><strong>LIMS farmasi</strong></b><span> kami sebagai pilihan utama bagi perusahaan yang mengutamakan keamanan dan ketertelusuran data.</span></p><h3><span>Otomatisasi Alur Kerja Laboratorium</span></h3><p><span>Tingkatkan produktivitas dengan fitur manajemen sampel yang efisien, mulai dari penerimaan hingga pelaporan. Sistem kami mengotomatiskan proses untuk mengurangi kesalahan manusia dan mempercepat waktu analisis.</span></p><h2><span>Jual LIMS</span><span> dengan Dukungan Profesional</span></h2><p><span>Kami tidak hanya </span><b><strong>jual LIMS</strong></b><span>, tetapi juga menyediakan paket lengkap yang mencakup analisis kebutuhan, instalasi, pelatihan, dan validasi sistem. Sebagai penyedia </span><b><strong>LIMS Indonesia</strong></b><span> terkemuka, kami memastikan setiap klien mendapatkan solusi yang paling sesuai dengan kebutuhan unik mereka. Hubungi </span><b><strong>PT Abifa Teknik Indonesia</strong></b><span> hari ini untuk menemukan bagaimana </span><b><strong>layanan LIMS Abifa</strong></b><span> dapat mentransformasi laboratorium Anda.</span></p>',
+        'content' => '<h2><span>Mengapa Memilih </span><span>layanan lims abifa untuk lims indonesia</span><span>?</span></h2><p><span>Sejak 2014, kami telah berkomitmen untuk memberikan solusi yang pragmatis dan sesuai dengan standar regulasi terkini. Tim ahli kami siap membantu Anda dari tahap awal hingga akhir, memastikan </span><b><strong>implementasi LIMS</strong></b><span> berjalan lancar dan memberikan hasil yang optimal bagi bisnis Anda.</span></p><h3><span>Keunggulan Kompetitif Kami</span></h3><ul><li><b><strong>Keahlian Industri:</strong></b><span> Pengalaman mendalam di sektor farmasi dan regulasi </span><b><strong>GxP Indonesia</strong></b><span>.</span></li><li><b><strong>Solusi Terintegrasi:</strong></b><span> Sistem kami dirancang untuk meningkatkan integritas data dan menyederhanakan alur kerja laboratorium.</span></li><li><b><strong>Dukungan Purna Jual:</strong></b><span> Kami menawarkan </span><b><strong>konsultasi LIMS</strong></b><span> berkelanjutan untuk memastikan Anda mendapatkan manfaat maksimal dari investasi Anda.</span></li></ul><h2><span>Fitur Unggulan </span><b><strong>Software LIMS</strong></b><span> Kami</span></h2><p><span>Platform LIMS kami menawarkan solusi lengkap untuk menjawab tantangan laboratorium modern. Kami menyediakan alat yang Anda butuhkan untuk menjaga kepatuhan dan mencapai keunggulan operasional.</span></p><h3><span>Manajemen Data dan Kepatuhan</span></h3><p><span>Dengan fokus pada integritas data, sistem kami mendukung standar seperti ALCOA+ dan 21 CFR Part 11. Ini menjadikan </span><b><strong>LIMS farmasi</strong></b><span> kami sebagai pilihan utama bagi perusahaan yang mengutamakan keamanan dan ketertelusuran data.</span></p><h3><span>Otomatisasi Alur Kerja Laboratorium</span></h3><p><span>Tingkatkan produktivitas dengan fitur manajemen sampel yang efisien, mulai dari penerimaan hingga pelaporan. Sistem kami mengotomatiskan proses untuk mengurangi kesalahan manusia dan mempercepat waktu analisis.</span></p><h2><span>Jual LIMS</span><span> dengan Dukungan Profesional</span></h2><p><span>Kami tidak hanya </span><b><strong>jual LIMS</strong></b><span>, tetapi juga menyediakan paket lengkap yang mencakup analisis kebutuhan, instalasi, pelatihan, dan validasi sistem. Sebagai penyedia </span><b><strong>LIMS Indonesia</strong></b><span> terkemuka, kami memastikan setiap klien mendapatkan solusi yang paling sesuai dengan kebutuhan unik mereka. Hubungi </span><b><strong>PT Abifa Teknik Indonesia</strong></b><span> hari ini untuk menemukan bagaimana </span><b><strong>layanan LIMS Abifa</strong></b><span> dapat mentransformasi laboratorium Anda.</span></p>',
     ],
 
     'about' => [
@@ -258,6 +259,24 @@ return [
     'team' => [
         'title' => 'Tim Kami',
         'description' => 'Our team is composed of experts from a range of disciplines. Pharmacists, Chemical Engineering, IT, Statistics and other professionals work seriously, diligently and ethically to give our clients a personalized service in order to help them achieve compliance as efficiently as possible.',
+        'member1_name' => 'Tim Arsitektur Solusi',
+        'member1_role' => 'Perancang Sistem LIMS dan Integrasi',
+        'member1_desc' => 'Memimpin strategi teknologi agar sistem LIMS berjalan stabil, aman, dan siap mendukung kebutuhan compliance serta audit.',
+        'member2_name' => 'Tim UX dan Workflow',
+        'member2_role' => 'Desain Alur Kerja Laboratorium',
+        'member2_desc' => 'Merancang pengalaman pengguna untuk alur kerja laboratorium yang jelas, cepat, dan mudah dipahami oleh tim QC dan compliance.',
+        'member3_name' => 'Tim Konsultan Layanan',
+        'member3_role' => 'Demo, Konsultasi, dan Penawaran',
+        'member3_desc' => 'Mendukung kebutuhan marketing dan komunikasi, termasuk penyusunan materi demo LIMS, penawaran, dan edukasi implementasi kepada calon klien.',
+        'member4_name' => 'Tim Pengembangan dan Integrasi',
+        'member4_role' => 'Implementasi Modul dan Data Flow',
+        'member4_desc' => 'Berperan sebagai lead developer untuk membantu integrasi data, workflow, dan konfigurasi modul LIMS sesuai kebutuhan industri dan proses lab.',
+        'member5_name' => 'Tim Validasi dan Dukungan',
+        'member5_role' => 'Data Integrity, CSV, dan Handover',
+        'member5_desc' => 'Mengkoordinasikan pengembangan solusi dan memastikan setiap implementasi mencakup validasi data integrity serta dukungan go-live.',
+        'member6_name' => 'Tim Project Implementation',
+        'member6_role' => 'Manajemen Proyek dan Go-Live',
+        'member6_desc' => 'Mengawal kualitas dokumentasi, pelatihan pengguna, serta dukungan pasca-implementasi agar sistem terpakai optimal dan siap inspeksi.',
     ],
 
     'contact' => [

@@ -1809,7 +1809,7 @@ body.scrolled-hero-1 #hero .hero-title {
     left: 0;
     right: 0;
     height: 3px;
-    background: linear-gradient(90deg, var(--accent-color), #e8a82c);
+    background: linear-gradient(90deg, var(--accent-color), #2596be);
 }
 
 .about-mockup-cta__badge {
@@ -1871,6 +1871,19 @@ body.scrolled-hero-1 #hero .hero-title {
 
 .about .about-brand-block {
     line-height: 1.2;
+}
+
+.badge.bg-outline-info {
+    background: transparent !important;
+    color: var(--contrast-color) !important;
+    border: 1px solid #2596be !important;
+    transition: all 0.3s ease;
+}
+
+.badge.bg-outline-info:hover {
+    background: #2596be !important;
+    color: var(--contrast-color) !important;
+    transform: translateY(-2px);
 }
 
 .about .about-section-logo-img {
@@ -2339,7 +2352,8 @@ body.scrolled-hero-1 #hero .hero-title {
         }
     }
 
-    strong, b {
+    strong,
+    b {
         color: var(--heading-color);
         font-weight: 600;
     }
@@ -4689,19 +4703,19 @@ a.btn-features-tabs:hover i {
     font-size: 0.9375rem;
     font-weight: 600;
     border-radius: 12px;
-    background: #25D366;
+    background: #2596be;
     border: none;
     color: #fff;
     text-decoration: none;
     transition: all 0.25s ease;
-    box-shadow: 0 4px 14px color-mix(in srgb, #25D366, transparent 50%);
+    box-shadow: 0 4px 14px color-mix(in srgb, #2596be, transparent 50%);
 }
 
 .faq .faq-card-modern .btn-whatsapp:hover {
-    background: #20bd5a;
+    background: #104355;
     color: #fff;
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px color-mix(in srgb, #25D366, transparent 40%);
+    box-shadow: 0 6px 20px color-mix(in srgb, #104355, transparent 40%);
 }
 
 @media (max-width: 991px) {
@@ -6068,7 +6082,7 @@ a.btn-features-tabs:hover i {
     right: 0;
     width: 45%;
     height: 100%;
-    background: linear-gradient(135deg, #e8a82c 0%, #f0b84d 100%);
+    background: linear-gradient(135deg, #2ea8d4 0%, #195c75 100%);
     clip-path: polygon(30% 0, 100% 0, 100% 100%, 0 100%);
     z-index: 0;
 }

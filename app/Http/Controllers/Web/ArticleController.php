@@ -85,7 +85,8 @@ class ArticleController extends Controller
             'asideArticles' => $asideArticles,
             'seoTitle' => __('messages.seo.articles_title').' | '.config('app.brand'),
             'seoDescription' => \Illuminate\Support\Str::limit(__('messages.seo.articles_description'), 155),
-            'canonicalUrl' => url()->current(),
+            // Canonical must not include query string and must follow app.url scheme/host.
+            'canonicalUrl' => rtrim((string) config('app.url'), '/') . (request()->path() ? ('/' . ltrim(request()->path(), '/')) : ''),
             'seoArticlesListSchema' => $seoArticlesListSchema,
         ]);
     }
