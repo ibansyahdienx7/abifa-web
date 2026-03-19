@@ -28,7 +28,7 @@
                         aria-label="{{ __('messages.hero.watch_video', ['brand' => config('app.brand')]) }}">
                         <span class="glitchbox-trigger-inner">
                             <span class="glitchbox-poster-wrap">
-                                <img src="{{ asset('assets/img/iconlogo.png') }}" alt="{{ config('app.brand') }} - LIMS"
+                                <img src="{{ asset('assets/img/iconabifa.png') }}" alt="{{ config('app.brand') }} - LIMS"
                                     class="glitchbox-poster" loading="lazy" width="640" height="360">
                                 <span class="glitchbox-play" aria-hidden="true">
                                     <i class="bi bi-play-fill"></i>
