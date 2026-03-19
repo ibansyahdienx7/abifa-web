@@ -315,11 +315,14 @@
     $faviconBaseAbsolute = str_starts_with($faviconBase, 'http') ? $faviconBase : url($faviconBase);
 @endphp
 <link rel="icon" type="image/png" href="{{ $faviconBaseAbsolute }}/favicon-96x96.png" sizes="96x96">
+<link rel="icon" type="image/png" href="{{ $faviconBaseAbsolute }}/web-app-manifest-192x192.png" sizes="192x192">
+<link rel="icon" type="image/png" href="{{ $faviconBaseAbsolute }}/web-app-manifest-512x512.png" sizes="512x512">
 <link rel="icon" type="image/svg+xml" href="{{ $faviconBaseAbsolute }}/favicon.svg">
 <link rel="shortcut icon" href="{{ $faviconBaseAbsolute }}/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="{{ $faviconBaseAbsolute }}/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="{{ config('app.brand') }}">
 <link rel="manifest" href="{{ $faviconBaseAbsolute }}/site.webmanifest">
+
 
 <!-- Fonts -->
 <link href="https://fonts.googleapis.com" rel="preconnect">
