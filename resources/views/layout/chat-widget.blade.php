@@ -18,17 +18,19 @@
     .abifa-chat-panel {
         z-index: 2;
     }
+
     #abifa-chat-widget .abifa-chat-typing {
         padding: 14px 20px;
         background: var(--chat-surface, #1a1a20);
         border-radius: 12px;
-        border: 1px solid rgba(255,255,255,0.06);
+        border: 1px solid rgba(255, 255, 255, 0.06);
         display: flex;
         align-items: center;
         justify-content: center;
         gap: 6px;
         min-height: 24px;
     }
+
     #abifa-chat-widget .abifa-chat-typing-dot {
         width: 8px;
         height: 8px;
@@ -36,25 +38,44 @@
         background: var(--chat-accent, #2596be);
         animation: abifa-typing-pulse 0.6s ease-in-out infinite both;
     }
-    #abifa-chat-widget .abifa-chat-typing-dot:nth-child(1) { animation-delay: 0s; }
-    #abifa-chat-widget .abifa-chat-typing-dot:nth-child(2) { animation-delay: 0.15s; }
-    #abifa-chat-widget .abifa-chat-typing-dot:nth-child(3) { animation-delay: 0.3s; }
+
+    #abifa-chat-widget .abifa-chat-typing-dot:nth-child(1) {
+        animation-delay: 0s;
+    }
+
+    #abifa-chat-widget .abifa-chat-typing-dot:nth-child(2) {
+        animation-delay: 0.15s;
+    }
+
+    #abifa-chat-widget .abifa-chat-typing-dot:nth-child(3) {
+        animation-delay: 0.3s;
+    }
+
     @keyframes abifa-typing-pulse {
-        0%, 100% { transform: scale(0.6); opacity: 0.4; }
-        50% { transform: scale(1.2); opacity: 1; }
+
+        0%,
+        100% {
+            transform: scale(0.6);
+            opacity: 0.4;
+        }
+
+        50% {
+            transform: scale(1.2);
+            opacity: 1;
+        }
     }
 </style>
 <div id="abifa-chat-widget" class="abifa-chat-widget">
     <button type="button" id="abifa-chat-toggle" class="abifa-chat-toggle"
         aria-label="{{ __('messages.chat.toggle') ?? 'Buka chat' }}">
-        <img src="{{ asset('assets/img/iconlogo.png') }}" alt="" class="abifa-chat-toggle-img">
+        <img src="{{ asset('assets/img/iconabifa.png') }}" alt="" class="abifa-chat-toggle-img">
         <span class="abifa-chat-toggle-label">{{ __('messages.chat.assistant') ?? 'AI Assistant' }}</span>
     </button>
 
     <div id="abifa-chat-panel" class="abifa-chat-panel" hidden>
         <div class="abifa-chat-header">
             <div class="abifa-chat-header-inner">
-                <img src="{{ asset('assets/img/iconlogo.png') }}" alt="" class="abifa-chat-logo">
+                <img src="{{ asset('assets/img/iconabifa.png') }}" alt="" class="abifa-chat-logo">
                 <div>
                     <strong>{{ config('app.brand') }}</strong>
                     <span class="abifa-chat-badge">{{ __('messages.chat.assistant') ?? 'AI Assistant' }}</span>
@@ -62,8 +83,7 @@
             </div>
             <div class="abifa-chat-header-actions">
                 <button type="button" id="abifa-chat-mute-toggle" class="abifa-chat-header-btn"
-                    aria-label="Unmute voice"
-                    title="Unmute voice">
+                    aria-label="Unmute voice" title="Unmute voice">
                     <i id="abifa-chat-mute-icon" class="bi bi-volume-mute-fill"></i>
                 </button>
                 <button type="button" id="abifa-chat-clear" class="abifa-chat-header-btn"
@@ -150,7 +170,9 @@
                 panel.classList.add('abifa-chat-panel--open');
                 panel.hidden = false;
                 var input = document.getElementById('abifa-chat-input');
-                if (input) setTimeout(function() { input.focus(); }, 100);
+                if (input) setTimeout(function() {
+                    input.focus();
+                }, 100);
             }
         }
     });
@@ -226,12 +248,14 @@
         }
 
         var cachedFemaleVoiceByLang = {};
+
         function getFemaleVoice(lang) {
             lang = lang || getWebsiteLang();
             if (cachedFemaleVoiceByLang[lang]) return cachedFemaleVoiceByLang[lang];
             var voices = speechSynthesis.getVoices();
             if (!voices.length) return null;
-            var n, v, wantId = (lang === 'id'), langMatch;
+            var n, v, wantId = (lang === 'id'),
+                langMatch;
             for (var i = 0; i < voices.length; i++) {
                 v = voices[i];
                 n = (v.name || '').toLowerCase();
@@ -242,7 +266,9 @@
                 v = voices[j];
                 n = (v.name || '').toLowerCase();
                 langMatch = wantId ? (v.lang || '').startsWith('id') : (v.lang || '').startsWith('en');
-                if (langMatch && (n.indexOf('female') >= 0 || n.indexOf('woman') >= 0 || n.indexOf('zira') >= 0 || n.indexOf('samantha') >= 0 || n.indexOf('perempuan') >= 0)) return (cachedFemaleVoiceByLang[lang] = v);
+                if (langMatch && (n.indexOf('female') >= 0 || n.indexOf('woman') >= 0 || n.indexOf('zira') >= 0 || n
+                        .indexOf('samantha') >= 0 || n.indexOf('perempuan') >= 0)) return (cachedFemaleVoiceByLang[
+                    lang] = v);
             }
             for (var k = 0; k < voices.length; k++) {
                 v = voices[k];
@@ -252,20 +278,23 @@
             return (cachedFemaleVoiceByLang[lang] = voices[0]);
         }
         if (typeof speechSynthesis !== 'undefined') {
-            speechSynthesis.onvoiceschanged = function() { cachedFemaleVoiceByLang = {}; };
+            speechSynthesis.onvoiceschanged = function() {
+                cachedFemaleVoiceByLang = {};
+            };
         }
 
         function speakText(text) {
             if (typeof speechSynthesis === 'undefined') return;
             if (isMuted) return;
-            var plain = (text || '').replace(/<[^>]+>/g, ' ').replace(/https?:\/\/[^\s]+/g, '').replace(/\s+/g, ' ').trim();
+            var plain = (text || '').replace(/<[^>]+>/g, ' ').replace(/https?:\/\/[^\s]+/g, '').replace(/\s+/g, ' ')
+                .trim();
             if (!plain) return;
             speechSynthesis.cancel();
             var lang = getWebsiteLang();
             var voice = getFemaleVoice(lang);
             var maxChunk = 250;
             var chunks = [];
-            for (var i = 0; i < plain.length; ) {
+            for (var i = 0; i < plain.length;) {
                 var end = Math.min(i + maxChunk, plain.length);
                 var seg = plain.substring(i, end);
                 if (end < plain.length) {
@@ -319,11 +348,15 @@
             });
             const div = document.createElement('div');
             div.className = 'abifa-chat-msg ' + role;
-            var html = role === 'assistant' ? formatAiResponse(text) : linkify(escapeHtml(text).replace(/\n/g, '<br>'));
-            div.innerHTML = '<div class="abifa-chat-msg-body">' + html + '</div><div class="abifa-chat-msg-ts">' + ts + '</div>';
+            var html = role === 'assistant' ? formatAiResponse(text) : linkify(escapeHtml(text).replace(/\n/g,
+                '<br>'));
+            div.innerHTML = '<div class="abifa-chat-msg-body">' + html + '</div><div class="abifa-chat-msg-ts">' +
+                ts + '</div>';
             messagesEl.appendChild(div);
             messagesEl.scrollTop = messagesEl.scrollHeight;
-            if (role === 'assistant' && shouldSpeak) setTimeout(function() { speakText(text); }, 300);
+            if (role === 'assistant' && shouldSpeak) setTimeout(function() {
+                speakText(text);
+            }, 300);
         }
 
         function escapeHtml(s) {
@@ -361,7 +394,8 @@
             const el = document.createElement('div');
             el.className = 'abifa-chat-typing';
             el.id = 'abifa-typing';
-            el.innerHTML = '<span class="abifa-chat-typing-dot"></span><span class="abifa-chat-typing-dot"></span><span class="abifa-chat-typing-dot"></span>';
+            el.innerHTML =
+                '<span class="abifa-chat-typing-dot"></span><span class="abifa-chat-typing-dot"></span><span class="abifa-chat-typing-dot"></span>';
             const wel = document.getElementById('abifa-chat-welcome');
             if (wel) wel.remove();
             messagesEl.appendChild(el);
@@ -416,17 +450,21 @@
                 try {
                     data = await res.json();
                 } catch (_) {
-                    data = { success: false };
+                    data = {
+                        success: false
+                    };
                 }
 
                 hideTyping();
-                var responseText = (data.response != null && typeof data.response === 'string') ? data.response.trim() : '';
+                var responseText = (data.response != null && typeof data.response === 'string') ? data.response
+                    .trim() : '';
                 if (data.success && responseText) {
                     appendMsg('assistant', responseText, null, true);
                 } else if (res.status === 422 && data.errors) {
                     var errMsg = 'Data tidak valid.';
                     if (data.errors.message) {
-                        errMsg = Array.isArray(data.errors.message) ? data.errors.message[0] : data.errors.message;
+                        errMsg = Array.isArray(data.errors.message) ? data.errors.message[0] : data.errors
+                            .message;
                     } else if (typeof data.errors === 'object') {
                         var first = Object.values(data.errors)[0];
                         errMsg = Array.isArray(first) ? first[0] : (first || errMsg);
@@ -576,7 +614,9 @@
                     ensureSession();
                     loadHistory();
                     loadVisitorFromStorage();
-                    if (input) setTimeout(function() { input.focus(); }, 100);
+                    if (input) setTimeout(function() {
+                        input.focus();
+                    }, 100);
                 }
             }
         });

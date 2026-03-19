@@ -6,7 +6,7 @@
                 <div class="col-lg-4 col-md-6 footer-about">
                     <a href="{{ route('home') }}"
                         class="footer-logo d-flex align-items-center gap-2 text-decoration-none">
-                        <img src="{{ asset('assets/img/iconlogo.png') }}" alt="{{ config('app.brand') }}"
+                        <img src="{{ asset('assets/img/iconabifa.png') }}" alt="{{ config('app.brand') }}"
                             class="footer-logo-img">
                         <span class="footer-sitename">{{ str_replace('PT.', '', config('app.brand')) }}</span>
                     </a>
@@ -25,8 +25,8 @@
                         </div>
                         <div class="footer-contact-item">
                             <i class="bi bi-envelope-fill"></i>
-                                <a href="mailto:	hello@abifateknikindonesia.com"
-                                    class="footer-contact-link">hello@abifateknikindonesia.com</a>
+                            <a href="mailto:	hello@abifateknikindonesia.com"
+                                class="footer-contact-link">hello@abifateknikindonesia.com</a>
                         </div>
                     </div>
                 </div>

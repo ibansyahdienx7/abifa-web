@@ -5,7 +5,7 @@
     <div class="container position-relative d-flex align-items-center justify-content-between">
 
         <a href="{{ route('home') }}" class="logo d-flex align-items-center gap-2 me-auto me-xl-0 text-decoration-none">
-            <img src="{{ asset('assets/img/iconlogo.png') }}" alt="{{ config('app.brand') }}" class="logo-img">
+            <img src="{{ asset('assets/img/iconabifa.png') }}" alt="{{ config('app.brand') }}" class="logo-img">
             <span class="sitename">{{ str_replace('PT.', '', config('app.brand')) }}</span>
         </a>
 

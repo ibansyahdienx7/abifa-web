@@ -8,9 +8,8 @@
                 <div class="image-wrapper">
                     <div class="about-brand-block d-flex flex-column align-items-center align-items-lg-start gap-3">
                         <span class="sitename">{{ config('app.brand') }}</span>
-                        <img src="{{ asset('assets/img/iconlogo.png') }}"
-                            class="about-section-logo-img rounded" loading="lazy"
-                            alt="{{ config('app.brand') }} - {{ __('messages.about.title') }}">
+                        <img src="{{ asset('assets/img/iconabifa.png') }}" class="about-section-logo-img rounded"
+                            loading="lazy" alt="{{ config('app.brand') }} - {{ __('messages.about.title') }}">
                     </div>
                 </div>
             </div>
