@@ -3,8 +3,8 @@
 return [
     'seo' => [
         // RankingCoach asks keywords must be present in <title>.
-        'home_title' => 'Abifa Teknik Indonesia - LIMS & Laboratory Compliance | Layanan LIMS Abifa - Software LIMS Indonesia | Lims Indonesia',
-        'home_description' => 'PT Abifa Teknik Indonesia, pakar LIMS Indonesia, menawarkan software LIMS terbaik untuk industri Anda. Kami jual LIMS dan menyediakan layanan lims abifa: implementasi LIMS serta konsultasi LIMS.',
+        'home_title' => 'Abifa Teknik Indonesia - LIMS Farmasi & Laboratory Compliance | Layanan LIMS Abifa - Software LIMS Indonesia | LIMS Indonesia',
+        'home_description' => 'PT Abifa Teknik Indonesia, lims farmasi, layanan lims abifa, pakar LIMS Indonesia, menawarkan software LIMS terbaik untuk industri Anda. Kami jual LIMS dan menyediakan layanan lims abifa: implementasi LIMS serta konsultasi LIMS.',
         'about_title' => 'Tentang Kami - LIMS & Laboratory Compliance',
         'about_description' => 'PT Abifa Teknik Indonesia sejak 2014. Mitra terpercaya untuk LIMS dan compliance laboratorium di industri farmasi, biopharmaceutical, dan food & beverages. Tim ahli lokal untuk implementasi dan validasi.',
         'features_title' => 'Fitur & Kemampuan LIMS',
@@ -27,6 +27,25 @@ return [
         'terms_description' => 'Syarat dan ketentuan penggunaan website PT Abifa Teknik Indonesia. Hak dan kewajiban pengguna, kekayaan intelektual, serta batasan tanggung jawab.',
         'articles_title' => 'Artikel & Insight LIMS, GxP, Compliance',
         'articles_description' => 'Artikel dan insight terbaru seputar LIMS, GxP, validasi CSV, integritas data, dan compliance laboratorium. PT Abifa Teknik Indonesia. Update regulasi dan praktik terbaik industri.',
+        'services_lims_title' => 'Harga LIMS Farmasi Indonesia - Vendor & Jual Software LIMS',
+        'landing_lims_indonesia_title' => 'LIMS Indonesia - Layanan LIMS Abifa',
+        'landing_lims_indonesia_description' => 'LIMS Indonesia dari PT. Abifa Teknik Indonesia: vendor LIMS, harga LIMS Indonesia, jual software LIMS & implementasi untuk lab farmasi, PDAM, dan makanan/minuman.',
+        'landing_software_lims_title' => 'Software LIMS - Jual Software LIMS Indonesia',
+        'landing_software_lims_description' => 'Jual software LIMS Indonesia untuk laboratorium farmasi, air/PDAM, dan food & beverage. Minta demo dan penawaran harga LIMS.',
+        'landing_implementasi_lims_title' => 'Jasa Implementasi LIMS Indonesia',
+        'landing_implementasi_lims_description' => 'Jasa implementasi LIMS: URS, konfigurasi, migrasi data, training, dan validasi CSV. Tim Abifa siap bantu go-live sesuai kebutuhan lab.',
+        'landing_konsultasi_lims_title' => 'Konsultasi LIMS Indonesia',
+        'landing_konsultasi_lims_description' => 'Konsultasi LIMS untuk pemilihan vendor, scope kebutuhan, integrasi instrumen, dan estimasi biaya. Dapatkan arahan implementasi yang tepat.',
+        'landing_lims_farmasi_title' => 'LIMS Farmasi Indonesia - Software QC Farmasi',
+        'landing_lims_farmasi_description' => 'LIMS untuk laboratorium QC farmasi: audit trail, e-signature, ALCOA+, dan dukungan GxP. Implementasi & validasi CSV oleh Abifa.',
+        'landing_lims_pdam_title' => 'LIMS PDAM / LIMS Air Minum',
+        'landing_lims_pdam_description' => 'LIMS untuk lab air/PDAM: manajemen sampel, monitoring kualitas air, traceability, dan reporting. Cocok untuk sistem laboratorium PDAM.',
+        'landing_lims_food_beverage_title' => 'LIMS Food & Beverage - LIMS Makanan',
+        'landing_lims_food_beverage_description' => 'LIMS untuk industri makanan & minuman: QC, traceability sampel, dan pelaporan cepat. Software lab untuk industri makanan dari Abifa.',
+        'landing_data_integrity_lims_title' => 'Data Integrity LIMS (ALCOA+)',
+        'landing_data_integrity_lims_description' => 'Optimasi data integrity di LIMS: audit trail, kontrol akses, workflow approval, dan SOP. Siap audit & compliance untuk lab teregulasi.',
+        'landing_gxp_indonesia_title' => 'GxP Indonesia - Konsultasi Compliance',
+        'landing_gxp_indonesia_description' => 'Konsultasi GxP Indonesia: GMP/GDP, CSV, dan data integrity (ALCOA+). Assessment gap, perbaikan proses, serta dukungan audit.',
     ],
 
     'seo_chat' => [

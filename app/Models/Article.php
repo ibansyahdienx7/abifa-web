@@ -11,16 +11,21 @@ class Article extends Model
     protected $fillable = [
         'article_category_id',
         'title',
+        'title_en',
         'slug',
         'excerpt',
+        'excerpt_en',
         'body',
+        'body_en',
         'published_at',
+        'likes_count',
     ];
 
     protected function casts(): array
     {
         return [
             'published_at' => 'datetime',
+            'likes_count' => 'integer',
         ];
     }
 
@@ -32,6 +37,11 @@ class Article extends Model
     public function attachments(): HasMany
     {
         return $this->hasMany(ArticleAttachment::class)->orderBy('sort_order');
+    }
+
+    public function comments(): HasMany
+    {
+        return $this->hasMany(ArticleComment::class)->latest();
     }
 
     public function scopePublished($query)

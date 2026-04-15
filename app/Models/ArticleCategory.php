@@ -9,8 +9,10 @@ class ArticleCategory extends Model
 {
     protected $fillable = [
         'name',
+        'name_en',
         'slug',
         'description',
+        'description_en',
     ];
 
     public function articles(): HasMany

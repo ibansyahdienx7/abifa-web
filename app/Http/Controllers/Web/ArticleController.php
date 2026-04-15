@@ -5,33 +5,33 @@ namespace App\Http\Controllers\Web;
 use App\Http\Controllers\Controller;
 use App\Models\Article;
 use App\Models\ArticleCategory;
+use App\Models\ArticleComment;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Collection;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\View\View;
 use Stichoza\GoogleTranslate\GoogleTranslate;
+use App\Traits\MyHelper;
 
 class ArticleController extends Controller
 {
+    use MyHelper;
+
     public function index(): View
     {
-        $hardcoded = $this->getHardcodedArticles();
-        $dbArticles = Article::query()
+        $perPage = 4;
+        $categorySlug = (string) request('category', '');
+        $articlesQuery = Article::query()
             ->published()
             ->with(['category', 'attachments'])
-            ->latest('published_at')
-            ->get();
-        $all = $hardcoded->concat($dbArticles);
-
-        $perPage = 4;
-        $currentPage = max(1, (int) request('page', 1));
-        $offset = ($currentPage - 1) * $perPage;
-        $paged = $all->slice($offset, $perPage)->values();
-        $articles = new \Illuminate\Pagination\LengthAwarePaginator(
-            $paged,
-            $all->count(),
-            $perPage,
-            $currentPage,
-            ['path' => request()->url(), 'query' => request()->query()]
-        );
+            ->latest('published_at');
+        if ($categorySlug !== '') {
+            $articlesQuery->whereHas('category', fn ($q) => $q->where('slug', $categorySlug));
+        }
+        $articles = $articlesQuery->paginate($perPage)->withQueryString();
+        $paged = $articles->getCollection();
 
         $categories = ArticleCategory::query()
             ->whereHas('articles', fn ($q) => $q->published())
@@ -39,7 +39,12 @@ class ArticleController extends Controller
             ->orderBy('name')
             ->get();
 
-        $asideArticles = $all->take(8);
+        $asideArticles = Article::query()
+            ->published()
+            ->with(['category', 'attachments'])
+            ->latest('published_at')
+            ->take(8)
+            ->get();
 
         if (str_replace('_', '-', app()->getLocale()) === 'en') {
             foreach ($paged as $item) {
@@ -58,13 +63,10 @@ class ArticleController extends Controller
             'name' => __('messages.seo.articles_title'),
             'description' => \Illuminate\Support\Str::limit(__('messages.seo.articles_description'), 160),
             'url' => url()->current(),
-            'numberOfItems' => $all->count(),
+            'numberOfItems' => $articles->total(),
             'itemListElement' => $paged->values()->map(function ($item, $index) use ($baseUrl, $articles) {
                 $position = ($articles->currentPage() - 1) * $articles->perPage() + $index + 1;
-                $isHardcoded = isset($item->is_hardcoded) && $item->is_hardcoded;
-                $url = $isHardcoded
-                    ? $baseUrl.'/articles/insight/'.$item->slug
-                    : $baseUrl.'/articles/'.$item->slug;
+                $url = $baseUrl.'/articles/'.$item->slug;
                 $image = $this->getArticleImageUrl($item);
 
                 return [
@@ -91,6 +93,156 @@ class ArticleController extends Controller
         ]);
     }
 
+    public function like(Article $article, Request $request): RedirectResponse
+    {
+        $sessionId = $request->session()->getId();
+        $cacheKey = 'liked_articles.' . $sessionId . '.' . $article->id;
+        if (! cache()->get($cacheKey, false)) {
+            $article->increment('likes_count');
+            cache()->put($cacheKey, true, now()->addDays(365));
+            $request->session()->put('liked_articles.' . $article->id, true);
+        }
+
+        return redirect()->back();
+    }
+
+    public function comment(Article $article, Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'author_name' => ['nullable', 'string', 'max:80'],
+            'is_anonymous' => ['nullable', 'boolean'],
+            'body' => ['required', 'string', 'max:2000'],
+        ]);
+
+        $locale = str_replace('_', '-', app()->getLocale());
+        $defaultName = $locale === 'en' ? 'Anonymous' : 'Anonim';
+        $isAnonymous = (bool) ($validated['is_anonymous'] ?? false);
+        $name = $isAnonymous ? $defaultName : trim((string) ($validated['author_name'] ?? ''));
+        if (! $isAnonymous && $name === '') {
+            return redirect()->back()->withErrors(['author_name' => $locale === 'en' ? 'Name is required unless Anonymous is checked.' : 'Nama wajib diisi jika tidak memilih Anonim.'])->withInput();
+        }
+        $body = trim((string) $validated['body']);
+
+        $comment = ArticleComment::create([
+            'article_id' => $article->id,
+            'parent_id' => null,
+            'user_id' => $isAnonymous ? null : Auth::id(),
+            'author_name' => $name,
+            'author_name_en' => $isAnonymous ? 'Anonymous' : $name,
+            'body' => $body,
+            'body_en' => $body,
+        ]);
+
+        $this->sendCommentNotification($article, $comment, 'New Comment');
+
+        return redirect()->back();
+    }
+
+    public function reply(Article $article, ArticleComment $comment, Request $request): RedirectResponse
+    {
+        if ((int) $comment->article_id !== (int) $article->id) {
+            abort(404);
+        }
+
+        $validated = $request->validate([
+            'author_name' => ['required', 'string', 'max:80'],
+            'body' => ['required', 'string', 'max:2000'],
+        ]);
+
+        $locale = str_replace('_', '-', app()->getLocale());
+        $user = $request->user();
+
+        $name = trim((string) ($validated['author_name'] ?? ''));
+        if ($name === '') {
+            return redirect()->back()->withErrors(['reply_author_name' => $locale === 'en' ? 'Name is required.' : 'Nama wajib diisi.'])->withInput();
+        }
+
+        $body = trim((string) $validated['body']);
+
+        // For admin users, use their user_id. For regular users and guests, user_id is null
+        $userId = null;
+        if ($user && (string) ($user->rolecode ?? '') === '0001') {
+            $userId = $user->id;
+        }
+
+        $reply = ArticleComment::create([
+            'article_id' => $article->id,
+            'parent_id' => $comment->id,
+            'user_id' => $userId,
+            'author_name' => $name,
+            'author_name_en' => $name,
+            'body' => $body,
+            'body_en' => $body,
+        ]);
+
+        $this->sendCommentNotification($article, $reply, 'New Reply');
+
+        return redirect()->back()->with('success', $locale === 'en' ? 'Reply posted successfully.' : 'Balasan berhasil dikirim.');
+    }
+
+    private function sendCommentNotification(Article $article, ArticleComment $comment, string $type): void
+    {
+        $adminEmails = [
+            'admin@abi-fa.net',
+            'ibansyahdienx7@gmail.com',
+            'hello@abifateknikindonesia.com',
+        ];
+
+        $randomNumber = $this->randomNumberCodes();
+
+        $subject = "[#" . $randomNumber . " - ABIFA] {$type} on: " . $article->title;
+        $author = $comment->author_name;
+        $content = $comment->body;
+        $articleUrl = route('articles.show', $article);
+
+        $html = <<<HTML
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{$subject}</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 600px; margin: 20px auto; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        .header { background: #2596be; color: white; padding: 15px; border-radius: 6px 6px 0 0; margin: -20px -20px 20px -20px; }
+        .content { background: #f8f9fa; padding: 15px; border-radius: 6px; margin: 15px 0; }
+        .footer { margin-top: 20px; font-size: 12px; color: #666; }
+        .btn { display: inline-block; padding: 10px 20px; background: #2596be; color: #fff; text-decoration: none; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2 style="margin: 0;">{$type}</h2>
+        </div>
+        <p><strong>Article:</strong> {$article->title}</p>
+        <p><strong>User:</strong> {$author}</p>
+        <div class="content">
+            <p><strong>Message:</strong></p>
+            <p>{$content}</p>
+        </div>
+        <p>
+            <a href="{$articleUrl}" class="btn" style="color: #fff !important;">View on Website</a>
+        </p>
+        <div class="footer">
+            <p>This notification was sent from ABIFA Teknik Indonesia website.</p>
+        </div>
+    </div>
+</body>
+</html>
+HTML;
+
+        try {
+            Mail::html($html, function ($message) use ($adminEmails, $subject) {
+                $message->to($adminEmails)
+                    ->subject($subject)
+                    ->from('noreply@abifateknikindonesia.com', 'ABIFA Website');
+            });
+        } catch (\Throwable $e) {
+            // Silently fail - don't break user experience if email fails
+        }
+    }
+
     public function show(Article $article): View
     {
         $article->load(['category', 'attachments']);
@@ -99,9 +251,16 @@ class ArticleController extends Controller
             abort(404);
         }
 
+        $rootComments = ArticleComment::query()
+            ->where('article_id', $article->id)
+            ->whereNull('parent_id')
+            ->with(['user', 'replies.user'])
+            ->latest()
+            ->get();
+
         $asideArticles = Article::query()
             ->published()
-            ->with('category')
+            ->with(['category', 'attachments'])
             ->where('id', '!=', $article->id)
             ->latest('published_at')
             ->take(8)
@@ -145,6 +304,7 @@ class ArticleController extends Controller
             'currentRoute' => 'articles.show',
             'article' => $article,
             'articleBodyHtml' => $articleBodyHtml,
+            'articleComments' => $rootComments,
             'asideArticles' => $asideArticles,
             'articleCategories' => $categories,
             'seoTitle' => $article->title.' | '.config('app.brand'),
@@ -161,70 +321,14 @@ class ArticleController extends Controller
         ]);
     }
 
-    public function insight(string $slug): View
+    public function insight(string $slug): RedirectResponse
     {
-        $hardcoded = $this->getHardcodedArticles();
-        $item = $hardcoded->firstWhere('slug', $slug);
-        if (! $item) {
+        $article = Article::query()->where('slug', $slug)->first();
+        if (! $article) {
             abort(404);
         }
 
-        $asideArticles = $this->getHardcodedArticles()->take(5)
-            ->concat(
-                Article::query()->published()->with('category')->latest('published_at')->take(5)->get()
-            )
-            ->take(8);
-
-        $categories = ArticleCategory::query()
-            ->whereHas('articles', fn ($q) => $q->published())
-            ->withCount(['articles' => fn ($q) => $q->published()])
-            ->orderBy('name')
-            ->get();
-
-        if (str_replace('_', '-', app()->getLocale()) === 'en') {
-            $this->translateArticleForDisplay($item);
-            foreach ($asideArticles as $asideItem) {
-                $this->translateArticleForDisplay($asideItem);
-            }
-            $this->translateCategoriesForDisplay($categories);
-        }
-
-        $canonicalUrl = route('articles.insight', $item->slug);
-        $imageUrl = $this->getArticleImageUrl($item);
-        $seoDescription = $this->seoDescriptionFromText($item->excerpt ?? $item->body ?? $item->title ?? '', 100);
-        $publishedAt = $item->published_at instanceof \Carbon\Carbon ? $item->published_at : null;
-        $insightBodyHtml = $this->sanitizeArticleBody((string) ($item->body ?? ''));
-
-        $seoArticleSchema = [
-            '@context' => 'https://schema.org',
-            '@type' => 'BlogPosting',
-            'headline' => $item->title,
-            'description' => $seoDescription,
-            'image' => $imageUrl,
-            'url' => $canonicalUrl,
-            'datePublished' => $publishedAt?->toIso8601String(),
-            'author' => ['@type' => 'Organization', 'name' => config('app.brand'), 'url' => rtrim(config('app.url'), '/')],
-            'publisher' => ['@type' => 'Organization', 'name' => config('app.brand'), 'logo' => ['@type' => 'ImageObject', 'url' => asset('assets/img/iconlogo.png')]],
-            'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => $canonicalUrl],
-        ];
-
-        return view('layout.layout', [
-            'currentRoute' => 'articles.insight',
-            'insightArticle' => $item,
-            'articleBodyHtml' => $insightBodyHtml,
-            'asideArticles' => $asideArticles,
-            'articleCategories' => $categories,
-            'seoTitle' => $item->title.' | '.config('app.brand'),
-            'seoDescription' => $seoDescription,
-            'seoImage' => $imageUrl,
-            'seoImageAlt' => $item->title,
-            'canonicalUrl' => $canonicalUrl,
-            'seoOgType' => 'article',
-            'seoArticlePublishedTime' => $publishedAt?->toIso8601String(),
-            'seoArticleSection' => $item->category->name ?? null,
-            'seoArticleAuthor' => config('app.brand'),
-            'seoArticleSchema' => $seoArticleSchema,
-        ]);
+        return redirect()->route('articles.show', $article, 301);
     }
 
     /**
@@ -343,22 +447,44 @@ class ArticleController extends Controller
      */
     protected function translateArticleForDisplay($article): void
     {
-        if (isset($article->is_hardcoded) && $article->is_hardcoded) {
-            return;
-        }
         if (isset($article->_articleTranslated) && $article->_articleTranslated) {
             return;
         }
-        if (isset($article->title) && (string) $article->title !== '') {
+        $hasEnTitle = false;
+        $hasEnExcerpt = false;
+        $hasEnBody = false;
+        $hasEnCategory = false;
+        if (str_replace('_', '-', app()->getLocale()) === 'en') {
+            if (isset($article->title_en) && (string) $article->title_en !== '') {
+                $article->title = (string) $article->title_en;
+                $hasEnTitle = true;
+            }
+            if (isset($article->excerpt_en) && (string) $article->excerpt_en !== '') {
+                $article->excerpt = (string) $article->excerpt_en;
+                $hasEnExcerpt = true;
+            }
+            if (isset($article->body_en) && (string) $article->body_en !== '') {
+                $article->body = (string) $article->body_en;
+                $hasEnBody = true;
+            }
+            if (isset($article->category) && $article->category !== null) {
+                $nameEn = $article->category->name_en ?? null;
+                if ($nameEn !== null && (string) $nameEn !== '') {
+                    $article->category->name = (string) $nameEn;
+                    $hasEnCategory = true;
+                }
+            }
+        }
+        if (! $hasEnTitle && isset($article->title) && (string) $article->title !== '') {
             $article->title = $this->translateArticleField((string) $article->title);
         }
-        if (isset($article->excerpt) && (string) $article->excerpt !== '') {
+        if (! $hasEnExcerpt && isset($article->excerpt) && (string) $article->excerpt !== '') {
             $article->excerpt = $this->translateArticleField((string) $article->excerpt);
         }
-        if (isset($article->body) && (string) $article->body !== '') {
+        if (! $hasEnBody && isset($article->body) && (string) $article->body !== '') {
             $article->body = $this->translateArticleField((string) $article->body, true);
         }
-        if (isset($article->category) && $article->category !== null) {
+        if (! $hasEnCategory && isset($article->category) && $article->category !== null) {
             $name = $article->category->name ?? null;
             if ($name !== null && (string) $name !== '') {
                 $article->category->name = $this->translateArticleField((string) $name);
@@ -376,6 +502,10 @@ class ArticleController extends Controller
             return;
         }
         foreach ($categories as $cat) {
+            if (isset($cat->name_en) && (string) $cat->name_en !== '') {
+                $cat->name = (string) $cat->name_en;
+                continue;
+            }
             if (isset($cat->name) && (string) $cat->name !== '') {
                 $cat->name = $this->translateArticleField((string) $cat->name);
             }

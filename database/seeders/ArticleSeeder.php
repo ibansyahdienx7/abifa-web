@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Article;
 use App\Models\ArticleAttachment;
 use App\Models\ArticleCategory;
+use App\Models\ArticleComment;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
 
@@ -13,139 +14,236 @@ class ArticleSeeder extends Seeder
     public function run(): void
     {
         $categories = [
-            ['name' => 'LIMS', 'slug' => 'lims', 'description' => 'Laboratory Information Management System'],
-            ['name' => 'GxP & Compliance', 'slug' => 'gxp-compliance', 'description' => 'Good Practice and regulatory compliance'],
-            ['name' => 'CSV & Validation', 'slug' => 'csv-validation', 'description' => 'Computer System Validation'],
-            ['name' => 'Industry Insights', 'slug' => 'industry-insights', 'description' => 'Pharmaceutical and laboratory industry'],
+            [
+                'name' => 'LIMS',
+                'name_en' => 'LIMS',
+                'slug' => 'lims',
+                'description' => 'Laboratory Information Management System',
+                'description_en' => 'Laboratory Information Management System',
+            ],
+            [
+                'name' => 'GxP & Compliance',
+                'name_en' => 'GxP & Compliance',
+                'slug' => 'gxp-compliance',
+                'description' => 'Good Practice dan kepatuhan regulasi',
+                'description_en' => 'Good Practice and regulatory compliance',
+            ],
+            [
+                'name' => 'CSV & Validation',
+                'name_en' => 'CSV & Validation',
+                'slug' => 'csv-validation',
+                'description' => 'Computer System Validation',
+                'description_en' => 'Computer System Validation',
+            ],
+            [
+                'name' => 'Industry Insights',
+                'name_en' => 'Industry Insights',
+                'slug' => 'industry-insights',
+                'description' => 'Insight industri laboratorium dan farmasi',
+                'description_en' => 'Pharmaceutical and laboratory industry insights',
+            ],
         ];
 
         $categoryIds = [];
         foreach ($categories as $cat) {
-            $c = ArticleCategory::firstOrCreate(['slug' => $cat['slug']], $cat);
+            $c = ArticleCategory::firstOrCreate(
+                ['slug' => $cat['slug']],
+                [
+                    'name' => $cat['name'],
+                    'name_en' => $cat['name_en'],
+                    'description' => $cat['description'],
+                    'description_en' => $cat['description_en'],
+                ]
+            );
+            $updates = [];
+            if ((string) ($c->name_en ?? '') === '' && (string) ($cat['name_en'] ?? '') !== '') {
+                $updates['name_en'] = $cat['name_en'];
+            }
+            if ((string) ($c->description_en ?? '') === '' && (string) ($cat['description_en'] ?? '') !== '') {
+                $updates['description_en'] = $cat['description_en'];
+            }
+            if (! empty($updates)) {
+                $c->update($updates);
+            }
             $categoryIds[$cat['slug']] = $c->id;
         }
 
         $imagePaths = ['assets/img/iconlogo.png', 'assets/img/mockup-3.png'];
-        $articlesData = [
-            [
-                'category' => 'lims',
-                'title' => 'Understanding LIMS: Benefits for Modern Laboratories',
-                'excerpt' => 'A comprehensive guide to how Laboratory Information Management Systems streamline workflows, ensure data integrity, and support compliance in regulated environments.',
-                'body' => "Laboratory Information Management Systems (LIMS) have become essential for laboratories that need to manage samples, results, and compliance in one integrated platform.\n\nKey benefits include:\n\n- Centralized data management and traceability\n- Automated workflows reducing human error\n- Support for 21 CFR Part 11 and EU GMP Annex 11\n- Integration with instruments and ERP systems\n- Real-time reporting and dashboards\n\nImplementing a LIMS requires careful planning, validation (CSV), and change management. Partnering with experienced consultants helps ensure a smooth go-live and long-term success.",
-                'attachments_count' => 2,
-            ],
-            [
-                'category' => 'gxp-compliance',
-                'title' => 'GxP Compliance in Pharmaceutical Manufacturing',
-                'excerpt' => 'Explore the fundamentals of Good Manufacturing Practice (GMP), Good Distribution Practice (GDP), and how they apply to pharmaceutical and biotech operations.',
-                'body' => "GxP refers to a set of regulations and guidelines that ensure products are safe, consistent, and of high quality. In pharmaceutical manufacturing, GMP (Good Manufacturing Practice) is the cornerstone.\n\nCritical areas include:\n\n- Documented procedures and training\n- Equipment qualification (IQ/OQ/PQ)\n- Change control and deviation management\n- Data integrity (ALCOA+)\n- Supplier and audit management\n\nRegular internal and external audits help maintain compliance. Our team supports clients with gap assessments, remediation, and ongoing compliance strategy.",
-                'attachments_count' => 1,
-            ],
-            [
-                'category' => 'csv-validation',
-                'title' => 'Computer System Validation (CSV) Best Practices',
-                'excerpt' => 'Best practices for validating computerized systems in regulated environments, from risk assessment to UAT and ongoing monitoring.',
-                'body' => "Computer System Validation (CSV) is required by FDA 21 CFR Part 11 and EU GMP Annex 11 when using electronic records and signatures.\n\nA typical CSV lifecycle includes:\n\n1. Validation Plan and Risk Assessment\n2. User Requirements Specification (URS)\n3. Design and Configuration\n4. Installation Qualification (IQ)\n5. Operational Qualification (OQ)\n6. Performance Qualification (PQ)\n7. User Acceptance Testing (UAT)\n8. Go-Live and Periodic Review\n\nRisk-based validation focuses effort where it matters most. We help clients define pragmatic validation strategies that meet regulatory expectations without unnecessary overhead.",
-                'attachments_count' => 3,
-            ],
-            [
-                'category' => 'industry-insights',
-                'title' => 'Trends in Pharmaceutical Quality Management',
-                'excerpt' => 'An overview of current trends in quality management systems, digital transformation, and continuous improvement in the pharmaceutical sector.',
-                'body' => "The pharmaceutical industry is evolving with digitalization, quality culture, and integrated QMS approaches.\n\nTrends we see:\n\n- Cloud-based QMS and LIMS adoption\n- Data analytics and real-time monitoring\n- Stronger focus on quality culture and training\n- Integration of QMS with manufacturing and supply chain\n- Regulatory emphasis on data integrity and lifecycle management\n\nStaying ahead requires investment in both technology and people. We support organizations in selecting and implementing solutions that align with these trends.",
-                'attachments_count' => 2,
-            ],
-            [
-                'category' => 'lims',
-                'title' => 'Sample Management in LIMS: From Receipt to Disposal',
-                'excerpt' => 'How LIMS supports the complete sample lifecycle, including tracking, storage, testing, and disposal in compliance with SOPs.',
-                'body' => "Sample management is at the heart of laboratory operations. A well-configured LIMS ensures every sample is traceable from receipt to final disposition.\n\nKey capabilities:\n\n- Barcode/RFID labeling and scanning\n- Chain of custody and location tracking\n- Storage management (freezers, stability chambers)\n- Test scheduling and result entry\n- Retention and disposal workflows\n\nProper sample management reduces mix-ups, supports investigations, and satisfies regulatory requirements. We help design and implement sample workflows that fit your lab's size and complexity.",
-                'attachments_count' => 1,
-            ],
-            [
-                'category' => 'gxp-compliance',
-                'title' => 'Data Integrity: ALCOA+ Principles Explained',
-                'excerpt' => 'A practical guide to ALCOA+ (Attributable, Legible, Contemporaneous, Original, Accurate, plus Complete, Consistent, Enduring, Available) in daily operations.',
-                'body' => "Data integrity is a top priority for regulators. ALCOA+ provides a framework for ensuring data is reliable and trustworthy.\n\nALCOA+ means:\n\n- Attributable: who performed the action\n- Legible: readable and permanent\n- Contemporaneous: recorded at the time of the activity\n- Original: first capture or true copy\n- Accurate: correct and consistent\n- Complete: no gaps\n- Consistent: sequence of events\n- Enduring: stored for the retention period\n- Available: accessible when needed\n\nImplementing ALCOA+ involves procedures, training, and system design. We assist with gap assessments and remediation plans.",
-                'attachments_count' => 2,
-            ],
-            [
-                'category' => 'csv-validation',
-                'title' => 'IQ OQ PQ: Qualification of Laboratory Equipment',
-                'excerpt' => 'Understanding Installation, Operational, and Performance Qualification for laboratory instruments and systems.',
-                'body' => "Equipment qualification ensures that instruments and systems are correctly installed, operate as intended, and perform consistently for their intended use.\n\nIQ (Installation Qualification): Verifies correct installation, environment, and documentation.\n\nOQ (Operational Qualification): Verifies that the equipment operates according to specifications across defined ranges.\n\nPQ (Performance Qualification): Verifies that the equipment performs as required in routine use with actual samples and methods.\n\nDocumentation should be clear, traceable, and aligned with risk. We support qualification protocols and execution for a wide range of laboratory equipment.",
-                'attachments_count' => 3,
-            ],
-            [
-                'category' => 'industry-insights',
-                'title' => 'Biopharmaceutical Manufacturing: Quality Considerations',
-                'excerpt' => 'Specific quality and compliance considerations for biopharmaceutical and biologics manufacturing.',
-                'body' => "Biopharmaceutical manufacturing involves living cells and complex processes. Quality systems must address variability, aseptic processing, and traceability.\n\nConsiderations include:\n\n- Cell bank qualification and stability\n- Process validation and control strategies\n- Contamination control and monitoring\n- Single-use systems and validation\n- Supply chain and cold chain\n\nRegulatory expectations continue to evolve. We help biopharma clients navigate GMP and validation requirements for both clinical and commercial production.",
-                'attachments_count' => 1,
-            ],
-            [
-                'category' => 'lims',
-                'title' => 'LIMS Integration with ERP and Instruments',
-                'excerpt' => 'How to integrate LIMS with ERP, instruments, and other systems to create a connected laboratory and business workflow.',
-                'body' => "Integration is key to getting full value from a LIMS. Connected systems reduce manual entry, improve data flow, and support real-time decisions.\n\nCommon integrations:\n\n- ERP: Purchase orders, materials, batch records\n- Instruments: Direct data capture (SDMS), bidirectional control\n- ELN: Electronic lab notebook linkage\n- DMS: Document management\n- CMMS: Maintenance and calibration\n\nIntegration projects require clear interfaces, validation, and change control. We support interface design, testing, and ongoing support.",
-                'attachments_count' => 2,
-            ],
-            [
-                'category' => 'gxp-compliance',
-                'title' => 'Preparing for FDA and EMA Inspections',
-                'excerpt' => 'Practical tips for preparing your quality system and site for regulatory inspections.',
-                'body' => "Regulatory inspections can be stressful, but thorough preparation and a culture of compliance make a significant difference.\n\nPreparation steps:\n\n- Self-inspection and gap closure\n- Document and record readiness\n- Training and awareness\n- Designated inspection team and room\n- Clear escalation and response procedures\n\nDuring the inspection, be transparent, answer only what is asked, and provide requested documents promptly. Post-inspection, address observations with robust CAPA. We offer inspection readiness assessments and mock inspections.",
-                'attachments_count' => 1,
-            ],
-            [
-                'category' => 'industry-insights',
-                'title' => 'Food & Beverage Laboratory Compliance',
-                'excerpt' => 'Quality and compliance requirements for laboratories in the food and beverage industry.',
-                'body' => "Food and beverage laboratories must meet safety and quality standards such as ISO 17025, FSMA, and customer audits.\n\nKey areas:\n\n- Method validation and verification\n- Proficiency testing and QC\n- Sample and batch traceability\n- Allergen and pathogen testing\n- Environmental monitoring\n\nA LIMS can centralize sample tracking, results, and reporting for food labs. We support implementation and validation of LIMS in food and beverage settings.",
-                'attachments_count' => 2,
-            ],
-            [
-                'category' => 'csv-validation',
-                'title' => 'Electronic Signatures and 21 CFR Part 11',
-                'excerpt' => 'Requirements for electronic records and electronic signatures under FDA 21 CFR Part 11.',
-                'body' => "21 CFR Part 11 sets out FDA requirements for electronic records and electronic signatures used in place of paper.\n\nMain requirements include:\n\n- Validation of systems that handle electronic records\n- Ability to generate accurate copies for agency review\n- Protection of records (access control, audit trail)\n- Electronic signature components (identification, intent)\n- Controls for open and closed systems\n\nMany LIMS and QMS platforms offer Part 11-compliant functionality; configuration and validation must align with your procedures. We help clients interpret and implement Part 11 controls.",
-                'attachments_count' => 1,
-            ],
+        $categoryNameToSlug = [
+            'LIMS' => 'lims',
+            'GxP & Compliance' => 'gxp-compliance',
+            'CSV & Validation' => 'csv-validation',
+            'Industry Insights' => 'industry-insights',
         ];
 
-        $publishedAt = now()->subDays(30);
-        foreach ($articlesData as $data) {
-            $slug = Str::slug($data['title']);
-            $article = Article::firstOrCreate(
-                ['slug' => $slug],
-                [
-                    'article_category_id' => $categoryIds[$data['category']],
-                    'title' => $data['title'],
-                    'excerpt' => $data['excerpt'],
-                    'body' => $data['body'],
-                    'published_at' => $publishedAt,
-                ]
-            );
-            $publishedAt = $publishedAt->subDays(2);
+        $idMessages = require lang_path('id/messages.php');
+        $enMessages = require lang_path('en/messages.php');
+        $idHardcoded = data_get($idMessages, 'articles_page.hardcoded', []);
+        $enHardcoded = data_get($enMessages, 'articles_page.hardcoded', []);
 
-            $count = $data['attachments_count'];
-            if ($article->attachments()->count() >= $count) {
+        $articlesData = [];
+        foreach ($idHardcoded as $key => $dataId) {
+            if (! is_array($dataId) || empty($dataId['slug']) || empty($dataId['title']) || empty($dataId['body'])) {
                 continue;
             }
-            $article->attachments()->delete();
-            for ($i = 0; $i < $count; $i++) {
-                $path = $imagePaths[$i % count($imagePaths)];
-                if (! array_key_exists($i, $imagePaths) && count($imagePaths) === 2) {
-                    $path = $imagePaths[$i % 2];
-                }
-                ArticleAttachment::create([
-                    'article_id' => $article->id,
-                    'path' => $path,
-                    'original_name' => 'attachment-'.($i + 1).'.png',
-                    'type' => 'image',
-                    'sort_order' => $i,
-                ]);
-            }
+            $dataEn = is_array($enHardcoded[$key] ?? null) ? $enHardcoded[$key] : [];
+            $catName = (string) ($dataId['category'] ?? '');
+            $catSlug = $categoryNameToSlug[$catName] ?? 'industry-insights';
+            $articlesData[] = [
+                'slug' => $dataId['slug'],
+                'category' => $catSlug,
+                'title' => $dataId['title'],
+                'title_en' => $dataEn['title'] ?? null,
+                'excerpt' => $dataId['excerpt'] ?? null,
+                'excerpt_en' => $dataEn['excerpt'] ?? null,
+                'body' => $dataId['body'],
+                'body_en' => $dataEn['body'] ?? null,
+                'attachments_count' => 1,
+            ];
         }
+
+        $articlesData[] = [
+            'slug' => 'apa-itu-lims-dan-manfaatnya',
+            'category' => 'lims',
+            'title' => 'Apa itu LIMS dan manfaatnya',
+            'title_en' => 'What is LIMS and what are its benefits?',
+            'excerpt' => 'Penjelasan singkat tentang LIMS (Laboratory Information Management System) dan manfaatnya untuk efisiensi, traceability, serta compliance laboratorium.',
+            'excerpt_en' => 'A short explanation of LIMS (Laboratory Information Management System) and its benefits for efficiency, traceability, and laboratory compliance.',
+            'body' => "LIMS (Laboratory Information Management System) adalah sistem untuk mengelola data dan proses laboratorium, mulai dari penerimaan sampel, pengujian, hingga pelaporan hasil.\n\nManfaat utama LIMS:\n\n- Traceability end-to-end (chain of custody, audit trail)\n- Mengurangi kesalahan manual dan mempercepat workflow\n- Data terpusat untuk QC, stability, dan batch release\n- Mendukung integritas data (ALCOA+) dan kebutuhan GxP\n- Memudahkan pelaporan dan kesiapan audit\n\nUntuk memilih dan mengimplementasikan LIMS dengan sukses, pastikan kebutuhan pengguna (URS) jelas, lakukan validasi (CSV) bila diperlukan, serta siapkan training untuk user.",
+            'body_en' => "LIMS (Laboratory Information Management System) is a system used to manage laboratory data and processes, from sample receipt and testing to reporting.\n\nKey benefits of a LIMS:\n\n- End-to-end traceability (chain of custody, audit trail)\n- Reduced manual errors and faster workflows\n- Centralized data for QC, stability, and batch release\n- Support for data integrity (ALCOA+) and GxP needs\n- Easier reporting and audit readiness\n\nTo implement LIMS successfully, define clear user requirements (URS), perform validation (CSV) when required, and prepare user training.",
+            'attachments_count' => 1,
+        ];
+
+        $articlesData[] = [
+            'slug' => 'perbedaan-lims-vs-excel',
+            'category' => 'lims',
+            'title' => 'Perbedaan LIMS vs Excel',
+            'title_en' => 'LIMS vs Excel: What is the difference?',
+            'excerpt' => 'Excel cocok untuk kebutuhan sederhana, tetapi LIMS dirancang untuk workflow terkontrol, audit trail, dan compliance. Ini ringkasannya.',
+            'excerpt_en' => 'Excel works for simple use cases, but LIMS is built for controlled workflows, audit trails, and compliance. Here is the summary.',
+            'body' => "Banyak laboratorium memulai dengan Excel untuk pencatatan. Namun ketika volume sampel meningkat dan audit semakin ketat, Excel sering menjadi bottleneck.\n\nPerbedaan utama LIMS vs Excel:\n\n- Kontrol akses & audit trail: LIMS menyediakan kontrol user, role, dan jejak perubahan yang lebih kuat\n- Workflow: LIMS dapat mengatur status sampel, approval, OOS/OOT, dan integrasi instrumen\n- Traceability: LIMS memudahkan pelacakan sampel, batch, reagent, serta chain of custody\n- Compliance: lebih siap untuk GxP dan integritas data (ALCOA+)\n- Skalabilitas: LIMS lebih stabil untuk data besar dan kebutuhan multi-site\n\nJika Excel masih dipakai, gunakan sebagai temporary solution dan lakukan assessment kebutuhan sebelum migrasi ke LIMS.",
+            'body_en' => "Many laboratories start with Excel for recordkeeping. But as sample volume grows and audits become stricter, Excel often becomes a bottleneck.\n\nKey differences between LIMS and Excel:\n\n- Access control & audit trails: LIMS provides stronger user/role controls and change history\n- Workflow: LIMS manages sample statuses, approvals, OOS/OOT, and instrument integrations\n- Traceability: easier tracking for samples, batches, reagents, and chain of custody\n- Compliance: better alignment with GxP and data integrity (ALCOA+)\n- Scalability: more reliable for large datasets and multi-site operations\n\nIf you still use Excel, treat it as a temporary solution and perform a requirements assessment before migrating to LIMS.",
+            'attachments_count' => 1,
+        ];
+
+        $articlesData[] = [
+            'slug' => 'cara-memilih-lims-untuk-laboratorium',
+            'category' => 'industry-insights',
+            'title' => 'Cara memilih LIMS untuk laboratorium',
+            'title_en' => 'How to choose a LIMS for your laboratory',
+            'excerpt' => 'Panduan memilih vendor LIMS: mulai dari URS, demo, integrasi instrumen, sampai validasi dan biaya implementasi.',
+            'excerpt_en' => 'A guide to selecting a LIMS vendor: from URS and demos to instrument integration, validation, and implementation cost.',
+            'body' => "Memilih LIMS bukan hanya soal fitur, tetapi kecocokan dengan proses kerja, regulasi, dan kesiapan organisasi.\n\nChecklist memilih LIMS:\n\n1. Definisikan URS (User Requirements Specification) dan scope (QC, stability, micro, water lab, dsb.)\n2. Pastikan dukungan compliance: audit trail, e-signature, role-based access\n3. Evaluasi integrasi: instrumen (HPLC/GC), ERP, QMS, dan reporting\n4. Tanyakan strategi implementasi: konfigurasi, migrasi data, training, support\n5. Untuk industri teregulasi, siapkan rencana validasi (CSV) berbasis risiko\n6. Bandingkan total cost: lisensi, implementasi, maintenance, dan perubahan\n\nVendor yang baik biasanya mampu memberi roadmap implementasi, contoh dokumentasi, dan referensi proyek yang relevan.",
+            'body_en' => "Choosing a LIMS is not only about features; it must fit your workflows, regulations, and organizational readiness.\n\nLIMS selection checklist:\n\n1. Define URS (User Requirements Specification) and scope (QC, stability, micro, water lab, etc.)\n2. Confirm compliance support: audit trails, e-signatures, role-based access\n3. Evaluate integrations: instruments (HPLC/GC), ERP, QMS, and reporting\n4. Ask about implementation approach: configuration, data migration, training, support\n5. For regulated industries, prepare a risk-based validation (CSV) plan\n6. Compare total cost: licenses, implementation, maintenance, and change requests\n\nA strong vendor can provide an implementation roadmap, sample documentation, and relevant project references.",
+            'attachments_count' => 1,
+        ];
+
+        $articlesData[] = [
+            'slug' => 'apa-itu-data-integrity-alcoa-plus',
+            'category' => 'gxp-compliance',
+            'title' => 'Apa itu data integrity (ALCOA+)',
+            'title_en' => 'What is data integrity (ALCOA+)?',
+            'excerpt' => 'ALCOA+ adalah prinsip integritas data untuk memastikan data laboratorium dapat dipercaya dan memenuhi kebutuhan audit.',
+            'excerpt_en' => 'ALCOA+ is a data integrity principle set to ensure laboratory data is trustworthy and audit-ready.',
+            'body' => "Data integrity adalah praktik untuk memastikan data lengkap, akurat, dan dapat dipercaya sepanjang siklus hidupnya. Dalam industri teregulasi, data integrity merupakan fokus utama auditor dan regulator.\n\nALCOA+ berarti:\n\n- Attributable: jelas siapa yang melakukan\n- Legible: terbaca dan permanen\n- Contemporaneous: dicatat saat kegiatan terjadi\n- Original: data asli atau true copy\n- Accurate: akurat dan konsisten\n- Complete: lengkap tanpa gap\n- Consistent: urutan peristiwa konsisten\n- Enduring: tersimpan selama masa retensi\n- Available: mudah diakses saat diperlukan\n\nSistem seperti LIMS membantu menerapkan ALCOA+ melalui kontrol akses, audit trail, workflow approval, dan pelaporan yang terstandar.",
+            'body_en' => "Data integrity is the practice of ensuring data is complete, accurate, and trustworthy throughout its lifecycle. In regulated industries, data integrity is a key focus during audits and inspections.\n\nALCOA+ stands for:\n\n- Attributable: clear who performed the action\n- Legible: readable and permanent\n- Contemporaneous: recorded at the time of the activity\n- Original: original data or true copy\n- Accurate: accurate and consistent\n- Complete: complete without gaps\n- Consistent: consistent sequence of events\n- Enduring: stored for the retention period\n- Available: easily accessible when needed\n\nSystems like LIMS help implement ALCOA+ through access controls, audit trails, workflow approvals, and standardized reporting.",
+            'attachments_count' => 1,
+        ];
+
+        Article::withoutEvents(function () use ($articlesData, $categoryIds, $imagePaths) {
+            $publishedAt = now()->subDays(30);
+            foreach ($articlesData as $data) {
+                $slug = $data['slug'] ?? Str::slug((string) ($data['title'] ?? ''));
+                $article = Article::firstOrCreate(
+                    ['slug' => $slug],
+                    [
+                        'article_category_id' => $categoryIds[$data['category']],
+                        'title' => $data['title'],
+                        'title_en' => $data['title_en'] ?? null,
+                        'excerpt' => $data['excerpt'],
+                        'excerpt_en' => $data['excerpt_en'] ?? null,
+                        'body' => $data['body'],
+                        'body_en' => $data['body_en'] ?? null,
+                        'published_at' => $publishedAt,
+                    ]
+                );
+                $updateFields = [];
+                if ((string) ($article->title_en ?? '') === '' && (string) ($data['title_en'] ?? '') !== '') {
+                    $updateFields['title_en'] = $data['title_en'];
+                }
+                if ((string) ($article->excerpt_en ?? '') === '' && (string) ($data['excerpt_en'] ?? '') !== '') {
+                    $updateFields['excerpt_en'] = $data['excerpt_en'];
+                }
+                if ((string) ($article->body_en ?? '') === '' && (string) ($data['body_en'] ?? '') !== '') {
+                    $updateFields['body_en'] = $data['body_en'];
+                }
+                if (! empty($updateFields)) {
+                    $article->update($updateFields);
+                }
+
+                if ((int) ($article->likes_count ?? 0) <= 0) {
+                    $seed = abs(crc32((string) $article->slug));
+                    $article->likes_count = 8 + ($seed % 97);
+                    $article->save();
+                }
+
+                if ($article->comments()->count() === 0) {
+                    $seed = abs(crc32((string) $article->slug));
+                    $baseDate = $article->published_at ? $article->published_at->copy() : now()->subDays(10);
+                    $comments = [
+                        [
+                            'author_name' => 'Anonim',
+                            'author_name_en' => 'Anonymous',
+                            'body' => 'Artikelnya membantu. Bisa minta demo dan estimasi harga LIMS untuk kebutuhan lab kami?',
+                            'body_en' => 'Helpful article. Can we request a demo and a pricing estimate for our lab use case?',
+                        ],
+                        [
+                            'author_name' => 'Anonim '.(2 + ($seed % 3)),
+                            'author_name_en' => 'Anonymous '.(2 + ($seed % 3)),
+                            'body' => 'Penjelasannya jelas, terutama soal workflow dan audit trail. Terima kasih.',
+                            'body_en' => 'Clear explanation, especially about workflows and audit trails. Thank you.',
+                        ],
+                        [
+                            'author_name' => 'Anonim '.(5 + ($seed % 4)),
+                            'author_name_en' => 'Anonymous '.(5 + ($seed % 4)),
+                            'body' => 'Kalau untuk industri teregulasi, apakah wajib CSV? Ada contoh dokumen URS?',
+                            'body_en' => 'For regulated industries, is CSV mandatory? Do you have a sample URS document?',
+                        ],
+                    ];
+                    $take = 2 + ($seed % 2);
+                    for ($i = 0; $i < $take; $i++) {
+                        $createdAt = $baseDate->copy()->addDays(2 + $i)->addMinutes(($seed % 120) + ($i * 17));
+                        ArticleComment::create([
+                            'article_id' => $article->id,
+                            'author_name' => $comments[$i]['author_name'],
+                            'author_name_en' => $comments[$i]['author_name_en'],
+                            'body' => $comments[$i]['body'],
+                            'body_en' => $comments[$i]['body_en'],
+                            'created_at' => $createdAt,
+                            'updated_at' => $createdAt,
+                        ]);
+                    }
+                }
+                $publishedAt = $publishedAt->subDays(2);
+
+                $count = $data['attachments_count'];
+                if ($article->attachments()->count() > 0) {
+                    continue;
+                }
+                for ($i = 0; $i < $count; $i++) {
+                    $path = $imagePaths[$i % count($imagePaths)];
+                    if (! array_key_exists($i, $imagePaths) && count($imagePaths) === 2) {
+                        $path = $imagePaths[$i % 2];
+                    }
+                    ArticleAttachment::create([
+                        'article_id' => $article->id,
+                        'path' => $path,
+                        'original_name' => 'attachment-'.($i + 1).'.png',
+                        'type' => 'image',
+                        'sort_order' => $i,
+                    ]);
+                }
+            }
+        });
     }
 }

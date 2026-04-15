@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Web\ArticleController;
+use App\Http\Controllers\Web\AuthController;
 use App\Http\Controllers\Web\ChatController;
 use App\Http\Controllers\Web\ContactController;
 use App\Http\Controllers\Web\FeedbackController;
@@ -10,14 +11,7 @@ use App\Http\Controllers\Web\TestimonialController;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/sitemap.xml', function () {
-    $path = public_path('sitemap.xml');
-    abort_unless(file_exists($path), 404);
-
-    return response()->file($path, [
-        'Content-Type' => 'application/xml',
-    ]);
-})->name('sitemap');
+Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 
 Route::get('/site.webmanifest', function () {
     $base = rtrim(config('app.url'), '/');
@@ -59,6 +53,7 @@ Route::get('/locale/{locale}', function (string $locale) {
 })->name('locale.switch');
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/home', [HomeController::class, 'index'])->name('home');
 Route::get('/about', [HomeController::class, 'about'])->name('about');
 Route::get('/features', [HomeController::class, 'features'])->name('features');
 Route::get('/services', [HomeController::class, 'services'])->name('services');
@@ -70,12 +65,30 @@ Route::get('/services/cqv-audit', [HomeController::class, 'serviceCqv'])->name('
 Route::get('/services/pharmaceutical', [HomeController::class, 'servicePharmaceutical'])->name('services.pharmaceutical');
 Route::get('/services/biopharmaceutical', [HomeController::class, 'serviceBiopharmaceutical'])->name('services.biopharmaceutical');
 Route::get('/services/food-beverages', [HomeController::class, 'serviceFoodBeverages'])->name('services.food_beverages');
+Route::get('/lims-indonesia', [HomeController::class, 'landingLimsIndonesia'])->name('landing.lims_indonesia');
+Route::get('/software-lims', [HomeController::class, 'landingSoftwareLims'])->name('landing.software_lims');
+Route::get('/jasa-implementasi-lims', [HomeController::class, 'landingImplementasiLims'])->name('landing.implementasi_lims');
+Route::get('/konsultasi-lims', [HomeController::class, 'landingKonsultasiLims'])->name('landing.konsultasi_lims');
+Route::get('/lims-farmasi', [HomeController::class, 'landingLimsFarmasi'])->name('landing.lims_farmasi');
+Route::get('/lims-pdam', [HomeController::class, 'landingLimsPdam'])->name('landing.lims_pdam');
+Route::get('/lims-food-beverage', [HomeController::class, 'landingLimsFoodBeverage'])->name('landing.lims_food_beverage');
+Route::get('/data-integrity-lims', [HomeController::class, 'landingDataIntegrityLims'])->name('landing.data_integrity_lims');
+Route::get('/gxp-indonesia', [HomeController::class, 'landingGxpIndonesia'])->name('landing.gxp_indonesia');
 Route::get('/pricing', [HomeController::class, 'pricing'])->name('pricing');
 Route::get('/contact', [HomeController::class, 'contact'])->name('contact');
 Route::post('/contact', [ContactController::class, 'submit'])->name('contact.submit');
 Route::get('/articles', [ArticleController::class, 'index'])->name('articles');
 Route::get('/articles/insight/{slug}', [ArticleController::class, 'insight'])->name('articles.insight');
 Route::get('/articles/{article:slug}', [ArticleController::class, 'show'])->name('articles.show');
+Route::post('/articles/{article:slug}/like', [ArticleController::class, 'like'])->name('articles.like');
+Route::post('/articles/{article:slug}/comment', [ArticleController::class, 'comment'])->name('articles.comment');
+Route::post('/articles/{article:slug}/comment/{comment}/reply', [ArticleController::class, 'reply'])->name('articles.comment.reply');
+Route::post('/auth/modal-login', [AuthController::class, 'modalLogin'])->name('auth.modal_login');
+Route::get('/auth/google/redirect', [AuthController::class, 'googleRedirect'])->name('auth.google.redirect');
+Route::get('/auth/google/callback', [AuthController::class, 'googleCallback'])->name('auth.google.callback');
+Route::get('/otp/verification/{token}', [AuthController::class, 'otpVerification'])->name('otp.verification');
+Route::post('/otp/verify', [AuthController::class, 'verifyOtp'])->name('otp.verify');
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middleware('auth');
 Route::get('/feedback', [FeedbackController::class, 'index'])->name('feedback');
 Route::post('/feedback', [FeedbackController::class, 'submit'])->name('feedback.submit');
 Route::post('/testimonial', [TestimonialController::class, 'store'])->name('testimonial.submit');

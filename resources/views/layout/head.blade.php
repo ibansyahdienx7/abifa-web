@@ -43,6 +43,15 @@
         'contact' => __('messages.seo.contact_title'),
         'feedback' => __('messages.seo.feedback_title'),
         'articles' => __('messages.seo.articles_title'),
+        'landing.lims_indonesia' => __('messages.seo.landing_lims_indonesia_title'),
+        'landing.software_lims' => __('messages.seo.landing_software_lims_title'),
+        'landing.implementasi_lims' => __('messages.seo.landing_implementasi_lims_title'),
+        'landing.konsultasi_lims' => __('messages.seo.landing_konsultasi_lims_title'),
+        'landing.lims_farmasi' => __('messages.seo.landing_lims_farmasi_title'),
+        'landing.lims_pdam' => __('messages.seo.landing_lims_pdam_title'),
+        'landing.lims_food_beverage' => __('messages.seo.landing_lims_food_beverage_title'),
+        'landing.data_integrity_lims' => __('messages.seo.landing_data_integrity_lims_title'),
+        'landing.gxp_indonesia' => __('messages.seo.landing_gxp_indonesia_title'),
         'legal' => __('messages.seo.legal_title'),
         'privacy' => __('messages.seo.privacy_title'),
         'cookie' => __('messages.seo.cookie_title'),
@@ -57,6 +66,15 @@
         'contact' => __('messages.seo.contact_description'),
         'feedback' => __('messages.seo.feedback_description'),
         'articles' => __('messages.seo.articles_description'),
+        'landing.lims_indonesia' => __('messages.seo.landing_lims_indonesia_description'),
+        'landing.software_lims' => __('messages.seo.landing_software_lims_description'),
+        'landing.implementasi_lims' => __('messages.seo.landing_implementasi_lims_description'),
+        'landing.konsultasi_lims' => __('messages.seo.landing_konsultasi_lims_description'),
+        'landing.lims_farmasi' => __('messages.seo.landing_lims_farmasi_description'),
+        'landing.lims_pdam' => __('messages.seo.landing_lims_pdam_description'),
+        'landing.lims_food_beverage' => __('messages.seo.landing_lims_food_beverage_description'),
+        'landing.data_integrity_lims' => __('messages.seo.landing_data_integrity_lims_description'),
+        'landing.gxp_indonesia' => __('messages.seo.landing_gxp_indonesia_description'),
         'legal' => __('messages.seo.legal_description'),
         'privacy' => __('messages.seo.privacy_description'),
         'cookie' => __('messages.seo.cookie_description'),
@@ -70,11 +88,47 @@
         $pageTitle = $seoTitles[$currentRoute] ?? $seoTitles['home'];
         $pageDescription = $seoDescriptions[$currentRoute] ?? $seoDescriptions['home'];
     }
-    $seoTitle = isset($seoTitle) ? $seoTitle : $pageTitle . ' | ' . config('app.brand');
-    $seoDescription = isset($seoDescription) ? $seoDescription : \Illuminate\Support\Str::limit($pageDescription, 155);
+    $seoTitleProvided = isset($seoTitle);
+    $seoTitle = $seoTitleProvided ? $seoTitle : $pageTitle . ' | ' . config('app.brand');
+    if (! $seoTitleProvided && isset($serviceDetailKeys[$currentRoute]) && $serviceDetailKeys[$currentRoute] === 'lims') {
+        $seoTitle = __('messages.seo.services_lims_title') . ' | ' . config('app.brand');
+    }
+    if (! $seoTitleProvided && in_array($currentRoute, ['home', 'services.lims', 'landing.lims_farmasi'], true)) {
+        $t = \Illuminate\Support\Str::lower((string) $seoTitle);
+        if (! str_contains($t, 'lims farmasi')) {
+            $seoTitle .= ' | lims farmasi';
+        }
+    }
+    if (!isset($seoDescription)) {
+        if (isset($serviceDetailKeys[$currentRoute]) && $serviceDetailKeys[$currentRoute] === 'lims') {
+            $seoDescription = \Illuminate\Support\Str::limit('Harga LIMS Indonesia dari vendor LIMS Indonesia. Jual software LIMS & implementasi untuk lab farmasi, PDAM/air, dan food & beverage.', 155);
+        } else {
+            $seoDescription = \Illuminate\Support\Str::limit($pageDescription, 155);
+        }
+    }
+    $seoKeywordsMap = [
+        'home' => 'lims farmasi, layanan lims abifa, lims indonesia, pt abifa teknik indonesia, harga lims indonesia, vendor lims indonesia, jual software lims, sistem lims terbaik, lims farmasi indonesia, lims air minum, lims makanan, sistem lims untuk laboratorium air, software lab untuk industri makanan, software qc farmasi, vendor lims farmasi indonesia',
+        'services' => 'layanan lims abifa, lims indonesia, harga lims indonesia, vendor lims indonesia, jual software lims, implementasi lims, sistem lims terbaik, lims farmasi indonesia, validasi csv, gxp indonesia, data integrity lims, alcoa+',
+        'pricing' => 'harga lims indonesia, vendor lims indonesia, jual software lims, implementasi lims, konsultasi lims, sistem lims terbaik, lims farmasi indonesia',
+        'contact' => 'hubungi vendor lims indonesia, demo lims, harga lims indonesia, konsultasi lims, implementasi lims, layanan lims abifa, pt abifa teknik indonesia',
+        'articles' => 'artikel lims, lims indonesia, lims farmasi indonesia, harga lims indonesia, vendor lims indonesia, jual software lims, implementasi lims, data integrity alcoa+, gxp indonesia, validasi csv',
+        'about' => 'pt abifa teknik indonesia, layanan lims abifa, lims indonesia, vendor lims indonesia, implementasi lims, konsultasi lims',
+        'features' => 'software lims, sistem lims terbaik, data integrity lims, alcoa+, gxp indonesia, audit trail, e-signature, validasi csv',
+        'feedback' => 'layanan lims abifa, vendor lims indonesia, konsultasi lims, implementasi lims, harga lims indonesia',
+        'landing.lims_indonesia' => 'lims indonesia, layanan lims abifa, pt abifa teknik indonesia, harga lims indonesia, vendor lims indonesia, jual software lims, implementasi lims, sistem lims terbaik',
+        'landing.software_lims' => 'software lims, jual software lims, software lims indonesia, vendor lims indonesia, harga lims indonesia, lims farmasi indonesia',
+        'landing.implementasi_lims' => 'implementasi lims, jasa implementasi lims, implementasi lims farmasi, vendor lims indonesia, sistem lims terbaik',
+        'landing.konsultasi_lims' => 'konsultasi lims, vendor lims indonesia, harga lims indonesia, implementasi lims, layanan lims abifa',
+        'landing.lims_farmasi' => 'lims farmasi, lims farmasi indonesia, software qc farmasi, vendor lims farmasi indonesia, implementasi lims farmasi',
+        'landing.lims_pdam' => 'lims air minum, lims pdam, sistem laboratorium pdam, sistem lims untuk laboratorium air, monitoring kualitas air',
+        'landing.lims_food_beverage' => 'lims makanan, lims food beverage, software lab untuk industri makanan, sistem qc makanan, vendor lims indonesia',
+        'landing.data_integrity_lims' => 'data integrity lims, alcoa+, gxp indonesia, audit trail, electronic signature, compliance',
+        'landing.gxp_indonesia' => 'gxp indonesia, konsultasi gxp, compliance farmasi, data integrity alcoa+, validasi csv',
+        'services.lims' => 'harga lims indonesia, vendor lims indonesia, jual software lims, sistem lims terbaik, implementasi lims, lims farmasi indonesia, lims air minum, lims makanan, sistem lims untuk laboratorium air, software lab untuk industri makanan, software qc farmasi, vendor lims farmasi indonesia',
+    ];
     $defaultKeywords =
-        'lims indonesia, layanan lims abifa, software lims, laboratory information management system, implementasi lims, jual lims, lims farmasi, pt abifa teknik indonesia, gxp indonesia, konsultasi lims, data integrity lims, penjualan lims, farmasi indonesia, biopharmaceutical, food beverages';
-    $seoKeywords = isset($seoKeywords) ? $seoKeywords : $defaultKeywords;
+        'lims farmasi, lims indonesia, layanan lims abifa, software lims, laboratory information management system, beli lims, harga lims indonesia, vendor lims indonesia, jual software lims, sistem lims terbaik, lims farmasi indonesia, lims air minum, lims makanan, sistem lims untuk laboratorium air, software lab untuk industri makanan, software qc farmasi, vendor lims farmasi indonesia, implementasi lims, jasa implementasi lims, implementasi lims farmasi, sistem lims terbaik indonesia, sistem lab farmasi, software lab indonesia, sistem lims untuk pdam, lims untuk laboratorium air, sistem laboratorium pdam, monitoring kualitas air, lims food & beverage, sistem qc makanan, lims untuk industri farmasi indonesia, gxp indonesia, validasi csv, data integrity lims, alcoa+, pt abifa teknik indonesia, konsultasi lims, penjualan lims, biopharmaceutical, food beverages, apa itu lims, manfaat lims, lims vs excel, cara memilih lims untuk laboratorium';
+    $seoKeywords = isset($seoKeywords) ? $seoKeywords : ($seoKeywordsMap[$currentRoute] ?? $defaultKeywords);
     $seoImage = isset($seoImage) ? $seoImage : asset('assets/img/iconlogo.png');
     $seoImageAbsolute = str_starts_with($seoImage, 'http') ? $seoImage : url($seoImage);
     $seoImageAlt = isset($seoImageAlt) ? $seoImageAlt : config('app.brand') . ' - LIMS & Consulting Farmasi Indonesia';
@@ -172,7 +226,7 @@
     '@context' => 'https://schema.org',
     '@type' => 'Product',
     'name' => 'LIMS — Laboratory Information Management System',
-    'description' => 'Software LIMS untuk industri farmasi, biopharmaceutical, dan food & beverages. Penjualan, implementasi, validasi CSV, dan training. Data integrity, GxP compliance, FDA 21 CFR Part 11.',
+    'description' => 'Harga LIMS Indonesia dari vendor LIMS Indonesia. Jual software LIMS dan implementasi untuk lab farmasi, PDAM/air minum, serta food & beverage. Data integrity (ALCOA+), GxP compliance, validasi CSV, training.',
     'image' => asset('assets/img/iconlogo.png'),
     'brand' => ['@type' => 'Brand', 'name' => config('app.brand')],
     'offers' => [
@@ -190,7 +244,7 @@
     '@context' => 'https://schema.org',
     '@type' => 'Service',
     'name' => 'Penjualan & Implementasi LIMS Indonesia',
-    'description' => 'Layanan penjualan software LIMS, implementasi, validasi CSV, dan training untuk laboratorium farmasi, biopharmaceutical, food & beverages. PT Abifa Teknik Indonesia.',
+    'description' => 'Layanan penjualan software LIMS, implementasi (farmasi), validasi CSV, dan training untuk laboratorium farmasi/QC, PDAM/air, dan food & beverage. PT Abifa Teknik Indonesia.',
     'provider' => ['@type' => 'Organization', 'name' => config('app.brand')],
     'areaServed' => 'ID',
     'url' => $canonicalUrl,

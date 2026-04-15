@@ -11,6 +11,17 @@
         'services.food_beverages' => 'food_beverages',
     ];
     $serviceKey = $serviceDetailRoutes[$currentRoute] ?? null;
+    $landingRoutes = [
+        'landing.lims_indonesia',
+        'landing.software_lims',
+        'landing.implementasi_lims',
+        'landing.konsultasi_lims',
+        'landing.lims_farmasi',
+        'landing.lims_pdam',
+        'landing.lims_food_beverage',
+        'landing.data_integrity_lims',
+        'landing.gxp_indonesia',
+    ];
 @endphp
 
 @if ($serviceKey)
@@ -56,6 +67,13 @@
     </div>
     <div data-aos-delay="30">
         @include('page.home.section11')
+    </div>
+@elseif(in_array($currentRoute, $landingRoutes, true))
+    <div data-aos-delay="30">
+        @include('page.landing')
+    </div>
+    <div data-aos-delay="30">
+        @include('page.client')
     </div>
 @elseif($currentRoute === 'about')
     <div data-aos-delay="30">

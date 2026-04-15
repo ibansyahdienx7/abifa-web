@@ -289,6 +289,11 @@ trait MyHelper
         return $this->generateRandomString('0123456789', 6);
     }
 
+    public function randomNumberCodes()
+    {
+        return $this->generateRandomString('0123456789', 4);
+    }
+
     /**
      * Generate random 4-digit code for email subjects
      */

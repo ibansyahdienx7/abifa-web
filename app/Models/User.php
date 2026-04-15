@@ -31,6 +31,7 @@ class User extends Authenticatable
         'is_login',
         'last_login_at',
         'last_login_ip',
+        'profile_image',
     ];
 
     /**

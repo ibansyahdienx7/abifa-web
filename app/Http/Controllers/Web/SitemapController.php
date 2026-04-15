@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
+use App\Models\Article;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Schema;
 
 class SitemapController extends Controller
 {
@@ -26,14 +28,31 @@ class SitemapController extends Controller
             ['url' => $baseUrl . '/services/pharmaceutical', 'priority' => '0.9', 'changefreq' => 'monthly'],
             ['url' => $baseUrl . '/services/biopharmaceutical', 'priority' => '0.9', 'changefreq' => 'monthly'],
             ['url' => $baseUrl . '/services/food-beverages', 'priority' => '0.9', 'changefreq' => 'monthly'],
+            ['url' => $baseUrl . '/lims-indonesia', 'priority' => '0.95', 'changefreq' => 'weekly'],
+            ['url' => $baseUrl . '/software-lims', 'priority' => '0.95', 'changefreq' => 'weekly'],
+            ['url' => $baseUrl . '/jasa-implementasi-lims', 'priority' => '0.95', 'changefreq' => 'weekly'],
+            ['url' => $baseUrl . '/konsultasi-lims', 'priority' => '0.95', 'changefreq' => 'weekly'],
+            ['url' => $baseUrl . '/lims-farmasi', 'priority' => '0.95', 'changefreq' => 'weekly'],
+            ['url' => $baseUrl . '/lims-pdam', 'priority' => '0.95', 'changefreq' => 'weekly'],
+            ['url' => $baseUrl . '/lims-food-beverage', 'priority' => '0.95', 'changefreq' => 'weekly'],
+            ['url' => $baseUrl . '/data-integrity-lims', 'priority' => '0.9', 'changefreq' => 'monthly'],
+            ['url' => $baseUrl . '/gxp-indonesia', 'priority' => '0.9', 'changefreq' => 'monthly'],
             ['url' => $baseUrl . '/pricing', 'priority' => '0.9', 'changefreq' => 'weekly'],
             ['url' => $baseUrl . '/contact', 'priority' => '0.9', 'changefreq' => 'monthly'],
             ['url' => $baseUrl . '/feedback', 'priority' => '0.8', 'changefreq' => 'monthly'],
+            ['url' => $baseUrl . '/articles', 'priority' => '0.8', 'changefreq' => 'weekly'],
             ['url' => $baseUrl . '/legal', 'priority' => '0.5', 'changefreq' => 'yearly'],
             ['url' => $baseUrl . '/privacy-policy', 'priority' => '0.5', 'changefreq' => 'yearly'],
             ['url' => $baseUrl . '/cookie', 'priority' => '0.5', 'changefreq' => 'yearly'],
             ['url' => $baseUrl . '/terms-of-use', 'priority' => '0.5', 'changefreq' => 'yearly'],
         ];
+
+        if (Schema::hasTable('articles')) {
+            $articles = Article::query()->published()->latest('published_at')->get(['slug']);
+            foreach ($articles as $article) {
+                $pages[] = ['url' => $baseUrl . '/articles/' . $article->slug, 'priority' => '0.7', 'changefreq' => 'monthly'];
+            }
+        }
 
         $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
         $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";

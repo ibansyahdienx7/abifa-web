@@ -72,6 +72,51 @@ class HomeController extends Controller
         return view('layout.layout', ['currentRoute' => 'services.food_beverages']);
     }
 
+    public function landingLimsIndonesia(): View
+    {
+        return view('layout.layout', ['currentRoute' => 'landing.lims_indonesia']);
+    }
+
+    public function landingSoftwareLims(): View
+    {
+        return view('layout.layout', ['currentRoute' => 'landing.software_lims']);
+    }
+
+    public function landingImplementasiLims(): View
+    {
+        return view('layout.layout', ['currentRoute' => 'landing.implementasi_lims']);
+    }
+
+    public function landingKonsultasiLims(): View
+    {
+        return view('layout.layout', ['currentRoute' => 'landing.konsultasi_lims']);
+    }
+
+    public function landingLimsFarmasi(): View
+    {
+        return view('layout.layout', ['currentRoute' => 'landing.lims_farmasi']);
+    }
+
+    public function landingLimsPdam(): View
+    {
+        return view('layout.layout', ['currentRoute' => 'landing.lims_pdam']);
+    }
+
+    public function landingLimsFoodBeverage(): View
+    {
+        return view('layout.layout', ['currentRoute' => 'landing.lims_food_beverage']);
+    }
+
+    public function landingDataIntegrityLims(): View
+    {
+        return view('layout.layout', ['currentRoute' => 'landing.data_integrity_lims']);
+    }
+
+    public function landingGxpIndonesia(): View
+    {
+        return view('layout.layout', ['currentRoute' => 'landing.gxp_indonesia']);
+    }
+
     public function pricing(): View
     {
         return view('layout.layout', ['currentRoute' => 'pricing']);
