@@ -275,6 +275,8 @@
                             Kode berlaku hingga: {{ \Carbon\Carbon::parse($expires_at)->format('H:i:s') }}
                         </div>
 
+                        <div class="otp-help" id="resendHint">Kirim ulang OTP & coba lagi akan aktif setelah kode kadaluarsa.</div>
+
                         <div class="otp-actions">
                             <button type="button" class="btn btn-outline-secondary btn-resend btn-sm" id="btnResend" data-token="{{ $token }}" disabled>
                                 <i class="bi bi-arrow-repeat me-1"></i>
@@ -374,6 +376,7 @@
             const btnResend = document.getElementById('btnResend');
             const resendStatus = document.getElementById('resendStatus');
             const linkRetry = document.getElementById('linkRetry');
+            const resendHint = document.getElementById('resendHint');
             let isExpired = false;
             let countdownTimerId = null;
 
@@ -387,6 +390,11 @@
                     } else {
                         linkRetry.classList.add('is-disabled');
                     }
+                }
+                if (resendHint) {
+                    resendHint.textContent = isExpired
+                        ? 'Kode sudah kadaluarsa. Kamu bisa kirim ulang OTP sekarang.'
+                        : 'Kirim ulang OTP & coba lagi akan aktif setelah kode kadaluarsa.';
                 }
             }
 
