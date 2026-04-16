@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -227,17 +228,19 @@ class AuthController extends Controller
         // Send OTP email
         try {
             Mail::send([], [], function ($message) use ($finduser, $kodeOtp, $greet, $ip_address) {
-                $message->to($finduser->email)
+                $toEmail = (string) ($finduser->email ?? '');
+                $upperName = Str::upper((string) ($finduser->name ?? ''));
+
+                $html = view('emails.otp', [
+                    'kodeOtp' => $kodeOtp,
+                    'greet' => $greet,
+                    'upperName' => $upperName,
+                    'ipAddress' => $ip_address,
+                ])->render();
+
+                $message->to($toEmail)
                     ->subject($kodeOtp . ' | Verifikasi Akun')
-                    ->html("
-                        <h2>Verifikasi Akun " . Str::upper($finduser->name) . "</h2>
-                        <p>{$greet},</p>
-                        <p>Berikut adalah kode verifikasi Anda:</p>
-                        <h3 style='font-size: 24px; color: #2596be; background: #f0f8ff; padding: 10px; text-align: center; border-radius: 5px;'>{$kodeOtp}</h3>
-                        <p>Kode ini berlaku selama 1 menit.</p>
-                        <p>IP Address: {$ip_address}</p>
-                        <p>ABIFA Teknik Indonesia</p>
-                    ");
+                    ->html($html);
             });
 
             Log::info('OTP email sent successfully', [
@@ -358,5 +361,91 @@ class AuthController extends Controller
         $redirect = $userData['redirect'] ?? url('/');
 
         return redirect()->to($redirect)->with('success', 'Selamat Datang Kembali - ' . $user->name);
+    }
+
+    public function resendOtp(Request $request): JsonResponse
+    {
+        $request->validate([
+            'token' => ['required', 'string'],
+        ]);
+
+        $sessionToken = (string) session('otp_token', '');
+        if ($sessionToken === '' || $sessionToken !== (string) $request->input('token')) {
+            return response()->json([
+                'ok' => false,
+                'message' => 'Token tidak valid.',
+            ], 422);
+        }
+
+        $userData = session('google_user_data');
+        if (! is_array($userData) || empty($userData['email'])) {
+            return response()->json([
+                'ok' => false,
+                'message' => 'Sesi login tidak valid. Silakan ulangi login Google.',
+            ], 422);
+        }
+
+        $user = User::query()->where('email', (string) $userData['email'])->first();
+        if (! $user) {
+            return response()->json([
+                'ok' => false,
+                'message' => 'User tidak ditemukan.',
+            ], 404);
+        }
+
+        $kodeOtp = (string) $this->randomNumber();
+        $expiredAt = now()->addMinutes(1);
+        session([
+            'otp_code' => $kodeOtp,
+            'otp_expires' => $expiredAt,
+        ]);
+
+        date_default_timezone_set('Asia/Jakarta');
+        $hour = now()->format('G');
+        if ($hour >= 0 && $hour <= 11) {
+            $greet = 'Selamat Pagi';
+        } elseif ($hour >= 12 && $hour <= 14) {
+            $greet = 'Selamat Siang';
+        } elseif ($hour >= 15 && $hour <= 18) {
+            $greet = 'Selamat Sore';
+        } else {
+            $greet = 'Selamat Malam';
+        }
+
+        $ipAddress = (string) $request->ip();
+
+        try {
+            Mail::send([], [], function ($message) use ($user, $kodeOtp, $greet, $ipAddress) {
+                $toEmail = (string) ($user->email ?? '');
+                $upperName = Str::upper((string) ($user->name ?? ''));
+
+                $html = view('emails.otp', [
+                    'kodeOtp' => $kodeOtp,
+                    'greet' => $greet,
+                    'upperName' => $upperName,
+                    'ipAddress' => $ipAddress,
+                ])->render();
+
+                $message->to($toEmail)
+                    ->subject($kodeOtp . ' | Verifikasi Akun')
+                    ->html($html);
+            });
+        } catch (\Exception $e) {
+            Log::error('Failed to resend OTP email: ' . $e->getMessage(), [
+                'email' => $user->email,
+                'exception' => $e,
+            ]);
+
+            return response()->json([
+                'ok' => false,
+                'message' => 'Gagal mengirim OTP. Silakan coba lagi.',
+            ], 500);
+        }
+
+        return response()->json([
+            'ok' => true,
+            'message' => 'OTP baru sudah dikirim.',
+            'expires_at' => $expiredAt->toISOString(),
+        ]);
     }
 }
